@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplementary — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+  <style>
+    .supp-rule { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .supp-def {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border-left: 3px solid var(--border);
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+    .supp-def h4 { margin: 0 0 0.75rem; font-size: 1rem; }
+    .supp-def .card-equation { margin: 0.5rem 0 0; }
+    .supp-def p { margin: 0.5rem 0 0; font-size: 0.925rem; color: var(--text-sec); }
+    .naming-rule {
+      display: grid;
+      grid-template-columns: 1.75rem 1fr;
+      gap: 0 0.75rem;
+      align-items: start;
+      margin: 0.75rem 0;
+    }
+    .naming-rule-num {
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 0.1em;
+    }
+    .naming-rule-body { }
+    .naming-rule-body .naming-example {
+      margin: 0.4rem 0 0.2rem 0;
+      padding: 0.4rem 0.75rem;
+      background: var(--surface-hi);
+      border-radius: var(--r);
+      font-size: 0.9rem;
+    }
+    .naming-rule-body ul {
+      margin: 0.4rem 0;
+      padding-left: 1.25rem;
+    }
+    .prefix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    .prefix-table th, .prefix-table td {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .prefix-table th {
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .prefix-table td:first-child { font-weight: 600; white-space: nowrap; }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html" class="active" aria-current="page">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Supplementary</h1>
+    <p class="subtitle">Mathematical preliminaries, the Pauli Hamiltonian naming convention, model prefixes, and explicit model definitions used throughout the catalogue.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#math-prelim">Mathematical Preliminaries</a></li>
+      <li><a href="#model-prelim">Model Preliminaries</a></li>
+      <li><a href="#naming-convention">Naming Convention</a></li>
+      <li><a href="#model-prefixes">Model Prefixes</a></li>
+      <li><a href="#model-definitions">Model Definitions</a></li>
+    </ul>
+  </nav>
+
+  <div class="about-body">
+
+    <section id="math-prelim">
+      <h2>Mathematical Preliminaries</h2>
+
+      <p>A <strong>qubit</strong> is the fundamental unit of quantum information. In the computational basis, a single qubit state is written as $\alpha|0\rangle + \beta|1\rangle$ where $\alpha, \beta \in \mathbb{C}$ satisfy $|\alpha|^2 + |\beta|^2 = 1$. Another commonly used basis is the Hadamard (Pauli-$X$) basis, with states $|+\rangle = \tfrac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$ and $|-\rangle = \tfrac{1}{\sqrt{2}}(|0\rangle - |1\rangle)$.</p>
+
+      <p>Quantum states evolve via <strong>unitary operators</strong>: linear maps $U$ satisfying $U^\dagger U = I$. If $|\psi\rangle$ is an $n$-qubit state then $U|\psi\rangle$ is the evolved state. Unitarity preserves the norm, ensuring probabilities remain well-defined. Single-qubit gates — including the Hadamard gate $H$, the CNOT gate, and the Pauli gates $X$, $Y$, $Z$ — are the building blocks of quantum circuits.</p>
+
+      <p>A <strong>Hamiltonian</strong> $H$ is a self-adjoint (Hermitian) operator, $H = H^\dagger$, representing the total energy of a quantum system. Its eigenvalues $\lambda_0 \leq \lambda_1 \leq \cdots$ form the <em>spectrum</em> $\sigma(H)$. The smallest eigenvalue $\lambda_0$ is the <em>ground state energy</em> and its corresponding eigenstate $|\psi_0\rangle$ is the <em>ground state</em>.</p>
+
+      <p>A Hamiltonian is <strong>$k$-local</strong> if it can be written $H = \sum_j h_j$ where each $h_j$ acts non-trivially on at most $k$ qubits. It is <strong>frustration-free</strong> if there exists a state that simultaneously minimises every term $h_j$. The <strong>interaction graph</strong> $G = (V, E)$ records which particles interact: vertices correspond to particles, and an (hyper)edge is added for each local term.</p>
+
+      <p>The <strong>partition function</strong> $Z = \mathrm{Tr}(e^{-\beta H})$ encodes the full thermodynamic information of the system at inverse temperature $\beta = 1/(k_B T)$. Computing or approximating $Z$ is a central problem in this catalogue.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="model-prelim">
+      <h2>Model Preliminaries</h2>
+
+      <p>In all model definitions below the underlying graph is denoted $\Lambda$, with vertices (particles) indexed by Roman letters $i, j, \ldots$. The interaction distance is left general unless stated; for a 2D square lattice, nearest-neighbour interactions are assumed by default, but algebraically local interactions (e.g. $J_{ij} = |i-j|^{-\alpha}$) are not excluded in the general setting.</p>
+
+      <p>Interaction strengths $J_{ij}$, $K_{ij}$, $t_{ij}$, $U_i$, etc. are real-valued and not given fixed numerical values in the general setting. Specific complexity results depend critically on the sign, uniformity, and magnitude of these parameters — the naming convention below is designed to make these distinctions explicit.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="naming-convention">
+      <h2>Naming Convention</h2>
+
+      <p>We propose a compact naming convention for Pauli Hamiltonians that fully specifies the interaction terms present, removing the ambiguities common in the physics literature (e.g. multiple distinct models all called "the $XY$-Hamiltonian"). The convention applies primarily to 2-local qubit Hamiltonians but extends naturally to higher locality.</p>
+
+      <p>A name has the form <code>({2-local terms}/{1-local terms})-H</code>. The rules are:</p>
+
+      <div class="naming-rule">
+        <span class="naming-rule-num">1.</span>
+        <div class="naming-rule-body">
+          <strong>Separator.</strong> 2-local and 1-local terms are divided by <code>/</code>; the left side is 2-local.
+        </div>
+      </div>
+
+      <div class="naming-rule">
+        <span class="naming-rule-num">2.</span>
+        <div class="naming-rule-body">
+          <strong>Repeated terms.</strong> Same-axis products ($XX$, $YY$, $ZZ$) are written with a single lowercase letter; repetition is implied.
+          <div class="naming-example">$(\texttt{x/z})$-H $= \displaystyle\sum_{i,j} J_{ij}X_iX_j + \sum_{i} h_i Z_i$</div>
+        </div>
+      </div>
+
+      <div class="naming-rule">
+        <span class="naming-rule-num">3.</span>
+        <div class="naming-rule-body">
+          <strong>Cross terms.</strong> Mixed-axis products ($XZ$, $YX$, $ZY$, …) are bracketed $[\,*\,]$. When both a term and its transpose appear, use $[\![\,*\,]\!]$; use a superscript $*$ if both appear under different parameters.
+          <div class="naming-example">$(\texttt{[xz]/.})$-H $= \displaystyle\sum_{i,j} Q_{ij} X_iZ_j$</div>
+          <div class="naming-example">$(\texttt{[[xy]]/z})$-H $= \displaystyle\sum_{i,j} P_{ij}(X_iY_j + Y_iX_j) + \sum_{i} h_i Z_i$</div>
+          <div class="naming-example">$(\texttt{[xz]-[zx]/.})$-H $= (\texttt{[[xz]]^*/. })$-H $= \displaystyle\sum_{i,j} Q_{ij} X_iZ_j + T_{ij} Z_iX_j$</div>
+        </div>
+      </div>
+
+      <div class="naming-rule">
+        <span class="naming-rule-num">4.</span>
+        <div class="naming-rule-body">
+          <strong>Lexicographic ordering.</strong> Terms follow the ordering $x < y < z$.
+        </div>
+      </div>
+
+      <div class="naming-rule">
+        <span class="naming-rule-num">5.</span>
+        <div class="naming-rule-body">
+          <strong>Different parameters.</strong> Terms governed by independent coupling constants are separated by <code>-</code>.
+          <div class="naming-example">$(\texttt{x-yz/.})$-H $= \displaystyle\sum_{i,j} J_{ij} X_iX_j + K_{ij}(Y_iY_j + Z_iZ_j)$</div>
+        </div>
+      </div>
+
+      <div class="naming-rule">
+        <span class="naming-rule-num">6.</span>
+        <div class="naming-rule-body">
+          <strong>Parameter constraints.</strong> Each coupling is assumed $\in \mathbb{R}$ by default.
+          <ul>
+            <li>Superscript $+$ (or $-$): all couplings are non-negative (resp. non-positive).</li>
+            <li>Underline a term to indicate its coupling is <em>uniform</em> (all edges share the same value).
+              <div class="naming-example">$(\underline{\texttt{[xz]}}^-\texttt{-[zx]/.})$-H $= \displaystyle\sum_{i,j} Q^{(\leq 0)} X_iZ_j + T_{ij} Z_iX_j$</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p>When a Hamiltonian is too complex to name cleanly, it is acceptable to state it explicitly; the convention is intended for the common cases.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="model-prefixes">
+      <h2>Model Prefixes</h2>
+
+      <p>The two classical sub-regimes of many-body models are <em>ferromagnetic</em> (all relevant couplings $\leq 0$) and <em>antiferromagnetic</em> (all relevant couplings $\geq 0$). To further distinguish uniformity, we introduce:</p>
+
+      <table class="prefix-table">
+        <thead>
+          <tr><th>Prefix</th><th>Abbreviation</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Isotropic antiferromagnetic</td><td>IaF</td><td>Couplings $J_{ij} \geq 0$, can vary by edge</td></tr>
+          <tr><td>Homogeneous antiferromagnetic</td><td>HaF</td><td>Couplings $J \geq 0$, uniform across all edges</td></tr>
+          <tr><td>Isotropic ferromagnetic</td><td>IfF</td><td>Couplings $J_{ij} \leq 0$, can vary by edge</td></tr>
+          <tr><td>Homogeneous ferromagnetic</td><td>HfF</td><td>Couplings $J \leq 0$, uniform across all edges</td></tr>
+          <tr><td>Uniform</td><td>—</td><td>All coupling parameters are equal: $J_{ij} = J$ for all $i,j$</td></tr>
+          <tr><td>Mixed</td><td>—</td><td>Different terms are subject to different sign or uniformity conditions</td></tr>
+        </tbody>
+      </table>
+
+      <p>For example, a HaF instance on a positively-weighted graph is equivalent to an IaF instance. An IaF instance on a graph with both positive and negative weights is equivalent to the general (unrestricted) instance. These distinctions matter for complexity: the HaF-Heisenberg Hamiltonian on a constant-weight interaction graph may or may not be able to simulate the IaF-Heisenberg Hamiltonian — this remains an open question.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="model-definitions">
+      <h2>Model Definitions</h2>
+
+      <div class="supp-def" id="def-parent-pauli">
+        <h4>Parent Pauli Hamiltonian</h4>
+        <div class="card-equation">$$H = \sum_{i,j \in \Lambda} a_i^\mu \sigma_\mu \otimes b_j^\nu \sigma_\nu$$</div>
+        <p>The most general 2-local Pauli Hamiltonian; all other Pauli models are restrictions of this form.</p>
+      </div>
+
+      <div class="supp-def" id="def-x-y-z">
+        <h4>$(\texttt{x-y-z/.})$-Hamiltonian</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} J_{ij}X_iX_j + K_{ij}Y_iY_j + L_{ij}Z_iZ_j$$</div>
+        <p>Three independent coupling constants for the three Pauli axes. Subsumes the Heisenberg, XXZ, and Ising models as special cases.</p>
+      </div>
+
+      <div class="supp-def" id="def-xy-z">
+        <h4>$(\texttt{xy-z/.})$-Hamiltonian (XXZ)</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} J_{ij}(X_iX_j + Y_iY_j) + L_{ij}Z_iZ_j$$</div>
+        <p>Often called the "$XXZ$-Hamiltonian" in the physics literature; here the shared $J_{ij}$ coupling for the $X$ and $Y$ terms is explicit.</p>
+      </div>
+
+      <div class="supp-def" id="def-x-y">
+        <h4>$(\texttt{x-y/.})$-Hamiltonian</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} J_{ij}X_iX_j + K_{ij}Y_iY_j$$</div>
+        <p>Distinct from the $(\texttt{xy/.})$-Hamiltonian below: here $J_{ij}$ and $K_{ij}$ are independent. Both are frequently (ambiguously) called "the $XY$-Hamiltonian" in the literature.</p>
+      </div>
+
+      <div class="supp-def" id="def-xy">
+        <h4>$(\texttt{xy/.})$-Hamiltonian</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} J_{ij}(X_iX_j + Y_iY_j)$$</div>
+        <p>A special case of $(\texttt{x-y/.})$ with $K_{ij} = J_{ij}$. See the note on the $(\texttt{x-y/.})$-Hamiltonian above.</p>
+      </div>
+
+      <div class="supp-def" id="def-x-z-x-z">
+        <h4>$(\texttt{x-z/x-z})$-Hamiltonian (ZZXX)</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} J_{ij}X_iX_j + L_{ij}Z_iZ_j + \sum_{i\in\Lambda} f_i X_i + h_i Z_i$$</div>
+        <p>Called the $ZZXX$-Hamiltonian in <a href="references.html#BL08">BL08</a>; the present convention clarifies the term structure directly.</p>
+      </div>
+
+      <div class="supp-def" id="def-xz-x-z">
+        <h4>$(\texttt{[[xz]]^*/x-z})$-Hamiltonian (ZX)</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} Q_{ij}X_iZ_j + T_{ij}Z_iX_j + \sum_{i\in\Lambda} f_i X_i + h_i Z_i$$</div>
+        <p>Called the $ZX$-Hamiltonian in <a href="references.html#BL08">BL08</a>.</p>
+      </div>
+
+      <div class="supp-def" id="def-weighted-xyz">
+        <h4>Weighted $(\texttt{xyz/.})$-Hamiltonian</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} J_{ij}(\alpha X_iX_j + \beta Y_iY_j + \gamma Z_iZ_j)$$</div>
+        <p>A single coupling $J_{ij}$ weighted by fixed real parameters $\alpha$, $\beta$, $\gamma$. For arbitrary $\alpha,\beta,\gamma$ this is equivalent to the $(\texttt{x-y-z/.})$-Hamiltonian.</p>
+      </div>
+
+      <div class="supp-def" id="def-heisenberg">
+        <h4>General Heisenberg Model</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} J_{ij}(X_iX_j + Y_iY_j + Z_iZ_j)$$</div>
+        <p>Corresponds to the $(\texttt{xyz/.})$-Hamiltonian with $\alpha=\beta=\gamma=1$. When external fields are present they are stated explicitly.</p>
+      </div>
+
+      <div class="supp-def" id="def-tfim">
+        <h4>Transverse-Field Ising Model (TFIM)</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} L_{ij}Z_iZ_j + \sum_{i\in\Lambda} f_i X_i$$</div>
+        <p>Diagonal $ZZ$ interactions with a transverse $X$ field. The purely classical Ising model is the $f_i = 0$ special case.</p>
+      </div>
+
+      <div class="supp-def" id="def-fermi-hubbard">
+        <h4>General Fermi&ndash;Hubbard Model</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda}\sum_{\sigma} \bigl(t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + t_{ji}\, c_{j\sigma}^\dagger c_{i\sigma}\bigr) + \sum_{i\in\Lambda} U_i\, n_{i\uparrow} n_{i\downarrow}$$</div>
+        <p>Fermionic hopping ($t_{ij}$ terms) and on-site Hubbard repulsion ($U_i$ terms). $\sigma \in \{\uparrow, \downarrow\}$ is the spin index.</p>
+      </div>
+
+      <div class="supp-def" id="def-bose-hubbard">
+        <h4>General Bose&ndash;Hubbard Model</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda}\bigl(t_{ij}\, a_i^\dagger a_j + t_{ji}\, a_j^\dagger a_i\bigr) + \frac{1}{2}\sum_{i\in\Lambda} U_i\, n_i(n_i - 1)$$</div>
+        <p>Bosonic hopping with on-site interactions. Models superfluid–Mott insulator transitions in cold atom systems.</p>
+      </div>
+
+      <div class="supp-def" id="def-electronic-structure">
+        <h4>General Electronic Structure Hamiltonian</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in[n]}\sum_{\sigma} \bigl(t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + t_{ji}\, c_{j\sigma}^\dagger c_{i\sigma}\bigr) + \frac{1}{2}\sum_{i,j,k,l\in[n]}\sum_{\sigma,\tau} u_{ijkl}\, c_{i\sigma}^\dagger c_{j\tau}^\dagger c_{k\tau} c_{l\sigma}$$</div>
+        <p>The second-quantised electronic Hamiltonian from quantum chemistry. The two-electron integral $u_{ijkl}$ makes this a 4-local operator in the fermionic basis.</p>
+      </div>
+
+      <div class="supp-def" id="def-tj-model">
+        <h4>The $t$–$J$ Model</h4>
+        <div class="card-equation">$$H = \sum_{i,j\in\Lambda} \frac{4t_{ij}^2}{U}\, \boldsymbol{\sigma}_i \cdot \boldsymbol{\sigma}_j$$</div>
+        <p>Emerges as the strong-coupling ($U \gg t$) limit of the Fermi&ndash;Hubbard model. The effective spin–spin interaction $\boldsymbol{\sigma}_i \cdot \boldsymbol{\sigma}_j = X_iX_j + Y_iY_j + Z_iZ_j$ has strength $4t_{ij}^2/U$.</p>
+      </div>
+
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

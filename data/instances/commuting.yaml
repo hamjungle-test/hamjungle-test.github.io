@@ -1,0 +1,80 @@
+schema_version: '2.0'
+hamiltonian_model: commuting
+instances:
+- schema_version: '2.0'
+  id: clh-comm-001
+  hamiltonian_model: commuting
+  name: Rank-$1$ $2D^*$-CLH
+  equation: $\displaystyle\sum_{j=1}^m h_j$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - BH25
+  conditions:
+  - Each term $h_j$ is a rank-$1$ projector
+  - 'Instance is a $(k,d)$-$2D^*$-CLH: $d$-dimensional qudits on edges; terms on faces and vertices of a polygonal
+    complex'
+  - All terms commute with locality $k = O(\text{poly}(n))$ and local dimension $d = O(\text{poly}(n))$
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Guided reductions
+  - Rounding via Jordan's Lemma
+  - Structure Lemma
+  - Triangulation
+  extras:
+    reductions:
+      from: []
+      to: []
+      other: []
+      note:
+      - Guided reduction to 2-local CLH
+  tags:
+  - commuting
+  - qudit
+  - rank-1-projector
+  - 2d-complex
+  - np
+  notes: ''
+  problem_label: Commuting LH
+- schema_version: '2.0'
+  id: clh-comm-002
+  hamiltonian_model: commuting
+  name: Rank-$1$ $3D^*$-CLH
+  equation: $\displaystyle\sum_{j=1}^m h_j$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - BH25
+  conditions:
+  - Each term $h_j$ is a rank-$1$ projector
+  - Instance is a $(k,d)$-$3D^*$-commuting local Hamiltonian
+  - All terms commute; locality $k = O(\text{poly}(n))$; local dimension $d = O(\text{poly}(n))$
+  - 'Assumption 1 (large minimum degree): $\min_i \deg_H(R_i) \geq 6 > 1/e \cdot d^k$'
+  - Assumption 2 (generalised cubic lattice restrictions)
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Guided reductions
+  - Rounding via Jordan's Lemma
+  - Structure Lemma
+  - Cubulation
+  extras:
+    reductions:
+      from: []
+      to: []
+      other: []
+      note:
+      - Guided reduction to 2-local CLH
+  tags:
+  - commuting
+  - qudit
+  - rank-1-projector
+  - 3d-complex
+  - np
+  notes: ''
+  problem_label: Commuting LH

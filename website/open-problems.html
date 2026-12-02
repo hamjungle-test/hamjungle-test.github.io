@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Problems — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+  <style>
+    .op-list { list-style: none; padding: 0; margin: 0 0 2rem; }
+    .op-list li {
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      border-left: 3px solid var(--border);
+      background: var(--surface);
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+    .op-list li .op-progress {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-sec);
+      font-style: italic;
+    }
+    .op-list.closed li {
+      border-left-color: var(--strong-g, #16a34a);
+      opacity: 0.75;
+    }
+    .op-list.closed li .op-closed-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--strong-g, #16a34a);
+      margin-bottom: 0.25rem;
+    }
+    .section-rule { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html" class="active" aria-current="page">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Open Problems</h1>
+    <p class="subtitle">A curated list of open questions in Hamiltonian complexity. Some have seen recent progress; recently closed problems are listed separately below.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#open">Open Problems</a></li>
+      <li><a href="#recently-closed">Recently Closed</a></li>
+    </ul>
+  </nav>
+
+  <div class="about-body">
+
+    <section id="open">
+      <h2>Open Problems</h2>
+
+      <ul class="op-list">
+        <li>
+          <strong>Bose&ndash;Hubbard on different geometries.</strong>
+          The QMA-hardness proof of <a href="references.html#CGW14">CGW14</a> applies to symmetric $0$&ndash;$1$ graphs with at most one self-loop. What happens on simple graphs? On lattices? On graphs with no self-loops?
+        </li>
+        <li>
+          <strong>HaF Hamiltonian instances.</strong>
+          What are the complexity classifications of the Homogeneous Antiferromagnetic (HaF) instances of common Hamiltonian models?
+        </li>
+        <li>
+          <strong>Ising model on varied geometries.</strong>
+          The complexity of the Ising model is well-understood on some graph families, but many geometries — including natural lattice families with intermediate connectivity — remain unclassified.
+        </li>
+        <li>
+          <strong>Hamiltonians with $J = O(1)$ interaction strengths.</strong>
+          What is the complexity of Hamiltonian problems when interaction strengths are bounded by a constant?
+          <div class="op-progress">Progress has been made in this direction by Piddock <a href="references.html#Pid25">Pid25</a>.</div>
+        </li>
+        <li>
+          <strong>Power-law interactions.</strong>
+          The general model admits algebraically local (not geometrically local) interactions. What is the complexity for interaction strengths of the form $J_{ij} = |i - j|^{-\alpha}$?
+        </li>
+        <li>
+          <strong>Practical BPP algorithm for the ferromagnetic TIM partition function.</strong>
+          The BPP algorithm of Bravyi <a href="references.html#Bra15">Bra15</a> for the ferromagnetic Transverse-Field Ising Model is not practically efficient. Is there a version with better practical performance?
+        </li>
+        <li>
+          <strong>Guided local Hamiltonians for Bose&ndash;Hubbard and Electronic Structure.</strong>
+          Following the guided LH framework <a href="references.html#WLEB25">WLEB25</a>, can similar complexity results be obtained for Bose&ndash;Hubbard and Electronic Structure Hamiltonians?
+        </li>
+        <li>
+          <strong>Hybrid boson&ndash;fermion systems.</strong>
+          Are interacting hybrid systems (bosonic and fermionic degrees of freedom) of interest from a complexity perspective, and can their complexity be characterised?
+        </li>
+        <li>
+          <strong>Complete impact of guiding states.</strong>
+          What is the full picture of how guiding states affect the complexity of local Hamiltonians? The BQP-complete and QCMA-hard variants catalogued here represent only part of the landscape.
+          <div class="op-progress">Progress has been made in this direction by Waite <a href="references.html#Wai25">Wai25</a> and by Weggemans, Folkertsma and Cade <a href="references.html#WFC24">WFC24</a>.</div>
+        </li>
+        <li>
+          <strong>Alternate circuit-to-Hamiltonian constructions.</strong>
+          Are there circuit-to-Hamiltonian constructions that do not require a clock register? Are there constructions that are more physically motivated or that yield better spectral properties?
+        </li>
+        <li>
+          <strong>#P-hardness for partition functions at real temperature.</strong>
+          Is it #P-hard to approximate partition functions at real (positive) inverse temperature $\beta > 0$? The existing hardness results typically require complex $\beta$.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="section-rule">
+
+    <section id="recently-closed">
+      <h2>Recently Closed</h2>
+      <p>These problems were previously open and have since been resolved (or substantially resolved) by the following results.</p>
+
+      <ul class="op-list closed">
+        <li>
+          <span class="op-closed-label">Closed</span><br>
+          <strong>Robust framework for local Hamiltonians with restricted ground states.</strong>
+          Can a systematic framework of local Hamiltonian problems with restricted (guided) ground states be defined that encompasses multiple Hamiltonian models?
+          <div class="op-progress"><a href="references.html#WLEB25">WLEB25</a> presents such a framework, covering a range of models including the Fermi&ndash;Hubbard model.</div>
+        </li>
+        <li>
+          <span class="op-closed-label">Closed</span><br>
+          <strong>Guided local Hamiltonian for the Fermi&ndash;Hubbard model.</strong>
+          Does the Fermi&ndash;Hubbard Hamiltonian admit guided local Hamiltonian complexity results analogous to those known for the general $k$-local setting?
+          <div class="op-progress"><a href="references.html#WLEB25">WLEB25</a> resolves this, establishing guided LH results for the Fermi&ndash;Hubbard model.</div>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

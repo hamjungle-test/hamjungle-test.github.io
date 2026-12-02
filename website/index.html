@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>The Hamiltonian <span>Jungle</span></h1>
+  <p>A catalogue of complexity results for Hamiltonian problems</p>
+</div>
+
+<div class="index-content">
+  <p class="section-label">Hamiltonian models</p>
+
+  <div class="model-grid">
+
+    <a href="2-local-pauli.html" class="model-card">
+      <h3>2-Local Pauli</h3>
+      <p class="model-desc">General 2-local interactions on qubits expressed in the Pauli basis.</p>
+      <div class="model-meta">
+        <span class="model-tag">qubit</span>
+        <span class="model-tag">2-local</span>
+      </div>
+      <div class="model-count">21 results</div>
+    </a>
+
+    <a href="k-local.html" class="model-card">
+      <h3>k-Local</h3>
+      <p class="model-desc">General $k$-local Hamiltonians on qubits.</p>
+      <div class="model-meta">
+        <span class="model-tag">qubit</span>
+        <span class="model-tag">k-local</span>
+      </div>
+      <div class="model-count">25 results</div>
+    </a>
+
+    <a href="stoquastic.html" class="model-card">
+      <h3>Stoquastic</h3>
+      <p class="model-desc">Hamiltonians with non-positive off-diagonal entries in the computational basis.</p>
+      <div class="model-meta">
+        <span class="model-tag">qubit</span>
+        <span class="model-tag">sign-free</span>
+      </div>
+      <div class="model-count">19 results</div>
+    </a>
+
+    <a href="heisenberg.html" class="model-card">
+      <h3>Heisenberg</h3>
+      <p class="model-desc">Isotropic spin-spin interactions $J(XX+YY+ZZ)$.</p>
+      <div class="model-meta">
+        <span class="model-tag">qubit</span>
+        <span class="model-tag">spin-system</span>
+      </div>
+      <div class="model-count">13 results</div>
+    </a>
+
+    <a href="ising.html" class="model-card">
+      <h3>Ising</h3>
+      <p class="model-desc">Ising interactions $J_{ij}Z_iZ_j$ with a transverse field $h_iX_i$.</p>
+      <div class="model-meta">
+        <span class="model-tag">qubit</span>
+        <span class="model-tag">spin-system</span>
+      </div>
+      <div class="model-count">11 results</div>
+    </a>
+
+    <a href="3-local.html" class="model-card">
+      <h3>3-Local</h3>
+      <p class="model-desc">General $3$-local Hamiltonians on qubits.</p>
+      <div class="model-meta">
+        <span class="model-tag">qubit</span>
+        <span class="model-tag">3-local</span>
+      </div>
+      <div class="model-count">6 results</div>
+    </a>
+
+    <a href="commuting.html" class="model-card">
+      <h3>Commuting</h3>
+      <p class="model-desc">Hamiltonians where local terms mutually commute $[h_j, h_{j'}]=0$.</p>
+      <div class="model-meta">
+        <span class="model-tag">qudit</span>
+        <span class="model-tag">commuting</span>
+      </div>
+      <div class="model-count">2 results</div>
+    </a>
+
+    <a href="fermi-hubbard.html" class="model-card">
+      <h3>Fermi-Hubbard</h3>
+      <p class="model-desc">Fermionic hopping with on-site repulsion.</p>
+      <div class="model-meta">
+        <span class="model-tag">fermion</span>
+        <span class="model-tag">lattice</span>
+      </div>
+      <div class="model-count">4 results</div>
+    </a>
+
+    <a href="qudit.html" class="model-card">
+      <h3>Qudit</h3>
+      <p class="model-desc">Local Hamiltonians on $d$-dimensional particles.</p>
+      <div class="model-meta">
+        <span class="model-tag">qudit</span>
+        <span class="model-tag">1D</span>
+      </div>
+      <div class="model-count">4 results</div>
+    </a>
+
+    <a href="weakly-interacting.html" class="model-card">
+      <h3>Weakly Interacting</h3>
+      <p class="model-desc">Classical Hamiltonians with small quantum perturbations.</p>
+      <div class="model-meta">
+        <span class="model-tag">qubit</span>
+        <span class="model-tag">perturbative</span>
+      </div>
+      <div class="model-count">2 results</div>
+    </a>
+
+    <a href="electronic-structure.html" class="model-card">
+      <h3>Electronic Structure</h3>
+      <p class="model-desc">The second-quantised electronic Hamiltonian.</p>
+      <div class="model-meta">
+        <span class="model-tag">fermion</span>
+        <span class="model-tag">4-local</span>
+      </div>
+      <div class="model-count">2 results</div>
+    </a>
+
+    <a href="bose-hubbard.html" class="model-card">
+      <h3>Bose-Hubbard</h3>
+      <p class="model-desc">Bosonic hopping and on-site repulsion.</p>
+      <div class="model-meta">
+        <span class="model-tag">boson</span>
+        <span class="model-tag">lattice</span>
+      </div>
+      <div class="model-count">2 results</div>
+    </a>
+
+  </div><!-- .model-grid -->
+
+  <p class="section-label">Reference & Background</p>
+  <div class="model-grid" style="margin-bottom:0">
+    <a href="glossary.html" class="model-card" style="height: 100px;">
+      <h3>Complexity Classes &amp; Problems</h3>
+      <p class="model-desc">Formal definitions.</p>
+    </a>
+    <a href="references.html" class="model-card" style="height: 100px;">
+      <h3>References</h3>
+      <p class="model-desc">Bibliography for results</p>
+    </a>
+    <a href="about.html" class="model-card" style="height: 100px;">
+      <h3>About</h3>
+      <p class="model-desc">Background of the project.</p>
+    </a>
+  </div>
+
+</div><!-- .index-content -->
+
+</body>
+</html>

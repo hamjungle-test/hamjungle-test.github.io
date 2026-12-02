@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weakly Interacting Hamiltonian — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Weakly-Interacting Hamiltonian</h1>
+    <p class="subtitle">A weakly-interacting Hamiltonian has a tensor-product single-site part $\sum_v \phi_v$ and an interaction part $\lambda \sum_e \psi_e$ with a small coupling constant $\lambda$. The perturbative regime $|\lambda| \ll 1$ allows cluster expansion methods to give efficient algorithms.</p>
+    <div class="model-equation">$H = \displaystyle\sum_{v\in V}\phi_v + \lambda \displaystyle\sum_{e\in E} \psi_e$</div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#partition-function">Partition Function</a></li>
+      <li><a href="#approximate-sampling">Approximate Sampling</a></li>
+    </ul>
+  </nav>
+
+  <section class="problem-group" id="partition-function">
+    <div class="problem-group-header"><h2>Partition Function</h2><span class="problem-group-count">1 result</span></div>
+    <div class="instance-card cc-algo" id="pfp-wi-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">pfp-wi-001</div><div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div></div>
+        <span class="complexity-badge badge-algo">FPTAS</span>
+      </div>
+      <h3 class="card-title">Weakly-Interacting Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{v\in V}\phi_v + \lambda \displaystyle\sum_{e\in E} \psi_e$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>$G = (V,E)$ is a graph of bounded degree $\Delta$ and maximum rank $r$</li>
+        <li>$\|\phi_v\|, \|\psi_e\| \leq 1$</li>
+        <li>$|\lambda| \leq \dfrac{e^{-2r\beta}}{e^4 \beta \Delta \binom{r}{2}}$</li>
+      </ul></div>
+      <div class="card-section"><div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Cluster expansion</span></div>
+      </div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#MW26" class="ref-chip">MW26</a></div>
+    </div>
+  </section>
+
+  <section class="problem-group" id="approximate-sampling">
+    <div class="problem-group-header"><h2>Approximate Sampling</h2><span class="problem-group-count">1 result</span></div>
+    <div class="instance-card cc-algo" id="as-wi-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">as-wi-001</div><div class="card-problem"><a href="glossary.html#approximate-sampling">Approximate Sampling</a></div></div>
+        <span class="complexity-badge badge-algo">EASS</span>
+      </div>
+      <h3 class="card-title">Weakly-Interacting Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{v\in V}\phi_v + \lambda \displaystyle\sum_{e\in E} \psi_e$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>$G = (V,E)$ is a graph of bounded degree $\Delta$ and maximum rank $r$</li>
+        <li>$\|\phi_v\|, \|\psi_e\| \leq 1$</li>
+        <li>$|\lambda| \leq \dfrac{e^{-2r\beta}}{e^4 \beta \Delta \binom{r}{2}}$</li>
+      </ul></div>
+      <div class="card-section"><div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Cluster expansion</span></div>
+      </div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#MW26" class="ref-chip">MW26</a></div>
+      <div class="card-notes">EASS = Efficient Approximate Sampling Scheme.</div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

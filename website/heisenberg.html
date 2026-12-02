@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heisenberg Hamiltonian — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <h1>Heisenberg Hamiltonian</h1>
+    <p class="subtitle">The Heisenberg Hamiltonian describes isotropic spin-spin interactions with equal coupling strengths for all three Pauli components. The sign of $J_{ij}$ determines whether interactions are ferromagnetic ($J < 0$) or antiferromagnetic ($J > 0$).</p>
+    <div class="model-equation">$H = J\displaystyle\sum_{\{i,j\}\in E} \big(X_iX_j + Y_iY_j + Z_iZ_j\big) - \displaystyle\sum_{i \in V} \boldsymbol{B}_i \cdot \boldsymbol{\sigma}_i$</div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#local-hamiltonian">Local Hamiltonian</a></li>
+      <li><a href="#quantum-max-cut-spin-s">Quantum Max-Cut (Spin-$S$)</a></li>
+      <li><a href="#quantum-max-cut-product-state">Quantum Max-Cut Product State</a></li>
+      <li><a href="#approximate-simulation">Approximate Simulation</a></li>
+      <li><a href="#quantum-max-cut">Quantum Max-Cut</a></li>
+      <li><a href="#guided-berry-phase-estimation">Guided Berry Phase Estimation</a></li>
+    </ul>
+  </nav>
+
+  <!-- LOCAL HAMILTONIAN -->
+  <section class="problem-group" id="local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Local Hamiltonian</h2>
+      <span class="problem-group-count">8 results</span>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-heis-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-heis-001</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The Heisenberg Hamiltonian</h3>
+      <div class="card-equation">$H=J\displaystyle\sum_{\{i,j\}\in E} \big(X_iX_j + Y_iY_j + Z_iZ_j\big) -\displaystyle\sum_{i\in V} \boldsymbol{B}_i \cdot \boldsymbol{\sigma}_i$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$J>0$ or $J<0$</li>
+          <li>$\Lambda = (V,E)$ representing a spatially sparse lattice</li>
+          <li>External fields of the form $-\displaystyle\sum_{i} \boldsymbol{B}_i \cdot \boldsymbol{\sigma}_i$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Pauli Coupling gadget</span>
+          <span class="technique-tag">Pauli-to-Ising gadget</span>
+          <span class="technique-tag">Ising-to-$XX$ gadget</span>
+        </div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>General 2-local Pauli Hamiltonian</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>Fermi-Hubbard Hamiltonian with external fields</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#SV09" class="ref-chip">SV09</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-heis-101">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-heis-101</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The Heisenberg Hamiltonian (weighted)</h3>
+      <div class="card-equation">$H=\displaystyle\sum_{\{i,j\}\in E} J_{ij}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$G = (V,E)$ representing an interaction graph</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Weighted $(xyz/.)$ Hamiltonian</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>IaF-Heisenberg Hamiltonian</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>Heisenberg Hamiltonian on a 2D square lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#CM16" class="ref-chip">CM16</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-heis-102">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-heis-102</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The Heisenberg Hamiltonian (2D square lattice)</h3>
+      <div class="card-equation">$H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$\Lambda = (V,E)$ representing a 2D square lattice</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Weighted $(xyz/.)$ Hamiltonian on a 2D square lattice</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>Heisenberg Hamiltonian on a 2D triangular lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#CMP18" class="ref-chip">CMP18</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-heis-105">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-heis-105</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The Heisenberg Hamiltonian (2D triangular lattice)</h3>
+      <div class="card-equation">$H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$\Lambda = (V,E)$ representing a 2D triangular lattice</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Weighted $(xyz/.)$ Hamiltonian on a 2D square lattice</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>$(xy/.)$ Hamiltonian on a 2D triangular lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#CMP18" class="ref-chip">CMP18</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-heis-110">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-heis-110</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The IaF-Heisenberg Hamiltonian</h3>
+      <div class="card-equation">$H=\displaystyle\sum_{\{i,j\}\in E} J_{ij}^{(\geq 0)}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$J_{ij} \geq 0$ (antiferromagnetic)</li>
+          <li>$G = (V,E)$ representing an interaction graph</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Heisenberg Hamiltonian</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>IaF-Heisenberg Hamiltonian on a 2D triangular lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#PM15" class="ref-chip">PM15</a>
+      </div>
+      <div class="card-notes">IaF = Isotropic antiferromagnetic</div>
+    </div>
+
+    <div class="instance-card cc-StoqMA" id="lh-heis-113">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-heis-113</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-StoqMA">StoqMA</span>
+      </div>
+      <h3 class="card-title">The IaF-Heisenberg Hamiltonian (bipartite lattice)</h3>
+      <div class="card-equation">$H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}^{(\geq 0)}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$J_{ij} \geq 0$ (antiferromagnetic)</li>
+          <li>$\Lambda = (V,E)$ representing a 2D bipartite lattice</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>IaF-Heisenberg Hamiltonian on a general graph</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>Ferromagnetic Heisenberg Hamiltonian on a bipartite lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#PM15" class="ref-chip">PM15</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-heis-114">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-heis-114</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The IaF-Heisenberg Hamiltonian (triangular lattice)</h3>
+      <div class="card-equation">$H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}^{(\geq 0)}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$J_{ij} \geq 0$ (antiferromagnetic)</li>
+          <li>$\Lambda = (V,E)$ representing a 2D triangular lattice</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Positive subdivision gadget</span>
+          <span class="technique-tag">Negative subdivision gadget</span>
+        </div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>IaF weighted $(xyz/.)$ Hamiltonian on a 2D triangular lattice</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>IaF-$(xy/.)$ Hamiltonian on a 2D triangular lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#PM15" class="ref-chip">PM15</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-StoqMA" id="lh-heis-115">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-heis-115</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-StoqMA">StoqMA</span>
+      </div>
+      <h3 class="card-title">The Ferromagnetic Heisenberg Hamiltonian (bipartite)</h3>
+      <div class="card-equation">$H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}^{(\leq 0)}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$J_{ij} \leq 0$ (ferromagnetic)</li>
+          <li>$\Lambda = (V,E)$ representing a 2D bipartite lattice</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>IaF-Heisenberg Hamiltonian on a general graph</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>Ferromagnetic Heisenberg Hamiltonian on a bipartite lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#PM15" class="ref-chip">PM15</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- QUANTUM MAX-CUT SPIN-S -->
+  <section class="problem-group" id="quantum-max-cut-spin-s">
+    <div class="problem-group-header">
+      <h2>Quantum Max-Cut (Spin-$S$)</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-QMA" id="qmcs-heis-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">qmcs-heis-001</div>
+          <div class="card-problem"><a href="glossary.html#quantum-max-cut-spin-s">Quantum Max-Cut (Spin-$S$)</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The Heisenberg Hamiltonian (Quantum Max-Cut, Spin-$S$)</h3>
+      <div class="card-equation">$H_{\text{QMC}_S} = \frac{1}{2}\displaystyle\sum_{\{i,j\}\in E} w_{ij}\left(I - \frac{1}{S^2}(\boldsymbol{S}_i \cdot \boldsymbol{S}_j)\right)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$w_{ij} \geq 0$, $w_{ij} = O(\text{poly}(n))$</li>
+          <li>$\boldsymbol{S} = (S^{1}, S^{2}, S^{3})$ are spin-$S$ operators</li>
+          <li>$S \to \infty$</li>
+          <li>$G = (V,E)$ represents an edge-weighted graph</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#BP24" class="ref-chip">BP24</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- QUANTUM MAX-CUT PRODUCT STATE -->
+  <section class="problem-group" id="quantum-max-cut-product-state">
+    <div class="problem-group-header">
+      <h2>Quantum Max-Cut Product State</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-QMA" id="qmcps-heis-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">qmcps-heis-001</div>
+          <div class="card-problem"><a href="glossary.html#quantum-max-cut-product-state">Quantum Max-Cut Product State</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The Heisenberg Hamiltonian (Quantum Max-Cut, Product State)</h3>
+      <div class="card-equation">$H_{\text{QMC}} = \frac{1}{2}\displaystyle\sum_{\{i,j\}\in E} w_{ij}\left(I - \frac{1}{S^2}(\boldsymbol{S}_i \cdot \boldsymbol{S}_j)\right)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$w_{ij} \geq 0$, $w_{ij} = O(\text{poly}(n))$</li>
+          <li>$\boldsymbol{S} = (S^{1}, S^{2}, S^{3})$ are spin-$1/2$ operators</li>
+          <li>$G = (V,E)$ represents an edge-weighted graph</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#KPT24" class="ref-chip">KPT+24</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- APPROXIMATE SIMULATION -->
+  <section class="problem-group" id="approximate-simulation">
+    <div class="problem-group-header">
+      <h2>Approximate Simulation</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-PQMAlog" id="apxsim-heis-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">apxsim-heis-001</div>
+          <div class="card-problem"><a href="glossary.html#approximate-simulation">Approximate Simulation</a></div>
+        </div>
+        <span class="complexity-badge badge-PQMAlog">P<sup>QMA[log]</sup>-complete</span>
+      </div>
+      <h3 class="card-title">The Heisenberg Hamiltonian with 4-local Observable $A$</h3>
+      <div class="card-equation">$\displaystyle\sum_{\{i,j\} \in E} X_iX_j + Y_iY_j + Z_iZ_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$G = (V,E)$ represents an edge-weighted graph</li>
+          <li>Observable $A$ is a 4-local operator</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Perturbation theory gadgets</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#GPY19" class="ref-chip">GPY19</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- QUANTUM MAX-CUT -->
+  <section class="problem-group" id="quantum-max-cut">
+    <div class="problem-group-header">
+      <h2>Quantum Max-Cut</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-NP" id="qmc-heis-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">qmc-heis-001</div>
+          <div class="card-problem"><a href="glossary.html#quantum-max-cut">Quantum Max-Cut</a></div>
+        </div>
+        <span class="complexity-badge badge-NP">NP-hard to approximate</span>
+      </div>
+      <h3 class="card-title">Quantum Max-Cut Hamiltonian</h3>
+      <div class="card-equation">$H_{\text{QMC}}(G) = \dfrac{1}{4}\displaystyle\sum_{\{i,j\}\in E} w_{ij}(I - X_iX_j - Y_iY_j - Z_iZ_j)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Edge weights $w_{ij} \geq 0$</li>
+          <li>$G = (V,E)$ represents an arbitrary graph</li>
+          <li>Approximation within any constant factor $&lt; 1$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Reduction from constraint satisfaction over spins</span>
+          <span class="technique-tag">Hardness of quantum value approximation</span>
+        </div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Pid25" class="ref-chip">Pid25</a>
+      </div>
+      <div class="card-notes">Piddock 2025. Quantum Max-Cut is NP-hard to approximate within any constant factor strictly less than 1 — the quantum analogue of classical Max-Cut inapproximability.</div>
+    </div>
+
+  </section>
+
+  <!-- GUIDED BERRY PHASE ESTIMATION -->
+  <section class="problem-group" id="guided-berry-phase-estimation">
+    <div class="problem-group-header">
+      <h2>Guided Berry Phase Estimation</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-BQP" id="gbpe-heis-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">gbpe-heis-001</div>
+          <div class="card-problem"><a href="glossary.html#guided-berry-phase-estimation">Guided Berry Phase Estimation</a></div>
+        </div>
+        <span class="complexity-badge badge-BQP">BQP-complete</span>
+      </div>
+      <h3 class="card-title">Guided Berry Phase Estimation for Weighted Heisenberg Hamiltonians on 2D Lattices</h3>
+      <div class="card-equation">$\left\{\displaystyle\sum_{\langle i,j\rangle} J_{ij}(s)\,(X_iX_j + Y_iY_j + Z_iZ_j)\right\}_{s \in [0,1]}$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Weighted Heisenberg interactions $J_{ij}(s)$ varying continuously with parameter $s$</li>
+          <li>$\Lambda = (V,E)$ representing a 2D square or triangular lattice</li>
+          <li>Family is $C^2$ with $H(0) = H(1)$, non-degenerate ground state, and inverse-polynomial spectral gap</li>
+          <li>Guiding state $|\xi\rangle$ provided with inverse-polynomial overlap with the ground state of $H(0)$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Schuch-Verstraete perturbative gadget reduction (adapted to parameterised interactions)</span>
+          <span class="technique-tag">Parameterised Schrieffer-Wolff transformation</span>
+        </div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>2-local qubit Guided Berry Phase Estimation</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Wai26" class="ref-chip">Wai26</a>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- .page-wrap -->
+</body>
+</html>

@@ -1,0 +1,61 @@
+schema_version: '2.0'
+hamiltonian_model: electronic-structure
+instances:
+- schema_version: '2.0'
+  id: lh-elst-001
+  hamiltonian_model: electronic-structure
+  name: The Electronic Structure Hamiltonian
+  equation: $\displaystyle\sum_{i,j \in [n]}\displaystyle\sum_{\sigma} t_{ij} c_{i\sigma}^\dagger c_{j\sigma} +
+    \frac{1}{2} \displaystyle\sum_{i,j,k,l \in [n]}\displaystyle\sum_{\sigma,\tau} u_{ijkl}c_{i\sigma}^\dagger c_{j\tau}^\dagger
+    c_{k\tau} c_{l\sigma}$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - OIWF21
+  - SV09
+  conditions:
+  - Fixed-basis set
+  - Fixed particle number $n$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Fermi-Hubbard Hamiltonian
+      to: []
+      other: []
+  tags:
+  - electronic-structure
+  - fermionic
+  - quantum-chemistry
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: nr-elst-001
+  hamiltonian_model: electronic-structure
+  name: N-Representability Problem
+  equation: $\displaystyle\min_{\Gamma \in N\text{-rep}} \mathrm{Tr}(H \Gamma)$
+  problem: n-representability
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - LCV07
+  conditions:
+  - A 2-particle reduced density matrix $\Gamma$
+  - An $N$-electron Hamiltonian $H$ expressed as a 2-body operator
+  techniques:
+  - Reduction from $k$-local Hamiltonian
+  - Consistency of local density matrices
+  extras: {}
+  tags:
+  - electronic-structure
+  - n-representability
+  - qma-complete
+  - density-matrix
+  notes: ''
+  problem_label: N-Representability

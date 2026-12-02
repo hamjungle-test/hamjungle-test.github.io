@@ -1,0 +1,62 @@
+schema_version: '2.0'
+hamiltonian_model: bose-hubbard
+instances:
+- schema_version: '2.0'
+  id: lh-bh-001
+  hamiltonian_model: bose-hubbard
+  name: The Bose-Hubbard Hamiltonian
+  equation: $\displaystyle\sum_{\{i,j\} \in E} A(G)_{ij}\, a_{i}^{\dagger} a_{j} + U \displaystyle\sum_{i \in V}
+    n_i(n_i - 1)$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - CGW14
+  conditions:
+  - $U > 0$
+  - $G = (V,E)$ is an interaction graph with a $0$-$1$ symmetric adjacency matrix $A(G)$
+  - Fixed particle number $N$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Frustration-free Bose-Hubbard Hamiltonian
+      to: []
+      other: []
+  tags:
+  - bose-hubbard
+  - bosonic
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-bh-002
+  hamiltonian_model: bose-hubbard
+  name: Interacting Bosons on a Lattice
+  equation: $\displaystyle -t \sum_{\langle i,j \rangle} (a_i^\dagger a_j + a_j^\dagger a_i) + U \sum_i n_i(n_i
+    - 1) - \mu \sum_i n_i$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-hard
+    complexity_class: QMA
+    result_type: hard
+  references:
+  - WMN10
+  conditions:
+  - Bosons on a 2D lattice
+  - Hard-core or soft-core bosons with on-site repulsion $U > 0$
+  - Fixed total particle number
+  techniques:
+  - Reduction from 2-local qubit Hamiltonian
+  - Jordan-Wigner transformation for bosons
+  extras: {}
+  tags:
+  - bose-hubbard
+  - bosonic
+  - 2d-lattice
+  - qma-hard
+  notes: Wei–Mosca–Nayak 2010. QMA-hard via a reduction from general 2-local qubit Hamiltonians, establishing quantum
+    hardness for a broader class of bosonic lattice models.
+  problem_label: Local Hamiltonian

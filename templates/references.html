@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>References</h1>
+    <p class="subtitle">Full bibliography for all results in the catalogue. Entries marked <span class="ref-stub-badge">stub</span> need their bibliographic details filled in.</p>
+  </div>
+  {% for reference in reference_list %}
+  <div id="{{ reference.get('anchor', reference.id|anchor) }}" class="ref-entry">
+    <div class="ref-key">{{ reference.id }}{% if reference.get('stub') %} <span class="ref-stub-badge">stub</span>{% endif %}</div>
+    <div class="ref-body">
+      <div class="ref-authors">{{ reference.authors|join(', ') }}</div>
+      <div class="ref-title">{{ reference.title|inline }}</div>
+      <div class="ref-venue">{{ reference|venue_line }}</div>
+      <div class="ref-links">
+        {% if reference.get('arxiv') %}<a href="https://arxiv.org/abs/{{ reference.arxiv|arxiv_id }}">arXiv:{{ reference.arxiv|arxiv_id }}</a>{% endif %}
+        {% if reference.get('doi') %}<a href="https://doi.org/{{ reference.doi }}">DOI</a>{% elif reference.get('url') %}<a href="{{ reference.url }}">Link</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

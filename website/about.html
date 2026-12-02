@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html" class="active">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>About</h1>
+    <p class="subtitle">Background on the Hamiltonian Jungle project.</p>
+  </div>
+
+  <div class="about-body">
+    <h2>What is this?</h2>
+    <p>The Hamiltonian Jungle is a catalogue of complexity results for Hamiltonian problems in quantum complexity theory. Each entry — called an <em>instance</em> — records a specific Hamiltonian model under specific conditions, the complexity-theoretic result that holds, the techniques used, and the bibliographic reference.</p>
+
+    <p>The site currently covers 111 results across 12 Hamiltonian models and 42 problem types, ranging from QMA-completeness results for the Local Hamiltonian problem to efficient classical algorithms for partition functions.</p>
+
+    <h2>Cite us</h2>
+<pre><code>@misc{hamiltonianjungle2023,
+  title  = {{The Hamiltonian Jungle}},
+  author = {Waite, Gabriel and Mann, Ryan L and Elman, Samuel J},
+  year   = {2023},
+  url = {https://hamiltonianjungle.xyz},
+  note = {Online resource for Hamiltonian complexity}
+}</code></pre>
+    
+    <h2>Jungle rangers</h2>
+    <div class="people-grid">
+  <article class="people-card">
+    <img class="people-card__photo" src="media/graphics/gabrielwaite.jpg" alt="" />
+    <div>
+      <h3 class="people-card__title">Gabe of the Jungle</h3>
+      <p><strong>Gabriel Waite</strong><br />
+        <span class="people-card__role">PhD Student</span>
+      </p>
+      <blockquote class="people-card__quote">“Watch out for that tree!”</blockquote>
+      <p>
+        <a href="mailto:gabe.waite@uts.edu.au">gabe.waite@uts.edu.au</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="people-card">
+    <img class="people-card__photo" src="media/graphics/ryanmann.jpg" alt="" />
+    <div>
+      <h3 class="people-card__title">Jungle Sloth</h3>
+      <p><strong>Ryan Mann</strong><br />
+        <span class="people-card__role">Postdoctoral Fellow</span>
+      </p>
+      <blockquote class="people-card__quote">“Jungle is massive!”</blockquote>
+      <p><a href="https://www.ryanmann.org">ryanmann.org</a></p>
+    </div>
+  </article>
+
+  <article class="people-card">
+    <img class="people-card__photo" src="media/graphics/samelman.jpeg" alt="" />
+    <div>
+      <h3 class="people-card__title">Jungle Promoter</h3>
+      <p><strong>Sam Elman</strong><br />
+        <span class="people-card__role">Postdoctoral Fellow</span>
+      </p>
+      <blockquote class="people-card__quote">
+        “In the jungle you must wait until the dice rolls five or eight.”
+      </blockquote>
+    </div>
+  </article>
+</div>
+
+    <h2>Scope</h2>
+    <p>Our aim is to provide a comprehensive and structured overview of known complexity results for Hamiltonian problems, making it easier for researchers to navigate the landscape and identify connections between different models and problem types.</p>
+
+    <h2>Data schema</h2>
+    <p>All data is stored as JSON in <code>data/</code> under a versioned schema (currently v2.0). Each Hamiltonian model has its own instance file in <code>data/instances/</code>. The schema is documented in <code>SCHEMA.md</code> and <code>data/schema.json</code>.</p>
+
+    <p>Key schema design decisions:</p>
+    <ul style="color: var(--text-sec); font-size: 1rem;">
+      <li>Complexity results are stored as structured objects <code>{statement, complexity_class, result_type}</code>.</li>
+      <li>Reductions are stored as <code>{from: [], to: [], other: []}</code>.</li>
+      <li>References are arrays of citation keys.</li>
+      <li>Instance IDs follow the format <code>{problem_abbrev}-{model_abbrev}-{NNN}</code> (e.g. <code>lh-2lh-004</code>).</li>
+    </ul>
+
+    <h2>Contributing</h2>
+    <p>Missing results, corrections, and new entries are welcome. The source data lives in the <code>data/</code> directory. To add a new result, create an entry in the appropriate <code>data/instances/*.json</code> file following the schema documented in <code>SCHEMA.md</code>. If the reference does not yet appear in <code>data/references.json</code>, add it there first.</p>
+
+    <h2>Mathematics rendering</h2>
+    <p>This site uses <a href="https://katex.org/">KaTeX</a> LaTeX rendering.</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Local Hamiltonian — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>3-Local Hamiltonian</h1>
+    <p class="subtitle">3-local qubit Hamiltonians — an important intermediate step in the reduction chain from $k$-local to 2-local. Covers both the standard Local Hamiltonian problem and several variants.</p>
+    <div class="model-equation">$H = \displaystyle\sum_{j=1}^{m} H_j, \quad \text{each } H_j \text{ acts on at most 3 qubits}$</div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#local-hamiltonian">Local Hamiltonian</a></li>
+      <li><a href="#quantum-satisfiability">Quantum Satisfiability</a></li>
+      <li><a href="#guided-pinned-local-hamiltonian">Guided Pinned LH</a></li>
+      <li><a href="#pinned-commuting-local-hamiltonian">Pinned Commuting LH</a></li>
+      <li><a href="#pinned-local-hamiltonian">Pinned Local Hamiltonian</a></li>
+      <li><a href="#succinct-state-local-hamiltonian">Succinct State LH</a></li>
+    </ul>
+  </nav>
+
+  <section class="problem-group" id="local-hamiltonian">
+    <div class="problem-group-header"><h2>Local Hamiltonian</h2><span class="problem-group-count">1 result</span></div>
+    <div class="instance-card cc-QMA" id="lh-3lh-013">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">lh-3lh-013</div><div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div></div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The 3-local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul><li>$m = O\big(\text{poly}(n)\big)$</li><li>Each $H_j$ acts on at most 3 of the $n$ qubits</li></ul></div>
+      <div class="reductions-block"><div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>5-local Hamiltonian</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>3-local Hamiltonian on a spatially sparse lattice</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>3-local real Hamiltonian</span></div>
+      </div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#KR03" class="ref-chip">KR03</a></div>
+    </div>
+  </section>
+
+  <!-- QUANTUM SATISFIABILITY -->
+  <section class="problem-group" id="quantum-satisfiability">
+    <div class="problem-group-header"><h2>Quantum Satisfiability</h2><span class="problem-group-count">1 result</span></div>
+    <div class="instance-card cc-QMA1" id="qsat-3lh-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">qsat-3lh-001</div><div class="card-problem">Quantum Satisfiability</div></div>
+        <span class="complexity-badge badge-QMA1">QMA₁-complete</span>
+      </div>
+      <h3 class="card-title">Quantum 3-SAT</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m \Pi_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>Each $\Pi_j$ is a 3-local projector on $n$ qubits</li>
+        <li>Decide if the ground energy is $0$ (yes) or at least $\Omega(1/\text{poly}(n))$ (no)</li>
+      </ul></div>
+      <div class="card-section"><div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Clock Hamiltonian construction</span><span class="technique-tag">Perfect completeness amplification</span></div>
+      </div>
+      <div class="reductions-block"><div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary QMA₁ circuits</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>Quantum $k$-SAT for $k \geq 3$</span></div>
+      </div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#GN13" class="ref-chip">GN13</a></div>
+      <div class="card-notes">Gosset–Nagaj 2013. Combined with Bravyi's result that Quantum 2-SAT is in P, this establishes a sharp computational transition at $k = 3$.</div>
+    </div>
+  </section>
+
+  <section class="problem-group" id="guided-pinned-local-hamiltonian">
+    <div class="problem-group-header"><h2>Guided Pinned Local Hamiltonian</h2><span class="problem-group-count">1 result</span></div>
+    <div class="instance-card cc-BQP" id="gplh-3lh-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">gplh-3lh-001</div><div class="card-problem"><a href="glossary.html#guided-pinned-local-hamiltonian">Guided Pinned LH</a></div></div>
+        <span class="complexity-badge badge-BQP">BQP-complete</span>
+      </div>
+      <h3 class="card-title">Pinned 3-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul><li>Each $H_j$ acts on at most $3$ of the $n$ qubits</li><li>Each term $H_j$ is stoquastic</li></ul></div>
+      <div class="reductions-block"><div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Underlying (non-pinned) 2-local Hamiltonian BQP-complete instance of the guided local Hamiltonian problem</span></div>
+      </div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#Wai25" class="ref-chip">Wai25</a><a href="references.html#WLEB25" class="ref-chip">WLEB25</a></div>
+    </div>
+  </section>
+
+  <section class="problem-group" id="pinned-commuting-local-hamiltonian">
+    <div class="problem-group-header"><h2>Pinned Commuting Local Hamiltonian</h2><span class="problem-group-count">1 result</span></div>
+    <div class="instance-card cc-QMA" id="pclh-3lh-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">pclh-3lh-001</div><div class="card-problem"><a href="glossary.html#pinned-commuting-local-hamiltonian">Pinned Commuting LH</a></div></div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">Pinned Commuting 3-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j'$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>The underlying (non-pinned) Hamiltonian is 2-local with $m = \text{poly}(n)$ and gap $b - a = \Omega(1/\text{poly}(n))$</li>
+        <li>One auxiliary qubit pinned in $|0\rangle$</li>
+        <li>$H$'s terms commute and act on at most 3 qubits</li>
+        <li>Local terms drawn from $\{Z, X, ZX, XX, ZZ, ZZX, XXX\}$</li>
+      </ul></div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#NHES20" class="ref-chip">NHES20</a></div>
+    </div>
+  </section>
+
+  <section class="problem-group" id="pinned-local-hamiltonian">
+    <div class="problem-group-header"><h2>Pinned Local Hamiltonian</h2><span class="problem-group-count">1 result</span></div>
+    <div class="instance-card cc-QMA" id="plh-3lh-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">plh-3lh-001</div><div class="card-problem"><a href="glossary.html#pinned-local-hamiltonian">Pinned LH</a></div></div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">Pinned Stoquastic 3-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>Each $H_j$ acts on at most $3$ qubits; each term is stoquastic</li>
+        <li>The underlying (non-pinned) Hamiltonian is 2-local with $m = \text{poly}(n)$ and gap $b - a = \Omega(1/\text{poly}(n))$</li>
+        <li>One auxiliary qubit pinned in $|-\rangle$</li>
+      </ul></div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#NHES20" class="ref-chip">NHES20</a></div>
+    </div>
+  </section>
+
+  <section class="problem-group" id="succinct-state-local-hamiltonian">
+    <div class="problem-group-header"><h2>Succinct State Local Hamiltonian</h2><span class="problem-group-count">1 result</span></div>
+    <div class="instance-card cc-MA" id="sslh-3lh-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">sslh-3lh-001</div><div class="card-problem"><a href="glossary.html#succinct-state-local-hamiltonian">Succinct State LH</a></div></div>
+        <span class="complexity-badge badge-MA">MA-complete</span>
+      </div>
+      <h3 class="card-title">The 3-local Hamiltonian with a Succinct Ground State</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>Each $H_j$ acts on at most $3$ of the $n$ qubits</li>
+        <li>The ground state has amplitudes exactly expressible in a polynomial number of bits</li>
+        <li>$m = O\big(\text{poly}(n)\big)$</li>
+      </ul></div>
+      <div class="card-section"><div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Circuit-to-Hamiltonian construction</span><span class="technique-tag">Fixed-node Hamiltonian mapping</span></div>
+      </div>
+      <div class="reductions-block"><div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary MA circuits</span></div>
+      </div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#WL25" class="ref-chip">WL25</a></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

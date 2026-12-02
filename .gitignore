@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+website/.build/
+website/.backups/
+.build/
+.backups/
+**.egg-info

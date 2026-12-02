@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qudit Local Hamiltonian — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Qudit Local Hamiltonian</h1>
+    <p class="subtitle">A local Hamiltonian on a system of $d$-dimensional qudits (generalisation of qubits to $d$ levels). One-dimensional qudit chains are a key setting for showing QMA-completeness at low locality. These results trace the minimum local dimension $d$ required for QMA-hardness in 1D.</p>
+    <div class="model-equation">$H = \displaystyle\sum_{j=1}^{m} H_j, \quad \text{particles of local dimension } d$</div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#local-hamiltonian">Local Hamiltonian</a></li>
+    </ul>
+  </nav>
+
+  <section class="problem-group" id="local-hamiltonian">
+    <div class="problem-group-header"><h2>Local Hamiltonian</h2><span class="problem-group-count">4 results</span></div>
+
+    <div class="instance-card cc-QMA" id="lh-qdh-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">lh-qdh-001</div><div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div></div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The 1D 12-state Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>$m = O\big(\text{poly}(n)\big)$</li>
+        <li>Each $H_j$ acts on at most 2 of the $n$ 12-state particles</li>
+        <li>Particles arranged on a 1D line</li>
+      </ul></div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#AGIK09" class="ref-chip">AGIK09</a></div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-qdh-002">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">lh-qdh-002</div><div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div></div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The 1D 11-state Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>$m = O\big(\text{poly}(n)\big)$</li>
+        <li>Each $H_j$ acts on at most 2 of the $n$ 11-state particles</li>
+        <li>Particles arranged on a 1D line</li>
+      </ul></div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#Nag08" class="ref-chip">Nag08</a></div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-qdh-003">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">lh-qdh-003</div><div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div></div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The 1D 8-state Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>$m = O\big(\text{poly}(n)\big)$</li>
+        <li>Each $H_j$ acts on at most 2 of the $n$ 8-state particles</li>
+        <li>Particles arranged on a 1D line</li>
+      </ul></div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#HNN13" class="ref-chip">HNN13</a></div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-qdh-ti-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">lh-qdh-ti-001</div><div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div></div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">Translation-Invariant 1D Qudit Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^{n} h_{j,j+1}$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>The same 2-local interaction $h$ is applied to every adjacent pair</li>
+        <li>Particles arranged on a 1D ring or line</li>
+        <li>Local Hilbert space dimension $d = O(1)$</li>
+      </ul></div>
+      <div class="card-section"><div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Universal Hamiltonian construction</span><span class="technique-tag">History state encoding</span></div>
+      </div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#Kay07" class="ref-chip">Kay07</a><a href="references.html#GI09" class="ref-chip">GI09</a></div>
+      <div class="card-notes">QMA-complete for translation-invariant Hamiltonians on a 1D line of constant-dimensional qudits, with the same local interaction term repeated across all sites.</div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

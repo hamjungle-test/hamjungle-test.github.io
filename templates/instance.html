@@ -1,0 +1,47 @@
+{# One reusable card. Values come from one accepted YAML instance. #}
+<div class="instance-card cc-{{ instance.result|result_style }}" id="{{ instance.id }}">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">{{ instance.id }}</div>
+      <div class="card-problem"><a href="glossary.html#{{ instance.problem }}">{{ instance.get('problem_label', problems[instance.problem].long_name)|inline }}</a></div>
+    </div>
+    <span class="complexity-badge badge-{{ instance.result|result_style }}">{{ instance.result.statement|inline }}</span>
+  </div>
+  <h3 class="card-title">{{ instance.name|inline }}</h3>
+  <div class="card-equation">{{ instance.equation|inline }}</div>
+  {% if instance.conditions %}
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul>{% for condition in instance.conditions %}<li>{{ condition|inline }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% if instance.get('techniques') %}
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list">{% for technique in instance.techniques %}<span class="technique-tag">{{ technique|inline }}</span>{% endfor %}</div>
+  </div>
+  {% endif %}
+  {% if instance.get('extras', {}).get('reductions') %}
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    {% for direction, descriptions in instance.extras.reductions.items() %}
+      {% for description in descriptions %}
+      <div class="reductions-row"><span class="red-dir">{{ direction|capitalize }}</span><span>{{ description|inline }}</span></div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% for key, value in instance.get('extras', {}).items() if key != 'reductions' %}
+  <div class="card-section">
+    <div class="card-section-label">{{ key|replace('_', ' ')|capitalize }}</div>
+    <p>{{ value|extra_text|inline }}</p>
+  </div>
+  {% endfor %}
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    {% for reference_id in instance.references %}
+    <a href="references.html#{{ references[reference_id].get('anchor', reference_id|anchor) }}" class="ref-chip">{{ reference_id }}</a>
+    {% endfor %}
+  </div>
+  {% if instance.get('notes') %}<div class="card-notes">{{ instance.notes|inline }}</div>{% endif %}
+</div>

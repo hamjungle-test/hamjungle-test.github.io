@@ -1,0 +1,386 @@
+schema_version: '2.0'
+hamiltonian_model: heisenberg
+instances:
+- schema_version: '2.0'
+  id: lh-heis-001
+  hamiltonian_model: heisenberg
+  name: The Heisenberg Hamiltonian
+  equation: $H=J\displaystyle\sum_{\{i,j\}\in E} \big(X_iX_j + Y_iY_j + Z_iZ_j\big) -\displaystyle\sum_{i\in V}
+    \boldsymbol{B}_i \cdot \boldsymbol{\sigma}_i$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - SV09
+  conditions:
+  - $J>0$ or $J<0$
+  - $\Lambda = (V,E)$ representing a spatially sparse lattice
+  - External fields of the form $-\displaystyle\sum_{i} \boldsymbol{B}_i \cdot \boldsymbol{\sigma}_i$
+  techniques:
+  - Pauli Coupling gadget
+  - Pauli-to-Ising gadget
+  - Ising-to-$XX$ gadget
+  extras:
+    reductions:
+      from:
+      - General 2-local Pauli Hamiltonian
+      to:
+      - Fermi-Hubbard Hamiltonian with external fields
+      other: []
+  tags:
+  - heisenberg
+  - sparse-graph
+  - external-field
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-heis-101
+  hamiltonian_model: heisenberg
+  name: The Heisenberg Hamiltonian (weighted)
+  equation: $H=\displaystyle\sum_{\{i,j\}\in E} J_{ij}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - CM16
+  conditions:
+  - $G = (V,E)$ representing an interaction graph
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Weighted $(xyz/.)$ Hamiltonian
+      to:
+      - IaF-Heisenberg Hamiltonian
+      - Heisenberg Hamiltonian on a 2D square lattice
+      other: []
+  tags:
+  - heisenberg
+  - weighted
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-heis-102
+  hamiltonian_model: heisenberg
+  name: The Heisenberg Hamiltonian (2D square lattice)
+  equation: $H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - CMP18
+  conditions:
+  - $\Lambda = (V,E)$ representing a 2D square lattice
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Weighted $(xyz/.)$ Hamiltonian on a 2D square lattice
+      to:
+      - Heisenberg Hamiltonian on a 2D triangular lattice
+      other: []
+  tags:
+  - heisenberg
+  - 2d-square-lattice
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-heis-105
+  hamiltonian_model: heisenberg
+  name: The Heisenberg Hamiltonian (2D triangular lattice)
+  equation: $H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - CMP18
+  conditions:
+  - $\Lambda = (V,E)$ representing a 2D triangular lattice
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Weighted $(xyz/.)$ Hamiltonian on a 2D square lattice
+      to:
+      - $(xy/.)$ Hamiltonian on a 2D triangular lattice
+      other: []
+  tags:
+  - heisenberg
+  - 2d-triangular-lattice
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-heis-110
+  hamiltonian_model: heisenberg
+  name: The IaF-Heisenberg Hamiltonian
+  equation: $H=\displaystyle\sum_{\{i,j\}\in E} J_{ij}^{(\geq 0)}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - PM15
+  conditions:
+  - $J_{ij} \geq 0$ (antiferromagnetic)
+  - $G = (V,E)$ representing an interaction graph
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Heisenberg Hamiltonian
+      to:
+      - IaF-Heisenberg Hamiltonian on a 2D triangular lattice
+      other: []
+  tags:
+  - heisenberg
+  - antiferromagnetic
+  - qma-complete
+  notes: IaF = Isotropic antiferromagnetic
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-heis-113
+  hamiltonian_model: heisenberg
+  name: The IaF-Heisenberg Hamiltonian (bipartite lattice)
+  equation: $H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}^{(\geq 0)}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$
+  problem: local-hamiltonian
+  result:
+    statement: StoqMA
+    complexity_class: StoqMA
+    result_type: membership
+  references:
+  - PM15
+  conditions:
+  - $J_{ij} \geq 0$ (antiferromagnetic)
+  - $\Lambda = (V,E)$ representing a 2D bipartite lattice
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - IaF-Heisenberg Hamiltonian on a general graph
+      to:
+      - Ferromagnetic Heisenberg Hamiltonian on a bipartite lattice
+      other: []
+  tags:
+  - heisenberg
+  - antiferromagnetic
+  - bipartite
+  - stoqma
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-heis-114
+  hamiltonian_model: heisenberg
+  name: The IaF-Heisenberg Hamiltonian (triangular lattice)
+  equation: $H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}^{(\geq 0)}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - PM15
+  conditions:
+  - $J_{ij} \geq 0$ (antiferromagnetic)
+  - $\Lambda = (V,E)$ representing a 2D triangular lattice
+  techniques:
+  - Positive subdivision gadget
+  - Negative subdivision gadget
+  extras:
+    reductions:
+      from:
+      - IaF weighted $(xyz/.)$ Hamiltonian on a 2D triangular lattice
+      to:
+      - IaF-$(xy/.)$ Hamiltonian on a 2D triangular lattice
+      other: []
+  tags:
+  - heisenberg
+  - antiferromagnetic
+  - 2d-triangular-lattice
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-heis-115
+  hamiltonian_model: heisenberg
+  name: The Ferromagnetic Heisenberg Hamiltonian (bipartite)
+  equation: $H=\displaystyle\sum_{\langle i,j\rangle} J_{ij}^{(\leq 0)}\big(X_iX_j + Y_iY_j + Z_iZ_j\big)$
+  problem: local-hamiltonian
+  result:
+    statement: StoqMA
+    complexity_class: StoqMA
+    result_type: membership
+  references:
+  - PM15
+  conditions:
+  - $J_{ij} \leq 0$ (ferromagnetic)
+  - $\Lambda = (V,E)$ representing a 2D bipartite lattice
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - IaF-Heisenberg Hamiltonian on a general graph
+      to:
+      - Ferromagnetic Heisenberg Hamiltonian on a bipartite lattice
+      other: []
+  tags:
+  - heisenberg
+  - ferromagnetic
+  - bipartite
+  - stoqma
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: qmcs-heis-001
+  hamiltonian_model: heisenberg
+  name: The Heisenberg Hamiltonian (Quantum Max-Cut, Spin-$S$)
+  equation: $H_{\text{QMC}_S} = \frac{1}{2}\displaystyle\sum_{\{i,j\}\in E} w_{ij}\left(I - \frac{1}{S^2}(\boldsymbol{S}_i
+    \cdot \boldsymbol{S}_j)\right)$
+  problem: quantum-max-cut-spin-s
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - BP24
+  conditions:
+  - $w_{ij} \geq 0$, $w_{ij} = O(\text{poly}(n))$
+  - $\boldsymbol{S} = (S^{1}, S^{2}, S^{3})$ are spin-$S$ operators
+  - $S \to \infty$
+  - $G = (V,E)$ represents an edge-weighted graph
+  techniques: []
+  extras: {}
+  tags:
+  - heisenberg
+  - quantum-max-cut
+  - spin-s
+  - qma-complete
+  notes: ''
+  problem_label: Quantum Max-Cut (Spin-$S$)
+- schema_version: '2.0'
+  id: qmcps-heis-001
+  hamiltonian_model: heisenberg
+  name: The Heisenberg Hamiltonian (Quantum Max-Cut, Product State)
+  equation: $H_{\text{QMC}} = \frac{1}{2}\displaystyle\sum_{\{i,j\}\in E} w_{ij}\left(I - \frac{1}{S^2}(\boldsymbol{S}_i
+    \cdot \boldsymbol{S}_j)\right)$
+  problem: quantum-max-cut-product-state
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - KPT+24
+  conditions:
+  - $w_{ij} \geq 0$, $w_{ij} = O(\text{poly}(n))$
+  - $\boldsymbol{S} = (S^{1}, S^{2}, S^{3})$ are spin-$1/2$ operators
+  - $G = (V,E)$ represents an edge-weighted graph
+  techniques: []
+  extras: {}
+  tags:
+  - heisenberg
+  - quantum-max-cut
+  - product-state
+  - qma-complete
+  notes: ''
+  problem_label: Quantum Max-Cut Product State
+- schema_version: '2.0'
+  id: apxsim-heis-001
+  hamiltonian_model: heisenberg
+  name: The Heisenberg Hamiltonian with 4-local Observable $A$
+  equation: $\displaystyle\sum_{\{i,j\} \in E} X_iX_j + Y_iY_j + Z_iZ_j$
+  problem: approximate-simulation
+  result:
+    statement: P<sup>QMA[log]</sup>-complete
+    complexity_class: P^QMA[log]
+    result_type: complete
+  references:
+  - GPY19
+  conditions:
+  - $G = (V,E)$ represents an edge-weighted graph
+  - Observable $A$ is a 4-local operator
+  techniques:
+  - Perturbation theory gadgets
+  extras: {}
+  tags:
+  - heisenberg
+  - approximate-simulation
+  - p-qma-log-complete
+  notes: ''
+  problem_label: Approximate Simulation
+- schema_version: '2.0'
+  id: qmc-heis-001
+  hamiltonian_model: heisenberg
+  name: Quantum Max-Cut Hamiltonian
+  equation: $H_{\text{QMC}}(G) = \dfrac{1}{4}\displaystyle\sum_{\{i,j\}\in E} w_{ij}(I - X_iX_j - Y_iY_j - Z_iZ_j)$
+  problem: quantum-max-cut
+  result:
+    statement: NP-hard to approximate
+    complexity_class: NP
+    result_type: hard
+  references:
+  - Pid25
+  conditions:
+  - Edge weights $w_{ij} \geq 0$
+  - $G = (V,E)$ represents an arbitrary graph
+  - Approximation within any constant factor $< 1$
+  techniques:
+  - Reduction from constraint satisfaction over spins
+  - Hardness of quantum value approximation
+  extras: {}
+  tags:
+  - heisenberg
+  - quantum-max-cut
+  - np-hard
+  - approximation
+  - inapprox
+  notes: Piddock 2025. Quantum Max-Cut is NP-hard to approximate within any constant factor strictly less than 1
+    — the quantum analogue of classical Max-Cut inapproximability.
+  problem_label: Quantum Max-Cut
+- schema_version: '2.0'
+  id: gbpe-heis-001
+  hamiltonian_model: heisenberg
+  name: Guided Berry Phase Estimation for Weighted Heisenberg Hamiltonians on 2D Lattices
+  equation: $\left\{\displaystyle\sum_{\langle i,j\rangle} J_{ij}(s)\,(X_iX_j + Y_iY_j + Z_iZ_j)\right\}_{s \in
+    [0,1]}$
+  problem: guided-berry-phase-estimation
+  result:
+    statement: BQP-complete
+    complexity_class: BQP
+    result_type: complete
+  references:
+  - Wai26
+  conditions:
+  - Weighted Heisenberg interactions $J_{ij}(s)$ varying continuously with parameter $s$
+  - $\Lambda = (V,E)$ representing a 2D square or triangular lattice
+  - Family is $C^2$ with $H(0) = H(1)$, non-degenerate ground state, and inverse-polynomial spectral gap
+  - Guiding state $|\xi\rangle$ provided with inverse-polynomial overlap with the ground state of $H(0)$
+  techniques:
+  - Schuch-Verstraete perturbative gadget reduction (adapted to parameterised interactions)
+  - Parameterised Schrieffer-Wolff transformation
+  extras:
+    reductions:
+      from:
+      - 2-local qubit Guided Berry Phase Estimation
+      to: []
+      other: []
+  tags:
+  - heisenberg
+  - berry-phase
+  - bqp-complete
+  - guided
+  - 2d-lattice
+  - weighted
+  notes: ''
+  problem_label: Guided Berry Phase Estimation

@@ -1,0 +1,618 @@
+schema_version: '2.0'
+hamiltonian_model: stoquastic
+instances:
+- schema_version: '2.0'
+  id: lhp-stoq-001
+  hamiltonian_model: stoquastic
+  name: The 6-Local Stoquastic Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: StoqMA-complete
+    complexity_class: StoqMA
+    result_type: complete
+  references:
+  - BBT06
+  conditions:
+  - Each term $H_j$ is stoquastic
+  - Each $H_j$ acts on at most $6$ of the $n$ qubits
+  - $m = O(\text{poly}(n))$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Arbitrary StoqMA circuits
+      to:
+      - 2-local stoquastic Hamiltonian
+      other: []
+  tags:
+  - 6-local
+  - stoquastic
+  - stoqma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lhp-stoq-002
+  hamiltonian_model: stoquastic
+  name: The 2-Local Stoquastic Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: StoqMA-complete
+    complexity_class: StoqMA
+    result_type: complete
+  references:
+  - BBT06
+  conditions:
+  - Each term $H_j$ is stoquastic
+  - Each $H_j$ acts on at most $2$ of the $n$ qubits
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Subdivision gadget
+  - 3-to-2 local gadget
+  extras:
+    reductions:
+      from:
+      - 6-local stoquastic Hamiltonian
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - stoquastic
+  - stoqma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lhp-stoq-003
+  hamiltonian_model: stoquastic
+  name: The 2-Local Stoquastic Hamiltonian (spatially sparse)
+  equation: $\displaystyle\sum_{e \in E} H_e + \displaystyle\sum_{v \in V} H_v$
+  problem: local-hamiltonian
+  result:
+    statement: StoqMA-complete
+    complexity_class: StoqMA
+    result_type: complete
+  references:
+  - WB24
+  conditions:
+  - $G = (V,E)$ representing a spatially sparse graph
+  - Each term $H_j$ is stoquastic
+  - Each $H_j$ acts on at most $2$ of the $n$ qubits
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Local stoquastic gadgets
+  extras:
+    reductions:
+      from:
+      - 5-local stoquastic Hamiltonian on a spatially sparse graph
+      to:
+      - 2-local stoquastic Hamiltonian on planar graph
+      other: []
+  tags:
+  - 2-local
+  - stoquastic
+  - sparse-graph
+  - stoqma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lhp-stoq-004
+  hamiltonian_model: stoquastic
+  name: The 2-Local Stoquastic Hamiltonian (planar)
+  equation: $\displaystyle\sum_{e \in E} H_e + \displaystyle\sum_{v \in V} H_v$
+  problem: local-hamiltonian
+  result:
+    statement: StoqMA-complete
+    complexity_class: StoqMA
+    result_type: complete
+  references:
+  - WB24
+  conditions:
+  - $G = (V,E)$ representing a planar graph of degree $\leq 4$
+  - Each term $H_j$ is stoquastic
+  - Each $H_j$ acts on at most $2$ of the $n$ qubits
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Local stoquastic gadgets
+  extras:
+    reductions:
+      from:
+      - 2-local stoquastic Hamiltonian on a spatially sparse graph
+      to:
+      - 2-local stoquastic Hamiltonian on a square lattice
+      other: []
+  tags:
+  - 2-local
+  - stoquastic
+  - planar-graph
+  - stoqma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lhp-stoq-005
+  hamiltonian_model: stoquastic
+  name: The 2-Local Stoquastic Hamiltonian (2D square lattice)
+  equation: $\displaystyle\sum_{e \in E} H_e + \displaystyle\sum_{v \in V} H_v$
+  problem: local-hamiltonian
+  result:
+    statement: StoqMA-complete
+    complexity_class: StoqMA
+    result_type: complete
+  references:
+  - WB24
+  conditions:
+  - $\Lambda = (V,E)$ representing a 2D square lattice
+  - Each term $H_j$ is stoquastic
+  - Each $H_j$ acts on at most $2$ of the $n$ qubits
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Local stoquastic gadgets
+  extras:
+    reductions:
+      from:
+      - 2-local stoquastic Hamiltonian on planar graph via embedding on a square lattice of sufficient granularity
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - stoquastic
+  - 2d-square-lattice
+  - stoqma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lhp-stoq-006
+  hamiltonian_model: stoquastic
+  name: 3-Local Stoquastic Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - JGL10
+  conditions:
+  - Each $H_j$ is stoquastic
+  - Each $H_j$ acts on at most $3$ of the $n$ qubits
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Perturbative gadgets
+  - Reduction from quantum circuit Hamiltonians
+  extras:
+    reductions:
+      from:
+      - Arbitrary QMA circuits
+      to: []
+      other: []
+  tags:
+  - 3-local
+  - stoquastic
+  - qma-complete
+  notes: Jordan–Gosset–Love 2010 show that the LH problem is QMA-complete even for stoquastic Hamiltonians, demonstrating
+    that stoquasticity alone does not imply a lower complexity class.
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: qsat-stoq-001
+  hamiltonian_model: stoquastic
+  name: Stoquastic $k$-SAT
+  equation: $\displaystyle\sum_{j=1}^m \Pi_j$
+  problem: quantum-satisfiability
+  result:
+    statement: MA-complete
+    complexity_class: MA
+    result_type: complete
+  references:
+  - BT09
+  conditions:
+  - Each $\Pi_j$ is a stoquastic $k$-local projector
+  - The Hamiltonian is frustration-free
+  - $k \geq 2$
+  techniques:
+  - Proof-by-simulation
+  - Classical witness for the ground state
+  extras:
+    reductions:
+      from:
+      - Arbitrary MA circuits
+      to: []
+      other: []
+  tags:
+  - k-local
+  - stoquastic
+  - frustration-free
+  - ma-complete
+  - quantum-sat
+  notes: ''
+  problem_label: Quantum Satisfiability
+- schema_version: '2.0'
+  id: pfp-stoq-001
+  hamiltonian_model: stoquastic
+  name: Frustration-Free Stoquastic Hamiltonian (Ground State Sampling)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: partition-function
+  result:
+    statement: P
+    complexity_class: P
+    result_type: membership
+  references:
+  - BT09
+  conditions:
+  - Each $H_j$ is stoquastic and acts on at most $k$ qubits
+  - The Hamiltonian is frustration-free
+  - The spectral gap is $\Omega(1/\text{poly}(n))$
+  techniques:
+  - Quantum-to-classical reduction
+  - Perron–Frobenius theorem
+  - Classical Markov chain sampling
+  extras: {}
+  tags:
+  - k-local
+  - stoquastic
+  - frustration-free
+  - tractable
+  - sampling
+  notes: Theorem 1.4 of Bravyi–Terhal 2009. The ground state distribution of a frustration-free stoquastic Hamiltonian
+    with polynomial spectral gap can be sampled in polynomial time by a classical algorithm.
+  problem_label: Partition Function
+- schema_version: '2.0'
+  id: sc-stoq-001
+  hamiltonian_model: stoquastic
+  name: Sign-Curing
+  equation: $H = \displaystyle\sum_{j} h_j$
+  problem: sign-curing
+  result:
+    statement: NP-hard
+    complexity_class: NP
+    result_type: hard
+  references:
+  - Ion22
+  conditions:
+  - Each $h_j$ acts on at most $k$ qubits
+  - Sign-curing by local unitaries $U = \bigotimes_i U_i$
+  techniques:
+  - Reduction from graph 3-coloring
+  extras: {}
+  tags:
+  - k-local
+  - sign-curing
+  - np-hard
+  notes: ''
+  problem_label: Sign-Curing
+- schema_version: '2.0'
+  id: qmcepr-stoq-001
+  hamiltonian_model: stoquastic
+  name: The weighted $(xyz/.)$ Hamiltonian
+  equation: $H_{\text{QMC(EPR)}}(G) = \frac{1}{2} \sum_{\{i,j\} \in E} w_{ij} \left(I + X_iX_j - Y_iY_j + Z_iZ_j\right)$
+  problem: quantum-max-cut-epr
+  result:
+    statement: StoqMA
+    complexity_class: StoqMA
+    result_type: membership
+  references:
+  - Kin23
+  conditions:
+  - $w_{ij} \geq 0$, $w_{ij} = O(\text{poly}(n))$
+  - $S_i \in \{\pm 1\}$
+  - $G = (V,E)$ has edge weights $w_{ij}$
+  techniques: []
+  extras: {}
+  tags:
+  - stoquastic
+  - quantum-max-cut
+  - stoqma
+  notes: ''
+  problem_label: Quantum Max-Cut (EPR)
+- schema_version: '2.0'
+  id: sslh-stoq-001
+  hamiltonian_model: stoquastic
+  name: The 6-local Stoquastic Hamiltonian with a Real Succinct Ground State
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: succinct-state-local-hamiltonian
+  result:
+    statement: MA-complete
+    complexity_class: MA
+    result_type: complete
+  references:
+  - Liu21
+  conditions:
+  - Each $H_j$ acts on at most $6$ of the $n$ qubits
+  - Each term $H_j$ is stoquastic
+  - The ground state has real amplitudes exactly expressible in a polynomial number of bits
+  - $m = O\big(\text{poly}(n)\big)$
+  techniques:
+  - Circuit-to-Hamiltonian construction
+  extras:
+    reductions:
+      from:
+      - Arbitrary MA circuits
+      to: []
+      other: []
+  tags:
+  - 6-local
+  - stoquastic
+  - succinct-state
+  - ma-complete
+  notes: ''
+  problem_label: Succinct State LH
+- schema_version: '2.0'
+  id: sslh-stoq-002
+  hamiltonian_model: stoquastic
+  name: The 4-local Stoquastic Hamiltonian with a Succinct Ground State
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: succinct-state-local-hamiltonian
+  result:
+    statement: MA-complete
+    complexity_class: MA
+    result_type: complete
+  references:
+  - WL25
+  conditions:
+  - Each $H_j$ acts on at most $4$ of the $n$ qubits
+  - Each term $H_j$ is stoquastic
+  - 'The ground state amplitudes are in $Q^+_{p(n)}[\sqrt{\cdot}1]$: rational amplitudes with a $\sqrt{\cdot}$ extension,
+    exactly expressible in a polynomial number of bits'
+  - $m = O\big(\text{poly}(n)\big)$
+  techniques:
+  - Clock-based circuit-to-Hamiltonian construction
+  - Kempe-Regev clock reduction
+  extras:
+    reductions:
+      from:
+      - Arbitrary MA circuits
+      to: []
+      other: []
+  tags:
+  - 4-local
+  - stoquastic
+  - succinct-state
+  - ma-complete
+  notes: ''
+  problem_label: Succinct State LH
+- schema_version: '2.0'
+  id: gplh-stoq-001
+  hamiltonian_model: stoquastic
+  name: Pinned Stoquastic 3-Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-pinned-local-hamiltonian
+  result:
+    statement: BQP-complete
+    complexity_class: BQP
+    result_type: complete
+  references:
+  - Wai25
+  - WLEB25
+  conditions:
+  - Each $H_j$ acts on at most $3$ of the $n$ qubits
+  - Each term $H_j$ is stoquastic
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - An underlying (non-pinned) 2-local Hamiltonian BQP-complete instance of the guided local Hamiltonian problem
+      to: []
+      other: []
+  tags:
+  - 3-local
+  - stoquastic
+  - pinned
+  - guided
+  - bqp-complete
+  notes: ''
+  problem_label: Guided Pinned LH
+- schema_version: '2.0'
+  id: plh-stoq-001
+  hamiltonian_model: stoquastic
+  name: Pinned Stoquastic 3-Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: pinned-local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - NHES20
+  conditions:
+  - Each $H_j$ acts on at most $3$ of the $n$ qubits
+  - Each term $H_j$ is stoquastic
+  - The underlying (non-pinned) Hamiltonian is 2-local with $m = \text{poly}(n)$ and gap $b - a = \Omega(1/\text{poly}(n))$
+  - One auxiliary qubit pinned in $|-\rangle$
+  techniques: []
+  extras: {}
+  tags:
+  - 3-local
+  - stoquastic
+  - pinned
+  - qma-complete
+  notes: ''
+  problem_label: Pinned LH
+- schema_version: '2.0'
+  id: gsc-stoq-001
+  hamiltonian_model: stoquastic
+  name: General $k$-local Stoquastic Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: ground-state-connectivity
+  result:
+    statement: QCMA-complete
+    complexity_class: QCMA
+    result_type: complete
+  references:
+  - NHES20
+  conditions:
+  - Each $H_j$ acts on at most $k$ qubits; each term is stoquastic
+  - Real thresholds $\eta_1 < \eta_2, \eta_3 < \eta_4$ and $\Delta$ with $\eta_2 - \eta_1 \geq \Delta$, $\eta_4
+    - \eta_3 \geq \Delta$
+  - Poly-size circuits $U_\psi, U_\phi$ prepare $|\psi\rangle, |\phi\rangle$ with $\langle\psi|H|\psi\rangle, \langle\phi|H|\phi\rangle
+    \leq \eta_1$
+  - Sequence of $l$-local unitaries of length at most $m$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Instance of GSCON for general $k$-local Hamiltonians
+      to: []
+      other: []
+  tags:
+  - k-local
+  - stoquastic
+  - gscon
+  - qcma-complete
+  notes: ''
+  problem_label: Ground State Connectivity
+- schema_version: '2.0'
+  id: gblh-stoq-001
+  hamiltonian_model: stoquastic
+  name: The 2-local Stoquastic Hamiltonian (guidable)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guidable-local-hamiltonian
+  result:
+    statement: MA-complete
+    complexity_class: MA
+    result_type: complete
+  references:
+  - Bra15
+  conditions:
+  - 'A guiding state with pointwise overlap: $\langle x | \xi \rangle \geq \langle x | \phi_0 \rangle / \text{poly}(n)$
+    for all basis states $|x\rangle$'
+  - Each term $H_j$ is stoquastic; each $H_j$ acts on at most $2$ qubits
+  - $m = O(\text{poly}(n))$
+  techniques: []
+  extras: {}
+  tags:
+  - 2-local
+  - stoquastic
+  - guidable
+  - ma-complete
+  notes: ''
+  problem_label: Guidable LH
+- schema_version: '2.0'
+  id: glh-stoq-003
+  hamiltonian_model: stoquastic
+  name: 6-Local Stoquastic Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-local-stoquastic-hamiltonian
+  result:
+    statement: BPP-hard
+    complexity_class: BPP
+    result_type: hard
+  references:
+  - Wai25
+  conditions:
+  - Each $H_j$ acts on at most $6$ qubits; each term is stoquastic
+  - A (semi-classical encoded) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$
+  - $\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$
+  techniques:
+  - Feynman-Kitaev circuit-to-Hamiltonian construction
+  extras:
+    reductions:
+      from:
+      - Arbitrary BPP circuits
+      to:
+      - 2-local guided stoquastic Hamiltonian
+      other: []
+  tags:
+  - 6-local
+  - stoquastic
+  - guided
+  - bpp-hard
+  notes: ''
+  problem_label: Guided Local Stoquastic LH
+- schema_version: '2.0'
+  id: glh-stoq-001
+  hamiltonian_model: stoquastic
+  name: 2-Local Stoquastic Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-local-stoquastic-hamiltonian
+  result:
+    statement: BPP-hard
+    complexity_class: BPP
+    result_type: hard
+  references:
+  - Wai25
+  conditions:
+  - Each $H_j$ acts on at most $2$ qubits; each term is stoquastic
+  - A (semi-classical encoded) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$
+  - $\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$
+  techniques:
+  - Locality reduction gadgets
+  extras:
+    reductions:
+      from:
+      - 6-local guided stoquastic Hamiltonian
+      to:
+      - 2-local guided stoquastic Hamiltonian on a 2D square lattice
+      other: []
+  tags:
+  - 2-local
+  - stoquastic
+  - guided
+  - bpp-hard
+  notes: ''
+  problem_label: Guided Local Stoquastic LH
+- schema_version: '2.0'
+  id: glh-stoq-002
+  hamiltonian_model: stoquastic
+  name: 2-Local Stoquastic Hamiltonian (Square Lattice)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-local-stoquastic-hamiltonian
+  result:
+    statement: BPP-hard
+    complexity_class: BPP
+    result_type: hard
+  references:
+  - Wai25
+  conditions:
+  - Each $H_j$ acts on at most $2$ qubits; each term is stoquastic
+  - $\Lambda = (V,E)$ representing a 2D square lattice
+  - A (semi-classical encoded) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$
+  - $\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - General guided 2-local stoquastic Hamiltonians
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - stoquastic
+  - guided
+  - 2d-square-lattice
+  - bpp-hard
+  notes: ''
+  problem_label: Guided Local Stoquastic LH
+- schema_version: '2.0'
+  id: glstoq-stoq-001
+  hamiltonian_model: stoquastic
+  name: Guided Stoquastic Hamiltonian (Frustration-Free YES Instances)
+  equation: $H = \displaystyle\sum_{j=1}^{m} h_j$
+  problem: guided-local-stoquastic-hamiltonian
+  result:
+    statement: BPP
+    complexity_class: BPP
+    result_type: membership
+  references:
+  - Wai25
+  conditions:
+  - $H$ acts on $n$ qubits, with $m = \mathrm{poly}(n)$ terms and locality $k = O(1)$.
+  - Every $h_j$ is stoquastic in the computational basis, $0 \preceq h_j \preceq I$, and $\lambda_{\min}(h_j)=0$.
+  - $1/\mathrm{poly}(n) \leq \varepsilon \leq m$ and $1/\mathrm{poly}(n) \leq \delta \leq 1$.
+  - The input includes a polynomial-size classical description of a normalised guiding state $|\xi\rangle = \sum_x
+    \xi_x |x\rangle$ from which samples of $q(x)=|\xi_x|^2$ can be generated in classical polynomial time.
+  - 'YES: $\lambda_{\min}(H)=0$ and $\|\Pi_0|\xi\rangle\|^2 \geq \delta$, where $\Pi_0$ projects onto the ground
+    space; NO: $\lambda_{\min}(H) \geq \varepsilon$.'
+  - It is promised that one of the YES and NO cases holds. Ground-space overlap is required only in the YES case.
+  techniques:
+  - Bravyi-Terhal stoquastic satisfiability random walk
+  - Sampling the initial basis string from the guiding-state distribution
+  - Replacement of local terms by projector penalties preserving the common kernel
+  - Amplitude-ratio tracking with a relaxed acceptance threshold
+  extras: {}
+  tags:
+  - k-local
+  - stoquastic
+  - guided
+  - frustration-free-yes
+  - classically-sampleable-guide
+  - bpp
+  notes: ''

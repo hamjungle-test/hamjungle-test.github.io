@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commuting Local Hamiltonian — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Commuting Local Hamiltonian</h1>
+    <p class="subtitle">A commuting local Hamiltonian has all local terms mutually commuting. Such Hamiltonians arise naturally in topological order and quantum error correction, and are conjectured to lie in NP. These results address high-dimensional CLH instances.</p>
+    <div class="model-equation">$H = \displaystyle\sum_{j=1}^{m} h_j, \quad [h_j, h_{j'}] = 0 \text{ for all } j, j'$</div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></li>
+    </ul>
+  </nav>
+
+  <section class="problem-group" id="local-commuting-hamiltonian">
+    <div class="problem-group-header"><h2>Commuting Local Hamiltonian</h2><span class="problem-group-count">2 results</span></div>
+
+    <div class="instance-card cc-NP" id="clh-comm-001">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">clh-comm-001</div><div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting LH</a></div></div>
+        <span class="complexity-badge badge-NP">NP</span>
+      </div>
+      <h3 class="card-title">Rank-$1$ $2D^*$-CLH</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m h_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>Each term $h_j$ is a rank-$1$ projector</li>
+        <li>Instance is a $(k,d)$-$2D^*$-CLH: $d$-dimensional qudits on edges; terms on faces and vertices of a polygonal complex</li>
+        <li>All terms commute with locality $k = O(\text{poly}(n))$ and local dimension $d = O(\text{poly}(n))$</li>
+        <li>$m = O(\text{poly}(n))$</li>
+      </ul></div>
+      <div class="card-section"><div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Guided reductions</span>
+          <span class="technique-tag">Rounding via Jordan's Lemma</span>
+          <span class="technique-tag">Structure Lemma</span>
+          <span class="technique-tag">Triangulation</span>
+        </div>
+      </div>
+      <div class="reductions-block"><div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">Note</span><span>Guided reduction to 2-local CLH</span></div>
+      </div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#BH25" class="ref-chip">BH25</a></div>
+    </div>
+
+    <div class="instance-card cc-NP" id="clh-comm-002">
+      <div class="card-top">
+        <div class="card-top-left"><div class="card-id">clh-comm-002</div><div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting LH</a></div></div>
+        <span class="complexity-badge badge-NP">NP</span>
+      </div>
+      <h3 class="card-title">Rank-$1$ $3D^*$-CLH</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m h_j$</div>
+      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
+        <li>Each term $h_j$ is a rank-$1$ projector</li>
+        <li>Instance is a $(k,d)$-$3D^*$-commuting local Hamiltonian</li>
+        <li>All terms commute; locality $k = O(\text{poly}(n))$; local dimension $d = O(\text{poly}(n))$</li>
+        <li>Assumption 1 (large minimum degree): $\min_i \deg_H(R_i) \geq 6 > 1/e \cdot d^k$</li>
+        <li>Assumption 2 (generalised cubic lattice restrictions)</li>
+        <li>$m = O(\text{poly}(n))$</li>
+      </ul></div>
+      <div class="card-section"><div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Guided reductions</span>
+          <span class="technique-tag">Rounding via Jordan's Lemma</span>
+          <span class="technique-tag">Structure Lemma</span>
+          <span class="technique-tag">Cubulation</span>
+        </div>
+      </div>
+      <div class="reductions-block"><div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">Note</span><span>Guided reduction to 2-local CLH</span></div>
+      </div>
+      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#BH25" class="ref-chip">BH25</a></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

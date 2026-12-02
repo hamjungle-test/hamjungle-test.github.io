@@ -1,0 +1,170 @@
+schema_version: '2.0'
+complexity_classes:
+- id: P
+  name: P
+  long_name: Polynomial Time
+  description: 'A promise problem $L$ is in P if there exists a deterministic polynomial-time Turing machine $M$
+    such that for every input $x$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then $M(x) = 1$;
+  - if $x \in L_{\text{no}}$, then $M(x) = 0$.
+  anchor: P
+  display_order: 0
+- id: NP
+  name: NP
+  long_name: Nondeterministic Polynomial Time
+  description: 'A promise problem $L$ is in NP if there exists a deterministic polynomial-time Turing machine $M$
+    and a polynomial $p(n)$ such that for every input $x$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then there exists a string $y$ of length at most $p(|x|)$ such that $M(x,y) = 1$;
+  - if $x \in L_{\text{no}}$, then for all strings $y$ of length at most $p(|x|)$, we have $M(x,y) = 0$.
+  anchor: NP
+  display_order: 2
+- id: BPP
+  name: BPP
+  long_name: Bounded-Error Probabilistic Polynomial Time
+  description: 'A promise problem $L$ is in BPP if there exists a probabilistic polynomial-time Turing machine $M$
+    such that for every input $x$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then $\Pr[M(x) = 1] \geq 2/3$;
+  - if $x \in L_{\text{no}}$, then $\Pr[M(x) = 1] \leq 1/3$.
+  anchor: BPP
+  display_order: 1
+- id: BQP
+  name: BQP
+  long_name: Bounded-Error Quantum Polynomial Time
+  description: 'A promise problem $L$ is in BQP if there exists a uniform family of quantum circuits $\{Q_n\}$ such
+    that for every input $x$ of length $n$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then $\Pr[Q_n(x) = 1] \geq 2/3$;
+  - if $x \in L_{\text{no}}$, then $\Pr[Q_n(x) = 1] \leq 1/3$.
+  anchor: BQP
+  display_order: 4
+- id: MA
+  name: MA
+  long_name: Merlin-Arthur
+  description: 'A promise problem $L$ is in MA if there exists a probabilistic polynomial-time Turing machine $M$
+    and a polynomial $p(n)$ such that for every input $x$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then there exists a string $y$ of length at most $p(|x|)$ such that $\Pr[M(x,y) =
+    1] \geq 2/3$;
+  - if $x \in L_{\text{no}}$, then for all strings $y$ of length at most $p(|x|)$, we have $\Pr[M(x,y) = 1] \leq
+    1/3$.
+  anchor: MA
+  display_order: 3
+- id: QCMA
+  name: QCMA
+  long_name: Quantum-Classical Merlin-Arthur
+  description: 'A promise problem $L$ is in QCMA if there exists a uniform family of quantum verification circuits
+    $\{V_n\}$ and a polynomial $p(n)$ such that for every input $x$ of length $n$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then there exists a <em>classical</em> string $y$ of length at most $p(n)$ such that
+    $\Pr[V_n(x,y) = 1] \geq 2/3$;
+  - if $x \in L_{\text{no}}$, then for all classical strings $y$ of length at most $p(n)$, we have $\Pr[V_n(x,y)
+    = 1] \leq 1/3$.
+  anchor: QCMA
+  display_order: 5
+- id: QMA
+  name: QMA
+  long_name: Quantum Merlin-Arthur
+  description: 'A promise problem $L$ is in QMA if there exists a uniform family of quantum verification circuits
+    $\{Q_n\}$ and a polynomial $p(n)$ such that for every input $x$ of length $n$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then there exists a quantum state $|\psi\rangle$ of at most $p(n)$ qubits such that
+    $\Pr[Q_n(x,\psi) = 1] \geq 2/3$;
+  - if $x \in L_{\text{no}}$, then for all quantum states $|\psi\rangle$ of at most $p(n)$ qubits, we have $\Pr[Q_n(x,\psi)
+    = 1] \leq 1/3$.
+  anchor: QMA
+  display_order: 6
+- id: QMA1
+  name: QMA<sub>1</sub>
+  long_name: QMA with Perfect Completeness
+  description: 'QMA<sub>1</sub> is a variant of QMA where the completeness condition requires perfect completeness:
+    if $x \in L_{\text{yes}}$, there exists a witness accepted with probability 1. The soundness condition remains
+    as in QMA.'
+  quantifiers: []
+  anchor: QMA1
+  display_order: 7
+- id: StoqMA
+  name: StoqMA
+  long_name: Stochastic Quantum Merlin-Arthur
+  description: 'A promise problem $L$ is in StoqMA if there exists a uniform family of stoquastic verification circuits
+    $\{S_n\}$ and a polynomial $p(n)$ such that for every input $x$ of length $n$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then there exists a quantum state $|\psi\rangle$ of at most $p(n)$ qubits such that
+    $\Pr[S_n(x,\psi) = 1] \geq a$;
+  - if $x \in L_{\text{no}}$, then for all quantum states $|\psi\rangle$ of at most $p(n)$ qubits, $\Pr[S_n(x,\psi)
+    = 1] \leq b$. Here $\frac{1}{2} < b < a \leq 1$ and $a - b \geq 1/\text{poly}(n)$.
+  anchor: StoqMA
+  display_order: 8
+- id: PP
+  name: PP
+  long_name: Probabilistic Polynomial Time
+  description: 'A promise problem $L$ is in PP if there exists a probabilistic polynomial-time Turing machine $M$
+    such that for every input $x$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then $\Pr[M(x) = 1] > 1/2$;
+  - if $x \in L_{\text{no}}$, then $\Pr[M(x) = 1] \leq 1/2$.
+  anchor: PP
+  display_order: 9
+- id: '#P'
+  name: '#P'
+  long_name: Sharp P
+  description: 'A function $f$ is in #P if there exists an NP machine $M$ such that for every input $x$, $f(x)$
+    equals the number of accepting paths of $M$ on input $x$.'
+  quantifiers: []
+  anchor: SharpP
+  display_order: 10
+- id: GapP
+  name: GapP
+  long_name: GapP
+  description: A function $f$ is in the class GapP if there exists an NP machine $M$ such that for every input $x$,
+    $f(x)$ is equal to the difference between the number of accepting paths and the number of rejecting paths of
+    $M$ on input $x$.
+  quantifiers: []
+- id: PSPACE
+  name: PSPACE
+  long_name: Polynomial Space
+  description: A promise problem $L$ is in PSPACE if there exists a deterministic Turing machine $M$ that decides
+    $L$ using at most $O(\text{poly}(|x|))$ space on its work tape.
+  quantifiers: []
+  anchor: PSPACE
+  display_order: 11
+- id: P^QMA[log]
+  name: P<sup>QMA[log]</sup>
+  long_name: P with Logarithmically Many QMA Queries
+  description: The class P<sup>QMA[log]</sup> consists of problems solvable in polynomial time with $O(\log n)$
+    adaptive queries to a QMA oracle. It lies between P<sup>NP[log]</sup> $= \Theta_2^P$ and QMA.
+  quantifiers: []
+  anchor: PQMAlog
+  display_order: 12
+- id: UQMA
+  name: UQMA
+  long_name: Unique Quantum Merlin-Arthur
+  description: 'UQMA is the unique-witness version of QMA: a promise problem is in UQMA if there is a polynomial-time
+    quantum verifier such that YES instances have a <em>unique</em> accepting witness and NO instances have no accepting
+    witness. UQMA $\subseteq$ QMA and is believed to be strictly smaller. The intersection UQMA $\cap$ co-UQMA captures
+    problems whose complement is also in UQMA; Berry phase estimation with an energy threshold is the first known
+    natural complete problem for this class.'
+  quantifiers: []
+  anchor: UQMA
+  display_order: 13
+- id: QMAEXP
+  name: QMA_{EXP}
+  long_name: Quantum Merlin-Arthur with Exponential Witnesses
+  description: 'QMAEXP is the analogue of QMA where the proof is an exponentially large quantum state. A problem
+    $L$ is in QMAEXP if there exists a polynomial-time-uniform family of quantum verification circuits $\{Q_n\}$
+    and a polynomial $p(n)$, such that for every input $x$ of length $n$:'
+  quantifiers:
+  - if $x \in L_{\text{yes}}$, then there exists a quantum state $|\psi\rangle$ of at most $2^{p(n)}$ qubits such
+    that $\Pr[Q_n(x,\psi) = 1] \geq 2/3$;
+  - if $x \in L_{\text{no}}$, then for all quantum states $|\psi\rangle$ of at most $2^{p(n)}$ qubits, we have $\Pr[Q_n(x,\psi)
+    = 1] \leq 1/3$.
+- id: W[1]
+  name: W[1]
+  long_name: W[1]
+  description: W[1] is the first level of the W-hierarchy in parameterized complexity. A parameterized problem $(L,
+    \kappa)$ is W[1]-hard if it cannot be solved in time $f(\kappa(x)) \cdot |x|^{O(1)}$ for any computable function
+    $f$ (assuming $\text{FPT} \neq \text{W[1]}$). Canonical W[1]-hard problems include $k$-Clique and $k$-Independent
+    Set parameterized by $k$.
+  quantifiers: []

@@ -1,0 +1,134 @@
+schema_version: '2.0'
+hamiltonian_model: fermi-hubbard
+instances:
+- schema_version: '2.0'
+  id: lh-fh-001
+  hamiltonian_model: fermi-hubbard
+  name: The Fermi-Hubbard Hamiltonian (Mott insulator, with fields)
+  equation: $\displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + U \displaystyle\sum_{i
+    \in V} n_{i\uparrow}n_{i\downarrow} + \displaystyle\sum_{i \in V} \boldsymbol{B}_i \cdot \boldsymbol{S}_i$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - SV09
+  conditions:
+  - $U \gg t$, $U/t = O(\text{poly}(n))$
+  - Half filling, in the Mott insulator phase
+  - $\Lambda = (V,E)$ representing a 2D square lattice
+  - External magnetic fields $\displaystyle\sum_{i} \boldsymbol{B}_i \cdot \boldsymbol{S}_i$
+  techniques:
+  - Duality between Heisenberg and Fermi-Hubbard models
+  extras:
+    reductions:
+      from:
+      - Heisenberg Hamiltonian with external fields on a 2D square lattice
+      to: []
+      other: []
+  tags:
+  - fermi-hubbard
+  - 2d-square-lattice
+  - mott-insulator
+  - external-field
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-fh-002
+  hamiltonian_model: fermi-hubbard
+  name: The Fermi-Hubbard Hamiltonian (Mott insulator)
+  equation: $\displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + U \displaystyle\sum_{i
+    \in V} n_{i\uparrow}n_{i\downarrow}$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - OIWF21
+  conditions:
+  - $|t| = O(\sqrt{\text{poly}(n) \cdot U})$, $U/t = O(\text{poly}(n))$
+  - Half filling, in the Mott insulator phase
+  - $\Lambda = (V,E)$ representing a 2D square lattice
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Antiferromagnetic Heisenberg Hamiltonian on a weighted 2D square lattice
+      to:
+      - Electronic Structure Hamiltonian in a fixed basis set
+      other: []
+  tags:
+  - fermi-hubbard
+  - 2d-square-lattice
+  - mott-insulator
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-fh-003
+  hamiltonian_model: fermi-hubbard
+  name: Quantum Impurity Model
+  equation: $H = H_{\text{imp}} + H_{\text{bath}} + H_{\text{hyb}}$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - BrGo17
+  conditions:
+  - $H_{\text{imp}}$ is an interacting impurity Hamiltonian on $k$ sites
+  - $H_{\text{bath}}$ is a free-fermion bath Hamiltonian
+  - $H_{\text{hyb}}$ is a hybridisation term coupling impurity to bath
+  - Total system size $n$
+  techniques:
+  - Reduction from general local Hamiltonians
+  - Free-fermion encoding
+  extras: {}
+  tags:
+  - fermi-hubbard
+  - quantum-impurity
+  - free-fermion-bath
+  - qma-complete
+  notes: Bravyi–Gosset 2017. Quantum impurity problems — an interacting impurity coupled to a free-fermion bath
+    — are QMA-complete. Physically relevant to Anderson impurity models and dynamical mean-field theory.
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: gfh-fh-001
+  hamiltonian_model: fermi-hubbard
+  name: Guided Fermi-Hubbard Hamiltonian on a 2D Lattice
+  equation: $\tilde{H} = \displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma}
+    + U \displaystyle\sum_{i \in V} n_{i\uparrow}n_{i\downarrow}$
+  problem: guided-fermi-hubbard
+  result:
+    statement: BQP-complete
+    complexity_class: BQP
+    result_type: complete
+  references:
+  - WLEB25
+  conditions:
+  - $\tilde{H}$ acts on $\eta$ spin-$\frac{1}{2}$ fermions with $\|\tilde{H}\| \leq 1$
+  - $\Lambda = (V,E)$ representing a 2D lattice (square or triangular)
+  - Guiding state is a semi-classical encoded fermionic subset state $|\zeta_{\rm f}\rangle$
+  - $\|\tilde{\Pi}_0|\zeta_{\rm f}\rangle\|^2 \geq \delta$ for $\delta \in (0, 1 - \Omega(1/\text{poly}(\eta)))$
+  - $b - a \geq 1/\text{poly}(\eta)$
+  techniques:
+  - Feynman-Kitaev circuit-to-Hamiltonian construction
+  - Fermionic encoding
+  extras:
+    reductions:
+      from:
+      - Arbitrary BQP circuits
+      to: []
+      other: []
+  tags:
+  - fermi-hubbard
+  - 2d-lattice
+  - guided
+  - bqp-complete
+  - fermionic-subset-state
+  notes: ''
+  problem_label: Guided Fermi-Hubbard

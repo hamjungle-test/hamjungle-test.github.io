@@ -1,0 +1,1264 @@
+schema_version: '2.0'
+references:
+- id: AE11
+  authors:
+  - Dorit Aharonov
+  - Lior Eldar
+  title: On the complexity of commuting local Hamiltonians, and tight conditions for topological order in such systems
+  venue: IEEE 52nd Annual Symposium on Foundations of Computer Science
+  venue_type: conference
+  year: 2011
+  doi: 10.1109/FOCS.2011.58
+  url: https://doi.org/10.1109/FOCS.2011.58
+  arxiv: arXiv:1102.0770
+  notes: ''
+  stub: false
+- id: AE13
+  authors:
+  - Dorit Aharonov
+  - Lior Eldar
+  title: The commuting local Hamiltonian problem on locally-expanding graphs is in NP
+  venue: arXiv
+  venue_type: preprint
+  year: 2013
+  doi: null
+  url: null
+  arxiv: arXiv:1301.3407
+  notes: ''
+  stub: false
+- id: AE14
+  authors:
+  - Dorit Aharonov
+  - Lior Eldar
+  title: The commuting local Hamiltonian problem on locally expanding graphs is approximable in NP
+  venue: Quantum Information Processing
+  venue_type: journal
+  year: 2014
+  doi: 10.1007/s11128-014-0877-9
+  url: https://doi.org/10.1007/s11128-014-0877-9
+  arxiv: arXiv:1311.7378
+  notes: ''
+  stub: false
+- id: AKV18
+  authors:
+  - Dorit Aharonov
+  - Oded Kenneth
+  - Itamar Vigdorovich
+  title: On the Complexity of Two Dimensional Commuting Local Hamiltonians
+  venue: Conference on the Theory of Quantum Computation, Communication and Cryptography
+  venue_type: conference
+  year: 2018
+  doi: 10.4230/LIPIcs.TQC.2018.2
+  url: https://doi.org/10.4230/LIPIcs.TQC.2018.2
+  arxiv: null
+  notes: ''
+  stub: false
+- id: AGIK09
+  authors:
+  - Dorit Aharonov
+  - Daniel Gottesman
+  - Sandy Irani
+  - Julia Kempe
+  title: The Power of Quantum Systems on a Line
+  venue: Communications in Mathematical Physics
+  venue_type: journal
+  year: 2009
+  doi: 10.1007/s00220-008-0710-3
+  url: https://doi.org/10.1007/s00220-008-0710-3
+  arxiv: arXiv:0705.4077
+  notes: ''
+  stub: false
+- id: Amb14
+  authors:
+  - Andris Ambainis
+  title: On physical problems that are slightly more difficult than QMA
+  venue: 2014 IEEE 29th Conference on Computational Complexity (CCC)
+  venue_type: conference
+  year: 2014
+  doi: 10.1109/ccc.2014.12
+  url: https://doi.org/10.1109/ccc.2014.12
+  arxiv: arXiv:1312.4758
+  notes: ''
+  stub: false
+- id: AS17
+  authors:
+  - Rupam Acharyya
+  - Daniel Stefankovic
+  title: Glauber Dynamics for Ising Model on Convergent Dense Graph Sequences
+  venue: Approximation, Randomization, and Combinatorial Optimization. Algorithms and Techniques
+  venue_type: conference
+  year: 2017
+  doi: 10.4230/LIPIcs.APPROX-RANDOM.2017.23
+  url: https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2017.23
+  arxiv: null
+  notes: ''
+  stub: false
+- id: Bar82
+  authors:
+  - Francisco Barahona
+  title: On the computational complexity of Ising spin glass models
+  venue: Journal of Physics A
+  venue_type: journal
+  year: 1982
+  doi: 10.1088/0305-4470/15/10/028
+  url: https://doi.org/10.1088/0305-4470/15/10/028
+  arxiv: null
+  notes: ''
+  stub: false
+- id: BBT06
+  authors:
+  - Sergey Bravyi
+  - Arvid J. Bessen
+  - Barbara M. Terhal
+  title: Merlin–Arthur Games and Stoquastic Complexity
+  venue: arXiv
+  venue_type: preprint
+  year: 2006
+  doi: null
+  url: null
+  arxiv: arXiv:quant-ph/0611021
+  notes: ''
+  stub: false
+- id: BDOT08
+  authors:
+  - Sergey Bravyi
+  - David P. DiVincenzo
+  - Roberto Oliveira
+  - Barbara M. Terhal
+  title: The Complexity of Stoquastic Local Hamiltonian Problems
+  venue: Quantum Information and Computation
+  venue_type: journal
+  year: 2008
+  doi: 10.26421/qic8.5-1
+  url: https://doi.org/10.26421/qic8.5-1
+  arxiv: arXiv:quant-ph/0606140
+  notes: ''
+  stub: false
+- id: BG17
+  authors:
+  - Sergey Bravyi
+  - David Gosset
+  title: Polynomial-time classical simulation of quantum ferromagnets
+  venue: Physical Review Letters
+  venue_type: journal
+  year: 2017
+  doi: 10.1103/PhysRevLett.119.100503
+  url: https://doi.org/10.1103/PhysRevLett.119.100503
+  arxiv: arXiv:1612.05602
+  notes: ''
+  stub: false
+- id: BH16
+  authors:
+  - Sergey Bravyi
+  - Matthew Hastings
+  title: On complexity of the quantum Ising model
+  venue: Communications in Mathematical Physics
+  venue_type: journal
+  year: 2016
+  doi: 10.1007/s00220-016-2787-4
+  url: https://doi.org/10.1007/s00220-016-2787-4
+  arxiv: arXiv:1410.0703
+  notes: ''
+  stub: false
+- id: BH25
+  authors:
+  - John Bostanci
+  - Yeongwoo Hwang
+  title: Commuting Local Hamiltonians Beyond 2D
+  venue: Innovations in Theoretical Computer Science (ITCS 2026)
+  venue_type: conference
+  year: 2025
+  doi: null
+  url: null
+  arxiv: arXiv:2410.10495
+  notes: arXiv October 2024; proceedings ITCS 2026
+  stub: false
+- id: BL08
+  authors:
+  - Jacob D. Biamonte
+  - Peter J. Love
+  title: Realizable Hamiltonians for universal adiabatic quantum computers
+  venue: Physical Review A
+  venue_type: journal
+  year: 2008
+  doi: 10.1103/physreva.78.012352
+  url: https://doi.org/10.1103/physreva.78.012352
+  arxiv: arXiv:0704.1287
+  notes: ''
+  stub: false
+- id: BLMT23
+  authors:
+  - Ainesh Bakshi
+  - Allen Liu
+  - Ankur Moitra
+  - Ewin Tang
+  title: Learning quantum Hamiltonians at any temperature in polynomial time
+  venue: Proceedings of the 56th Annual ACM Symposium on Theory of Computing (STOC 2024)
+  venue_type: conference
+  year: 2024
+  doi: null
+  url: null
+  arxiv: arXiv:2310.02243
+  notes: arXiv 2023 (BLMT23 key); published STOC 2024
+  stub: false
+- id: BP24
+  authors:
+  - Vir B. Bulchandani
+  - Stephen Piddock
+  title: The classical limit of Quantum Max-Cut
+  venue: arXiv
+  venue_type: preprint
+  year: 2024
+  doi: null
+  url: null
+  arxiv: arXiv:2401.12968
+  notes: ''
+  stub: false
+- id: Bra15
+  authors:
+  - Sergey Bravyi
+  title: Monte Carlo Simulation of Stoquastic Hamiltonians
+  venue: Quantum Information and Computation
+  venue_type: journal
+  year: 2015
+  doi: 10.26421/qic15.13-14-3
+  url: https://doi.org/10.26421/qic15.13-14-3
+  arxiv: arXiv:1402.2295
+  notes: ''
+  stub: false
+- id: BV03
+  authors:
+  - Sergey Bravyi
+  - Mikhail Vyalyi
+  title: Commutative version of the $k$-local Hamiltonian problem and common eigenspace problem
+  venue: Quantum Information and Computation
+  venue_type: journal
+  year: 2005
+  doi: 10.5555/2011637.2011639
+  url: https://doi.org/10.5555/2011637.2011639
+  arxiv: arXiv:quant-ph/0308021
+  notes: ''
+  stub: false
+- id: BCH+19
+  authors:
+  - Christian Borgs
+  - Jennifer Chayes
+  - Tyler Helmuth
+  - Will Perkins
+  - Prasad Tetali
+  title: Efficient sampling and counting algorithms for the Potts model on ℤᵈ at all temperatures
+  venue: Proceedings of the 52nd Annual ACM SIGACT Symposium on Theory of Computing
+  venue_type: conference
+  year: 2020
+  doi: 10.1145/3357713.3384271
+  url: https://doi.org/10.1145/3357713.3384271
+  arxiv: arXiv:1909.09298
+  notes: ''
+  stub: false
+- id: CBBK15
+  authors:
+  - Yudong Cao
+  - Ryan Babbush
+  - Jacob Biamonte
+  - Sabre Kais
+  title: Hamiltonian gadgets with reduced resource requirements
+  venue: Physical Review A
+  venue_type: journal
+  year: 2015
+  doi: 10.1103/PhysRevA.91.012315
+  url: https://doi.org/10.1103/PhysRevA.91.012315
+  arxiv: null
+  notes: ''
+  stub: false
+- id: CGW14
+  authors:
+  - Andrew M. Childs
+  - David Gosset
+  - Zak Webb
+  title: The Bose-Hubbard Model is QMA-complete
+  venue: International Colloquium on Automata, Languages, and Programming
+  venue_type: conference
+  year: 2014
+  doi: 10.1007/978-3-662-43948-7_26
+  url: https://doi.org/10.1007/978-3-662-43948-7_26
+  arxiv: arXiv:1311.3297
+  notes: ''
+  stub: false
+- id: CFG+23
+  authors:
+  - Chris Cade
+  - Marten Folkertsma
+  - Sevag Gharibian
+  - Ryu Hayakawa
+  - François Le Gall
+  - Tomoyuki Morimae
+  - Jordi Weggemans
+  title: Improved Hardness Results for the Guided Local Hamiltonian Problem
+  venue: International Colloquium on Automata, Languages, and Programming
+  venue_type: conference
+  year: 2023
+  doi: 10.4230/LIPIcs.ICALP.2023.32
+  url: https://doi.org/10.4230/LIPIcs.ICALP.2023.32
+  arxiv: arXiv:2207.10250
+  notes: ''
+  stub: false
+- id: Chen19
+  authors:
+  - Ying-hao Chen
+  title: 2-Local Hamiltonian with Low Complexity is QCMA
+  venue: arXiv
+  venue_type: preprint
+  year: 2019
+  doi: null
+  url: null
+  arxiv: arXiv:1909.03787
+  notes: ''
+  stub: false
+- id: CHK21
+  authors:
+  - Van Hao Can
+  - Remco van der Hofstad
+  - Takashi Kumagai
+  title: 'Glauber dynamics for Ising models on random regular graphs: cut-off and metastability'
+  venue: arXiv
+  venue_type: preprint
+  year: 2021
+  doi: null
+  url: null
+  arxiv: arXiv:1912.07798
+  notes: ''
+  stub: false
+- id: CM16
+  authors:
+  - Toby Cubitt
+  - Ashley Montanaro
+  title: Complexity classification of local Hamiltonian problems
+  venue: SIAM Journal on Computing
+  venue_type: journal
+  year: 2016
+  doi: 10.1137/140998287
+  url: https://doi.org/10.1137/140998287
+  arxiv: arXiv:1311.3161
+  notes: ''
+  stub: false
+- id: CMP18
+  authors:
+  - Toby Cubitt
+  - Ashley Montanaro
+  - Stephen Piddock
+  title: Universal quantum Hamiltonians
+  venue: Proceedings of the National Academy of Sciences
+  venue_type: journal
+  year: 2018
+  doi: 10.1073/pnas.1804949115
+  url: https://doi.org/10.1073/pnas.1804949115
+  arxiv: arXiv:1701.05182
+  notes: ''
+  stub: false
+- id: DP11
+  authors:
+  - Jian Ding
+  - Yuval Peres
+  title: 'Mixing time for the Ising model: a uniform lower bound for all graphs'
+  venue: Ann. Inst. H. Poincaré Probab. Statist.
+  venue_type: journal
+  year: 2011
+  doi: 10.1214/10-AIHP402
+  url: https://doi.org/10.1214/10-AIHP402
+  arxiv: null
+  notes: ''
+  stub: false
+- id: FFS24
+  authors:
+  - Hamza Fawzi
+  - Omar Fawzi
+  - Samuel O. Scalet
+  title: Certified Algorithms for Equilibrium States of Local Quantum Hamiltonians
+  venue: Nature Communications
+  venue_type: journal
+  year: 2024
+  doi: 10.1038/s41467-024-51592-3
+  url: https://doi.org/10.1038/s41467-024-51592-3
+  arxiv: arXiv:2311.18706
+  notes: Nature Commun. 15, 7394 (2024)
+  stub: false
+- id: FP07
+  authors:
+  - Roberto Fernández
+  - Aldo Procacci
+  title: Cluster expansion for abstract polymer models. New bounds from an old approach
+  venue: Communications in Mathematical Physics
+  venue_type: journal
+  year: 2007
+  doi: 10.1007/s00220-007-0279-2
+  url: https://doi.org/10.1007/s00220-007-0279-2
+  arxiv: null
+  notes: ''
+  stub: false
+- id: FV17
+  authors:
+  - Sacha Friedli
+  - Yvan Velenik
+  title: 'Statistical mechanics of lattice systems: a concrete mathematical introduction'
+  venue: Cambridge University Press
+  venue_type: book
+  year: 2017
+  doi: 10.1017/9781316882603
+  url: https://doi.org/10.1017/9781316882603
+  arxiv: null
+  notes: ''
+  stub: false
+- id: GG17
+  authors:
+  - Leslie Ann Goldberg
+  - Heng Guo
+  title: The Complexity of Approximating complex-valued Ising and Tutte partition functions
+  venue: Computational Complexity
+  venue_type: journal
+  year: 2017
+  doi: 10.1007/s00037-017-0162-2
+  url: https://doi.org/10.1007/s00037-017-0162-2
+  arxiv: arXiv:1409.5627
+  notes: ''
+  stub: false
+- id: GHLM22
+  authors:
+  - Sevag Gharibian
+  - Ryu Hayakawa
+  - François Le Gall
+  - Tomoyuki Morimae
+  title: Improved Hardness Results for the Guided Local Hamiltonian Problem
+  venue: 50th International Colloquium on Automata, Languages and Programming (ICALP 2023)
+  venue_type: conference
+  year: 2023
+  doi: null
+  url: null
+  arxiv: arXiv:2207.10250
+  notes: arXiv July 2022 (hence GHLM22); conference proceedings ICALP 2023
+  stub: false
+- id: Gla63
+  authors:
+  - Roy J. Glauber
+  title: Time Dependent Statistics of the Ising Model
+  venue: Journal of Mathematical Physics
+  venue_type: journal
+  year: 1963
+  doi: 10.1063/1.1703954
+  url: https://doi.org/10.1063/1.1703954
+  arxiv: null
+  notes: ''
+  stub: false
+- id: GLG23
+  authors:
+  - Sevag Gharibian
+  - François Le Gall
+  title: 'Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry
+    and the Quantum PCP Conjecture'
+  venue: SIAM Journal on Computing
+  venue_type: journal
+  year: 2023
+  doi: 10.1137/22M1513721
+  url: https://doi.org/10.1137/22M1513721
+  arxiv: arXiv:2111.09079
+  notes: Conference version at STOC 2022 (DOI 10.1145/3519935.3520040); journal version SIAM J. Comput. 52 (2023).
+  stub: false
+- id: GMV17
+  authors:
+  - David Gosset
+  - Jenish C. Mehta
+  - Thomas Vidick
+  title: QCMA hardness of ground space connectivity for commuting Hamiltonians
+  venue: Quantum
+  venue_type: journal
+  year: 2017
+  doi: 10.22331/q-2017-07-14-16
+  url: https://doi.org/10.22331/q-2017-07-14-16
+  arxiv: null
+  notes: ''
+  stub: false
+- id: GPY19
+  authors:
+  - Sevag Gharibian
+  - Stephen Piddock
+  - Justin Yirka
+  title: Oracle complexity classes and local measurements on physical Hamiltonians
+  venue: 37th International Symposium on Theoretical Aspects of Computer Science (STACS 2020)
+  venue_type: conference
+  year: 2020
+  doi: null
+  url: null
+  arxiv: arXiv:1909.05981
+  notes: arXiv September 2019 (hence GPY19); conference proceedings STACS 2020
+  stub: false
+- id: GS15
+  authors:
+  - Sevag Gharibian
+  - Jamie Sikora
+  title: Ground State Connectivity of Local Hamiltonians
+  venue: Automata, Languages, and Programming
+  venue_type: conference
+  year: 2015
+  doi: 10.1007/978-3-662-47672-7_50
+  url: https://doi.org/10.1007/978-3-662-47672-7_50
+  arxiv: arXiv:1409.3182
+  notes: ''
+  stub: false
+- id: GSV16
+  authors:
+  - Andreas Galanis
+  - Daniel Štefankovič
+  - Eric Vigoda
+  title: Inapproximability for antiferromagnetic spin systems in the tree nonuniqueness region
+  venue: Journal of the ACM
+  venue_type: journal
+  year: 2015
+  doi: 10.1145/2785964
+  url: https://doi.org/10.1145/2785964
+  arxiv: null
+  notes: ''
+  stub: false
+- id: GW95
+  authors:
+  - Michel Goemans
+  - David Williamson
+  title: Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming
+  venue: Journal of the ACM
+  venue_type: journal
+  year: 1995
+  doi: 10.1145/227683.227684
+  url: https://doi.org/10.1145/227683.227684
+  arxiv: null
+  notes: ''
+  stub: false
+- id: HKT23
+  authors:
+  - Jeongwan Haah
+  - Robin Kothari
+  - Ewin Tang
+  title: Optimal Learning of Quantum Hamiltonians from High-Temperature Gibbs States
+  venue: 2022 IEEE 63rd Annual Symposium on Foundations of Computer Science (FOCS 2022)
+  venue_type: conference
+  year: 2022
+  doi: null
+  url: null
+  arxiv: arXiv:2108.04842
+  notes: arXiv August 2021; conference FOCS 2022; citekey year 23 may refer to a journal version — verify
+  stub: false
+- id: HM23
+  authors:
+  - Tyler Helmuth
+  - Ryan L. Mann
+  title: Efficient Algorithms for Approximating Quantum Partition Functions at Low Temperature
+  venue: Quantum
+  venue_type: journal
+  year: 2023
+  doi: 10.22331/q-2023-10-25-1155
+  url: https://doi.org/10.22331/q-2023-10-25-1155
+  arxiv: arXiv:2201.06533
+  notes: ''
+  stub: false
+- id: HNN13
+  authors:
+  - Sean Hallgren
+  - Daniel Nagaj
+  - Sandeep Narayanaswami
+  title: The Local Hamiltonian problem on a line with eight states is QMA-complete
+  venue: Quantum Information and Computation
+  venue_type: journal
+  year: 2013
+  doi: 10.26421/qic13.9-10-1
+  url: https://doi.org/10.26421/qic13.9-10-1
+  arxiv: arXiv:1312.1469
+  notes: ''
+  stub: false
+- id: HS07
+  authors:
+  - Thomas P. Hayes
+  - Alistair Sinclair
+  title: A general lower bound for mixing of single-site dynamics on graphs
+  venue: The Annals of Applied Probability
+  venue_type: journal
+  year: 2007
+  doi: 10.1214/105051607000000104
+  url: https://doi.org/10.1214/105051607000000104
+  arxiv: null
+  notes: ''
+  stub: false
+- id: IJ23
+  authors:
+  - Sandy Irani
+  - Jiaqing Jiang
+  title: Commuting Local Hamiltonian Problem on 2D beyond qubits
+  venue: Communications in Mathematical Physics
+  venue_type: journal
+  year: 2025
+  doi: 10.1007/s00220-025-05462-8
+  url: https://doi.org/10.1007/s00220-025-05462-8
+  arxiv: arXiv:2309.04910
+  notes: ''
+  stub: false
+- id: Jia25
+  authors:
+  - Jiaqing Jiang
+  title: Local Hamiltonian Problem with Succinct Ground State is MA-Complete
+  venue: PRX Quantum
+  venue_type: journal
+  year: 2025
+  doi: 10.1103/PRXQuantum.6.020312
+  url: https://doi.org/10.1103/PRXQuantum.6.020312
+  arxiv: arXiv:2309.10155
+  notes: PRX Quantum 6, 020312 (2025); arXiv September 2023
+  stub: false
+- id: JS93
+  authors:
+  - Mark Jerrum
+  - Alistair Sinclair
+  title: Polynomial-time approximation algorithms for the Ising model
+  venue: SIAM Journal on Computing
+  venue_type: journal
+  year: 1993
+  doi: 10.1137/0222066
+  url: https://doi.org/10.1137/0222066
+  arxiv: null
+  notes: ''
+  stub: false
+- id: Kin23
+  authors:
+  - Robbie King
+  title: An Improved Approximation Algorithm for Quantum Max-Cut on Triangle-Free Graphs
+  venue: Quantum
+  venue_type: journal
+  year: 2023
+  doi: 10.22331/q-2023-11-09-1180
+  url: https://doi.org/10.22331/q-2023-11-09-1180
+  arxiv: null
+  notes: ''
+  stub: false
+- id: KKR05
+  authors:
+  - Julia Kempe
+  - Alexei Kitaev
+  - Oded Regev
+  title: The Complexity of the Local Hamiltonian Problem
+  venue: SIAM Journal on Computing
+  venue_type: journal
+  year: 2006
+  doi: 10.1137/S0097539704445226
+  url: https://doi.org/10.1137/S0097539704445226
+  arxiv: arXiv:quant-ph/0406180
+  notes: ''
+  stub: false
+- id: KP86
+  authors:
+  - Roman Kotecký
+  - David Preiss
+  title: Cluster expansion for abstract polymer models
+  venue: Communications in Mathematical Physics
+  venue_type: journal
+  year: 1986
+  doi: 10.1007/BF01211762
+  url: https://doi.org/10.1007/BF01211762
+  arxiv: null
+  notes: ''
+  stub: false
+- id: KPT+24
+  authors:
+  - John Kallaugher
+  - Ojas Parekh
+  - Kevin Thompson
+  - Yipu Wang
+  - Justin Yirka
+  title: Complexity Classification of Product State Problems for Local Hamiltonians
+  venue: arXiv
+  venue_type: preprint
+  year: 2024
+  doi: null
+  url: null
+  arxiv: arXiv:2401.06725
+  notes: ''
+  stub: false
+- id: KR03
+  authors:
+  - Julia Kempe
+  - Oded Regev
+  title: 3-Local Hamiltonian is QMA-complete
+  venue: Quantum Information and Computation
+  venue_type: journal
+  year: 2003
+  doi: 10.26421/qic3.3-7
+  url: https://doi.org/10.26421/qic3.3-7
+  arxiv: arXiv:quant-ph/0302079
+  notes: ''
+  stub: false
+- id: KSV02
+  authors:
+  - Alexei Yu. Kitaev
+  - Alexander Shen
+  - Mikhail N. Vyalyi
+  title: Classical and Quantum Computation
+  venue: American Mathematical Society
+  venue_type: book
+  year: 2002
+  doi: null
+  url: null
+  arxiv: null
+  notes: ''
+  stub: false
+- id: Liu21
+  authors:
+  - Yupan Liu
+  title: StoqMA Meets Distribution Testing
+  venue: 16th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2021)
+  venue_type: conference
+  year: 2021
+  doi: null
+  url: null
+  arxiv: arXiv:2011.05733
+  notes: arXiv November 2020; proceedings TQC 2021
+  stub: false
+- id: MH20
+  authors:
+  - Ryan L. Mann
+  - Tyler Helmuth
+  title: Efficient Algorithms for Approximating Quantum Partition Functions
+  venue: arXiv
+  venue_type: preprint
+  year: 2020
+  doi: null
+  url: null
+  arxiv: arXiv:2004.11568
+  notes: 'arXiv April 2020; journal version published as MH21 (JMP 2021). Note: arXiv:2004.11289 was an erroneous
+    ID — corrected to 2004.11568.'
+  stub: false
+- id: MH21
+  authors:
+  - Ryan L. Mann
+  - Tyler Helmuth
+  title: Efficient Algorithms for Approximating Quantum Partition Functions
+  venue: Journal of Mathematical Physics
+  venue_type: journal
+  year: 2021
+  doi: 10.1063/5.0013689
+  url: https://doi.org/10.1063/5.0013689
+  arxiv: arXiv:2004.11568
+  notes: ''
+  stub: false
+- id: MM24
+  authors:
+  - Ryan L. Mann
+  - Romy M. Minko
+  title: Algorithmic Cluster Expansions for Quantum Problems
+  venue: PRX Quantum
+  venue_type: journal
+  year: 2024
+  doi: 10.1103/PRXQuantum.5.010305
+  url: https://doi.org/10.1103/PRXQuantum.5.010305
+  arxiv: arXiv:2306.08974
+  notes: ''
+  stub: false
+- id: MS13
+  authors:
+  - Elchanan Mossel
+  - Allan Sly
+  title: Exact thresholds for Ising–Gibbs samplers on general graphs
+  venue: The Annals of Probability
+  venue_type: journal
+  year: 2013
+  doi: 10.1214/11-AOP737
+  url: https://doi.org/10.1214/11-AOP737
+  arxiv: null
+  notes: ''
+  stub: false
+- id: MW26
+  authors:
+  - Ryan L. Mann
+  - Gabriel Waite
+  title: Efficient Algorithms for Weakly-Interacting Quantum Spin Systems
+  venue: arXiv
+  venue_type: preprint
+  year: 2026
+  doi: null
+  url: null
+  arxiv: arXiv:2601.21140
+  notes: ''
+  stub: false
+- id: Nag08
+  authors:
+  - Daniel Nagaj
+  title: Local Hamiltonians in Quantum Computation
+  venue: arXiv
+  venue_type: preprint
+  year: 2008
+  doi: null
+  url: null
+  arxiv: arXiv:0808.2117
+  notes: ''
+  stub: false
+- id: NHES20
+  authors:
+  - Daniel Nagaj
+  - Dominik Hangleiter
+  - Jens Eisert
+  - Martin Schwarz
+  title: 'Pinned QMA: The Power of Fixing a Few Qubits in Proofs'
+  venue: Physical Review A
+  venue_type: journal
+  year: 2021
+  doi: 10.1103/PhysRevA.103.012604
+  url: https://doi.org/10.1103/PhysRevA.103.012604
+  arxiv: arXiv:2001.03636
+  notes: arXiv January 2020 (hence NHES20); published Phys. Rev. A 103, 012604 (2021)
+  stub: false
+- id: OIWF21
+  authors:
+  - Bryan O'Gorman
+  - Sandy Irani
+  - James Whitfield
+  - Bill Fefferman
+  title: Intractability of Electronic Structure in a Fixed Basis
+  venue: PRX Quantum
+  venue_type: journal
+  year: 2022
+  doi: 10.1103/PRXQuantum.3.020322
+  url: https://doi.org/10.1103/PRXQuantum.3.020322
+  arxiv: arXiv:2103.08215
+  notes: ''
+  stub: false
+- id: OT08
+  authors:
+  - Roberto Oliveira
+  - Barbara M. Terhal
+  title: The complexity of quantum spin systems on a two-dimensional square lattice
+  venue: Quantum Information and Computation
+  venue_type: journal
+  year: 2008
+  doi: 10.26421/QIC8.10-2
+  url: https://doi.org/10.26421/QIC8.10-2
+  arxiv: arXiv:quant-ph/0504050
+  notes: ''
+  stub: false
+- id: Pid19
+  authors:
+  - Stephen Piddock
+  title: Complexity and Simulation of Many-Body Quantum Systems
+  venue: University of Bristol
+  venue_type: thesis
+  year: 2019
+  doi: null
+  url: null
+  arxiv: null
+  notes: ''
+  stub: false
+- id: PM15
+  authors:
+  - Stephen Piddock
+  - Ashley Montanaro
+  title: The complexity of antiferromagnetic interactions and 2D lattices
+  venue: Quantum Information and Computation
+  venue_type: journal
+  year: 2017
+  doi: 10.26421/QIC17.7-8-6
+  url: https://doi.org/10.26421/QIC17.7-8-6
+  arxiv: arXiv:1506.04014
+  notes: ID uses 15 (arXiv year) but journal published 2017
+  stub: false
+- id: Sal58
+  authors:
+  - Edwin E. Salpeter
+  title: On Mayer's theory of cluster expansions
+  venue: Annals of Physics
+  venue_type: journal
+  year: 1958
+  doi: 10.1016/0003-4916(58)90058-7
+  url: https://doi.org/10.1016/0003-4916(58)90058-7
+  arxiv: null
+  notes: ''
+  stub: false
+- id: Sch11
+  authors:
+  - Norbert Schuch
+  title: Complexity of commuting Hamiltonians on a square lattice of qubits
+  venue: Quantum Information and Computation
+  venue_type: journal
+  year: 2011
+  doi: 10.26421/QIC11.11-12-1
+  url: https://doi.org/10.26421/QIC11.11-12-1
+  arxiv: arXiv:1105.2843
+  notes: ''
+  stub: false
+- id: SS14
+  authors:
+  - Allan Sly
+  - Nike Sun
+  title: The computational hardness of counting in two-spin models on d-regular graphs
+  venue: 2012 IEEE 53rd Annual Symposium on Foundations of Computer Science
+  venue_type: conference
+  year: 2012
+  doi: 10.1214/13-AOP888
+  url: https://doi.org/10.1214/13-AOP888
+  arxiv: null
+  notes: ''
+  stub: false
+- id: SST14
+  authors:
+  - Alistair Sinclair
+  - Piyush Srivastava
+  - Marc Thurley
+  title: Approximation algorithms for two-state anti-ferromagnetic spin systems on bounded degree graphs
+  venue: Journal of Statistical Physics
+  venue_type: journal
+  year: 2014
+  doi: 10.1007/s10955-014-0947-5
+  url: https://doi.org/10.1007/s10955-014-0947-5
+  arxiv: null
+  notes: ''
+  stub: false
+- id: SV09
+  authors:
+  - Norbert Schuch
+  - Frank Verstraete
+  title: Computational complexity of interacting electrons and fundamental limitations of density functional theory
+  venue: Nature Physics
+  venue_type: journal
+  year: 2009
+  doi: 10.1038/nphys1370
+  url: https://doi.org/10.1038/nphys1370
+  arxiv: arXiv:0712.0483
+  notes: ''
+  stub: false
+- id: Wai23
+  authors:
+  - Gabriel Waite
+  title: NaN
+  venue: Private communication
+  venue_type: private
+  year: 2023
+  doi: null
+  url: null
+  arxiv: null
+  notes: ''
+  stub: false
+- id: Wai25
+  authors:
+  - Gabriel Waite
+  title: The Guided Local Hamiltonian Problem for Stoquastic Hamiltonians
+  venue: arXiv
+  venue_type: preprint
+  year: 2025
+  doi: null
+  url: null
+  arxiv: arXiv:2509.25829
+  notes: ''
+  stub: false
+- id: WB24
+  authors:
+  - Gabriel Waite
+  - Michael J. Bremner
+  title: The Complexity of Local Stoquastic Hamiltonians on 2D Lattices
+  venue: Quantum
+  venue_type: journal
+  year: 2026
+  doi: 10.22331/q-2026-05-06-2097
+  url: https://doi.org/10.22331/q-2026-05-06-2097
+  arxiv: arXiv:2502.14244
+  notes: ''
+  stub: false
+- id: WJB03
+  authors:
+  - Pawel Wocjan
+  - Dominik Janzing
+  - Thomas Beth
+  title: Two QCMA-complete problems
+  venue: arXiv
+  venue_type: preprint
+  year: 2003
+  doi: null
+  url: null
+  arxiv: arXiv:quant-ph/0305090
+  notes: ''
+  stub: false
+- id: WL25
+  authors:
+  - Gabriel Waite
+  - Karl Lin
+  title: On the Complexity of the Succinct State Local Hamiltonian Problem
+  venue: npj Quantum Information
+  venue_type: journal
+  year: 2026
+  doi: 10.1038/s41534-026-01375-z
+  url: https://doi.org/10.1038/s41534-026-01375-z
+  arxiv: arXiv:2509.25821
+  notes: ''
+  stub: false
+- id: WLEB25
+  authors:
+  - Gabriel Waite
+  - Karl Lin
+  - Samuel J. Elman
+  - Michael J. Bremner
+  title: Physically-Motivated Guiding States for Local Hamiltonians
+  venue: Physical Review A
+  venue_type: journal
+  year: 2026
+  doi: 10.1103/clj1-v2zz
+  url: https://doi.org/10.1103/clj1-v2zz
+  arxiv: arXiv:2509.25815
+  notes: ''
+  stub: false
+- id: HSK25
+  authors:
+  - Ryu Hayakawa
+  - Kazuki Sakamoto
+  - Chusei Kiumi
+  title: Computational complexity of Berry phase estimation in topological phases of matter
+  venue: Quantum
+  venue_type: journal
+  year: 2025
+  doi: null
+  url: null
+  arxiv: arXiv:2509.13423
+  notes: ''
+  stub: false
+- id: Wai26
+  authors:
+  - Gabriel Waite
+  title: On the Computational Complexity of Guided Berry Phase Estimation
+  venue: arXiv
+  venue_type: preprint
+  year: 2026
+  doi: null
+  url: null
+  arxiv: arXiv:2609.25929
+  notes: ''
+  stub: false
+- id: AKS12
+  authors:
+  - Andris Ambainis
+  - Julia Kempe
+  - Or Sattath
+  title: A Quantum Lovász Local Lemma
+  venue: Journal of the ACM
+  venue_type: journal
+  year: 2012
+  doi: 10.1145/2371656.2371659
+  url: https://doi.org/10.1145/2371656.2371659
+  arxiv: arXiv:0911.1696
+  notes: Conference version at STOC 2010.
+  stub: false
+- id: BBT07
+  authors:
+  - Nikhil Bansal
+  - Sergey Bravyi
+  - Barbara M. Terhal
+  title: Classical approximation schemes for the ground state energy of quantum and classical Ising spin Hamiltonians
+    on planar graphs
+  venue: Quantum Information and Computation
+  venue_type: journal
+  year: 2007
+  doi: 10.26421/QIC7.5-6-2
+  url: https://doi.org/10.26421/QIC7.5-6-2
+  arxiv: arXiv:quant-ph/0509126
+  notes: ''
+  stub: false
+- id: BJLM22
+  authors:
+  - Michael J. Bremner
+  - Zhengfeng Ji
+  - Xingjian Li
+  - Luke Mathieson
+  - Mauro E. S. Morales
+  title: Parameterized Complexity of Weighted Local Hamiltonian Problems and the Quantum Exponential Time Hypothesis
+  venue: ACM Transactions on Quantum Computing
+  venue_type: journal
+  year: 2025
+  doi: 10.1145/3759156
+  url: https://doi.org/10.1145/3759156
+  arxiv: arXiv:2211.05325
+  notes: arXiv November 2022; journal ACM TQC 2025.
+  stub: false
+- id: Bra06
+  authors:
+  - Sergey Bravyi
+  title: Efficient algorithm for a quantum analogue of 2-SAT
+  venue: arXiv
+  venue_type: preprint
+  year: 2006
+  doi: null
+  url: null
+  arxiv: arXiv:quant-ph/0602108
+  notes: Published in Contemporary Mathematics vol. 536 (AMS, 2010).
+  stub: false
+- id: BrGo17
+  authors:
+  - Sergey Bravyi
+  - David Gosset
+  title: Complexity of quantum impurity problems
+  venue: Communications in Mathematical Physics
+  venue_type: journal
+  year: 2017
+  doi: 10.1007/s00220-017-2976-9
+  url: https://doi.org/10.1007/s00220-017-2976-9
+  arxiv: arXiv:1609.00735
+  notes: ''
+  stub: false
+- id: BT09
+  authors:
+  - Sergey Bravyi
+  - Barbara M. Terhal
+  title: Complexity of stoquastic frustration-free Hamiltonians
+  venue: SIAM Journal on Computing
+  venue_type: journal
+  year: 2010
+  doi: 10.1137/08072689X
+  url: https://doi.org/10.1137/08072689X
+  arxiv: arXiv:0806.1746
+  notes: arXiv June 2008; SIAM J. Comput. Vol. 39, No. 4 (2010).
+  stub: false
+- id: GI09
+  authors:
+  - Daniel Gottesman
+  - Sandy Irani
+  title: The Quantum and Classical Complexity of Translationally Invariant Tiling and Hamiltonian Problems
+  venue: SIAM Journal on Computing
+  venue_type: journal
+  year: 2013
+  doi: 10.1137/110844120
+  url: https://doi.org/10.1137/110844120
+  arxiv: arXiv:0905.2419
+  notes: Conference version at FOCS 2009; journal SIAM J. Comput. 42(2), 2013.
+  stub: false
+- id: GN13
+  authors:
+  - David Gosset
+  - Daniel Nagaj
+  title: Quantum 3-SAT Is QMA₁-Complete
+  venue: 54th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2013)
+  venue_type: conference
+  year: 2013
+  doi: 10.1109/FOCS.2013.86
+  url: https://doi.org/10.1109/FOCS.2013.86
+  arxiv: arXiv:1302.0290
+  notes: ''
+  stub: false
+- id: Hua20
+  authors:
+  - Yichen Huang
+  title: Two-dimensional local Hamiltonian problem with area laws is QMA-complete
+  venue: 2020 IEEE International Symposium on Information Theory (ISIT 2020)
+  venue_type: conference
+  year: 2020
+  doi: 10.1109/ISIT44484.2020.9174107
+  url: https://doi.org/10.1109/ISIT44484.2020.9174107
+  arxiv: arXiv:1411.6614
+  notes: arXiv November 2014; conference proceedings ISIT 2020.
+  stub: false
+- id: Ion22
+  authors:
+  - Marios Ioannou
+  - Stephen Piddock
+  - Milad Marvian
+  - Joel Klassen
+  - Barbara M. Terhal
+  title: 'Termwise versus globally stoquastic local Hamiltonians: questions of complexity and sign-curing'
+  venue: arXiv
+  venue_type: preprint
+  year: 2020
+  doi: null
+  url: null
+  arxiv: arXiv:2007.11964
+  notes: arXiv July 2020 (v1); revised April 2022.
+  stub: false
+- id: JGL10
+  authors:
+  - Stephen P. Jordan
+  - David Gosset
+  - Peter J. Love
+  title: QMA-complete problems for stoquastic Hamiltonians and Markov matrices
+  venue: Physical Review A
+  venue_type: journal
+  year: 2010
+  doi: 10.1103/PhysRevA.81.032331
+  url: https://doi.org/10.1103/PhysRevA.81.032331
+  arxiv: arXiv:0905.4755
+  notes: ''
+  stub: false
+- id: Kay07
+  authors:
+  - Alastair Kay
+  title: A QMA-Complete Translationally Invariant Hamiltonian Problem and the Complexity of Finding Ground State
+    Energies in Physical Systems
+  venue: Physical Review A
+  venue_type: journal
+  year: 2007
+  doi: 10.1103/PhysRevA.76.030307
+  url: https://doi.org/10.1103/PhysRevA.76.030307
+  arxiv: arXiv:0704.3142
+  notes: ''
+  stub: false
+- id: LCV07
+  authors:
+  - Yi-Kai Liu
+  - Matthias Christandl
+  - Frank Verstraete
+  title: N-representability is QMA-complete
+  venue: Physical Review Letters
+  venue_type: journal
+  year: 2007
+  doi: 10.1103/PhysRevLett.98.110503
+  url: https://doi.org/10.1103/PhysRevLett.98.110503
+  arxiv: arXiv:quant-ph/0609125
+  notes: ''
+  stub: false
+- id: LG24
+  authors:
+  - François Le Gall
+  title: Classical Algorithms for Constant Approximation of the Ground State Energy of Local Hamiltonians
+  venue: arXiv
+  venue_type: preprint
+  year: 2024
+  doi: null
+  url: null
+  arxiv: arXiv:2410.21833
+  notes: To appear at ESA 2025.
+  stub: false
+- id: Pid25
+  authors:
+  - Stephen Piddock
+  title: Quantum Max-Cut is NP-hard to approximate
+  venue: arXiv
+  venue_type: preprint
+  year: 2025
+  doi: null
+  url: null
+  arxiv: arXiv:2510.07995
+  notes: ''
+  stub: false
+- id: WFC24
+  authors:
+  - Jordi Weggemans
+  - Marten Folkertsma
+  - Chris Cade
+  title: Guidable Local Hamiltonian Problems with Implications to Heuristic Ansatz State Preparation and the Quantum
+    PCP Conjecture
+  venue: 19th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2024)
+  venue_type: conference
+  year: 2024
+  doi: 10.4230/LIPIcs.TQC.2024.10
+  url: https://doi.org/10.4230/LIPIcs.TQC.2024.10
+  arxiv: arXiv:2302.11578
+  notes: ''
+  stub: false
+- id: WMN10
+  authors:
+  - Tzu-Chieh Wei
+  - Michele Mosca
+  - Ashwin Nayak
+  title: Interacting boson problems can be QMA hard
+  venue: Physical Review Letters
+  venue_type: journal
+  year: 2010
+  doi: 10.1103/PhysRevLett.104.040501
+  url: https://doi.org/10.1103/PhysRevLett.104.040501
+  arxiv: arXiv:0905.3413
+  notes: ''
+  stub: false

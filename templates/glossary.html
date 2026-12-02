@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Glossary</h1>
+    <p class="subtitle">Formal definitions of the complexity classes and problem types used throughout the catalogue.</p>
+  </div>
+  <section class="gloss-section" id="complexity-classes">
+    <h2>Complexity Classes</h2>
+    {% for complexity in complexity_classes %}
+    <div class="cc-card" id="{{ complexity.get('anchor', complexity.id|anchor) }}" style="border-left-color: var(--cc-{{ complexity.id|class_style|lower }}, var(--text-muted))">
+      <h3><span class="complexity-badge badge-{{ complexity.id|class_style }}">{{ complexity.name|inline }}</span> <span class="cc-long">{{ complexity.long_name|inline }}</span></h3>
+      <p class="cc-desc">{{ complexity.description|inline }}</p>
+      {% if complexity.quantifiers %}
+      <ul class="cc-quantifiers">{% for quantifier in complexity.quantifiers %}<li>{{ quantifier|inline }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  <section class="gloss-section" id="problems">
+    <h2>Problem Types</h2>
+    <table class="problem-table">
+      <thead><tr><th>ID</th><th>Problem</th><th>Category</th><th>Description</th></tr></thead>
+      <tbody>
+        {% for problem in problem_list %}
+        <tr id="{{ problem.id }}"><td>{{ problem.id }}</td><td>{{ problem.long_name|inline }}</td><td>{{ problem.category }}</td><td>{{ problem.get('summary', problem.get('problem_statement', ''))|inline }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

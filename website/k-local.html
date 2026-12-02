@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>k-Local Hamiltonian — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <h1>k-Local Hamiltonian</h1>
+    <p class="subtitle">The most general setting for the Local Hamiltonian problem: each of the $m$ terms $H_j$ acts on at most $k$ of $n$ qubits. This page traces the full reduction chain from the first QMA-completeness result ($O(\log n)$-local, Kitaev–Shen–Vyalyi 2002) down through 5-local to 2-local.</p>
+    <div class="model-equation">$H = \displaystyle\sum_{j=1}^{m} H_j, \quad \text{each } H_j \text{ acts on at most } k \text{ qubits}$</div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#local-hamiltonian">Local Hamiltonian</a></li>
+      <li><a href="#guided-local-hamiltonian">Guided Local Hamiltonian</a></li>
+      <li><a href="#excited-state-local-hamiltonian">Excited State LH</a></li>
+      <li><a href="#unique-local-hamiltonian">Unique Local Hamiltonian</a></li>
+      <li><a href="#guidable-local-hamiltonian">Guidable Local Hamiltonian</a></li>
+      <li><a href="#partition-function">Partition Function</a></li>
+      <li><a href="#succinct-state-local-hamiltonian">Succinct State LH</a></li>
+      <li><a href="#hamiltonian-learning">Hamiltonian Learning</a></li>
+      <li><a href="#equilibrium-observable-ti">Equilibrium Observable (TI)</a></li>
+      <li><a href="#pinned-local-hamiltonian">Pinned LH</a></li>
+      <li><a href="#ground-state-connectivity">Ground State Connectivity</a></li>
+      <li><a href="#guided-berry-phase-estimation">Guided Berry Phase Estimation</a></li>
+      <li><a href="#berry-phase-estimation">Berry Phase Estimation</a></li>
+    </ul>
+  </nav>
+
+  <!-- LOCAL HAMILTONIAN -->
+  <section class="problem-group" id="local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Local Hamiltonian</h2>
+      <span class="problem-group-count">6 results</span>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-klh-002">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-klh-002</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The $O(\log n)$-local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$m = O\big(\text{poly}(n)\big)$</li>
+          <li>Each $H_j$ acts on at most $O(\log n)$ of the $n$ qubits</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>5-local Hamiltonian</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#KSV02" class="ref-chip">KSV02</a>
+      </div>
+      <div class="card-notes">The first QMA-completeness result for the Local Hamiltonian problem.</div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-klh-003">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-klh-003</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The 5-local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$m = O\big(\text{poly}(n)\big)$</li>
+          <li>Each $H_j$ acts on at most 5 of the $n$ qubits</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>$O(\log n)$-local Hamiltonian</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>5-local Hamiltonian on a spatially sparse lattice</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>3-local Hamiltonian</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#KSV02" class="ref-chip">KSV02</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lh-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-klh-001</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">The 5-local Hamiltonian (spatially sparse)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>5-local interactions</li>
+          <li>A spatially sparse interaction graph</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>5-local Hamiltonian on a generic graph</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonian on a spatially sparse graph</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#OT08" class="ref-chip">OT08</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-QMAEXP" id="lh-klh-004">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-klh-004</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMAEXP">QMAEXP-complete</span>
+      </div>
+      <h3 class="card-title">$k$-Local Hamiltonian with Exponential Spectral Gap</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ of the $n$ qubits</li>
+          <li>The spectral gap is $\Omega(2^{-p(n)})$ for a polynomial $p$</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Clock Hamiltonian with exponentially many steps</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Amb14" class="ref-chip">Amb14</a>
+      </div>
+      <div class="card-notes">The Local Hamiltonian problem with an exponentially small promise gap is QMAEXP-complete, contrasting with the standard inverse-polynomial gap case (QMA-complete).</div>
+    </div>
+
+    <div class="instance-card cc-P" id="lh-klh-005">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-klh-005</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-P">Classical P (constant approximation)</span>
+      </div>
+      <h3 class="card-title">$k$-Local Hamiltonian (Constant Approximation)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ of the $n$ qubits</li>
+          <li>$\|H_j\| \leq 1$</li>
+          <li>Approximation to within a constant additive factor $\varepsilon \cdot n$</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Classical product-state optimisation</span>
+          <span class="technique-tag">Rounding and derandomization</span>
+        </div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#LG24" class="ref-chip">LG24</a>
+      </div>
+      <div class="card-notes">Le Gall 2024 gives a classical polynomial-time algorithm achieving a constant-factor approximation to the ground state energy of local Hamiltonians.</div>
+    </div>
+
+    <div class="instance-card cc-W1" id="lh-klh-006">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lh-klh-006</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-W1">W[1]-hard</span>
+      </div>
+      <h3 class="card-title">Parameterized $k$-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ of the $n$ qubits</li>
+          <li>Parameter: the number of terms $m$</li>
+          <li>Promise gap $\geq 1/\text{poly}(n)$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Parameterized reduction from $k$-Clique</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#BJLM22" class="ref-chip">BJLM22</a>
+      </div>
+      <div class="card-notes">W[1]-hard when parameterized by the number of terms, ruling out fixed-parameter tractable algorithms (under FPT ≠ W[1]).</div>
+    </div>
+
+  </section>
+
+  <!-- GUIDED LOCAL HAMILTONIAN -->
+  <section class="problem-group" id="guided-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Guided Local Hamiltonian</h2>
+      <span class="problem-group-count">4 results</span>
+    </div>
+
+    <div class="instance-card cc-BQP" id="glh-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">glh-klh-001</div>
+          <div class="card-problem"><a href="glossary.html#guided-local-hamiltonian">Guided Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-BQP">BQP-hard</span>
+      </div>
+      <h3 class="card-title">The 5-local Hamiltonian (BQP-hard)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>A (semi-classical) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$</li>
+          <li>$\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$</li>
+          <li>$a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$</li>
+          <li>$m = O\big(\text{poly}(n)\big)$</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#GLG23" class="ref-chip">GLG23</a>
+      </div>
+      <div class="card-notes">First BQP-hardness result for the guided local Hamiltonian problem.</div>
+    </div>
+
+    <div class="instance-card cc-BQP" id="glh-klh-002">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">glh-klh-002</div>
+          <div class="card-problem"><a href="glossary.html#guided-local-hamiltonian">Guided Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-BQP">BQP-complete</span>
+      </div>
+      <h3 class="card-title">The 5-local Hamiltonian (structured guiding states)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>A (weight-$k$, matrix product, Gaussian, Fendley) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$</li>
+          <li>$\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$</li>
+          <li>$a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$</li>
+          <li>$m = O\big(\text{poly}(n)\big)$</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary BQP circuits</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonian (guided) problem</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#WLEB25" class="ref-chip">WLEB25</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-P" id="glh-klh-003">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">glh-klh-003</div>
+          <div class="card-problem"><a href="glossary.html#guided-local-hamiltonian">Guided Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-P">P</span>
+      </div>
+      <h3 class="card-title">$k$-local Hamiltonian (constant-depth guiding state)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>A guiding state prepared in constant depth</li>
+          <li>A guiding state with constant overlap</li>
+          <li>A constant precision promise gap</li>
+          <li>A constant spectral gap in the Hamiltonian</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Cluster expansion</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Wai25" class="ref-chip">Wai25</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-BPP" id="glh-klh-004">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">glh-klh-004</div>
+          <div class="card-problem"><a href="glossary.html#guided-local-hamiltonian">Guided Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-BPP">BPP</span>
+      </div>
+      <h3 class="card-title">$k$-local Hamiltonian (semi-classical guiding state)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>A (semi-classical) guiding state with constant overlap</li>
+          <li>A constant precision promise gap</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Cluster expansion</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#GLG23" class="ref-chip">GLG23</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- EXCITED STATE LOCAL HAMILTONIAN -->
+  <section class="problem-group" id="excited-state-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Excited State Local Hamiltonian</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-QMA" id="eslh-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">eslh-klh-001</div>
+          <div class="card-problem">Excited State Local Hamiltonian</div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">Excited State $k$-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ of the $n$ qubits</li>
+          <li>The eigenstate index $c$ is a constant</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Clock Hamiltonian construction</span>
+          <span class="technique-tag">Perturbative reduction</span>
+        </div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#JGL10" class="ref-chip">JGL10</a>
+      </div>
+      <div class="card-notes">Jordan–Gosset–Love 2010, Section VIII. Deciding whether the $c$-th excited state energy of a $k$-local Hamiltonian is below $a$ or above $b$ is QMA-complete for any constant $c \geq 0$.</div>
+    </div>
+
+  </section>
+
+  <!-- UNIQUE LOCAL HAMILTONIAN -->
+  <section class="problem-group" id="unique-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Unique Local Hamiltonian</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-UQMA" id="ulh-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">ulh-klh-001</div>
+          <div class="card-problem">Unique Local Hamiltonian</div>
+        </div>
+        <span class="complexity-badge badge-UQMA">UQMA-complete</span>
+      </div>
+      <h3 class="card-title">Unique $k$-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ of the $n$ qubits</li>
+          <li>The ground state is unique (non-degenerate)</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Perturbative uniqueness gadget</span></div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary UQMA circuits</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Amb14" class="ref-chip">Amb14</a>
+      </div>
+      <div class="card-notes">Ambainis 2014. The Unique Local Hamiltonian problem (ground state promised to be unique) is UQMA-complete.</div>
+    </div>
+
+  </section>
+
+  <!-- GUIDABLE LOCAL HAMILTONIAN -->
+  <section class="problem-group" id="guidable-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Guidable Local Hamiltonian</h2>
+      <span class="problem-group-count">2 results</span>
+    </div>
+
+    <div class="instance-card cc-BQP" id="gblh-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">gblh-klh-001</div>
+          <div class="card-problem"><a href="glossary.html#guidable-local-hamiltonian">Guidable Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-BQP">BQP</span>
+      </div>
+      <h3 class="card-title">Guidable $k$-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ of the $n$ qubits</li>
+          <li>A classical description of a guiding state $|\xi\rangle$ with $|\langle \xi | \phi_0 \rangle|^2 \geq 1/\text{poly}(n)$</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Quantum phase estimation with guiding state</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#WFC24" class="ref-chip">WFC24</a>
+      </div>
+      <div class="card-notes">Weggemans–Folkertsma–Cade 2024. The Guidable Local Hamiltonian problem (GLHP) — given a classically-described guiding state with polynomial overlap — is in BQP.</div>
+    </div>
+
+    <div class="instance-card cc-QCMA" id="gblh-klh-002">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">gblh-klh-002</div>
+          <div class="card-problem"><a href="glossary.html#guidable-local-hamiltonian">Guidable Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QCMA">QCMA-hard</span>
+      </div>
+      <h3 class="card-title">Guidable $k$-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ of the $n$ qubits</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Classical description of quantum state</span>
+          <span class="technique-tag">Hardness of verifying guiding states</span>
+        </div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary QCMA circuits</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#WFC24" class="ref-chip">WFC24</a>
+      </div>
+      <div class="card-notes">Weggemans–Folkertsma–Cade 2024. The Guidable Local Hamiltonian problem is QCMA-hard, placing it between QCMA-hard and BQP.</div>
+    </div>
+
+  </section>
+
+  <!-- PARTITION FUNCTION -->
+  <section class="problem-group" id="partition-function">
+    <div class="problem-group-header">
+      <h2>Partition Function</h2>
+      <span class="problem-group-count">2 results</span>
+    </div>
+
+    <div class="instance-card cc-algo" id="pfp-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">pfp-klh-001</div>
+          <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
+        </div>
+        <span class="complexity-badge badge-algo">FPTAS</span>
+      </div>
+      <h3 class="card-title">General $k$-local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{e\in E} H_e$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$k$-local interactions, $\|H_e\| \leq 1$</li>
+          <li>The interaction (hyper)graph $G = (V,E)$ has maximum degree $\Delta$</li>
+          <li>$\beta \in \mathbb{C}$, $\beta \leq 1 / (e^4 \Delta \binom{k}{2})$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Cluster expansion</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#MM24" class="ref-chip">MM24</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-algo" id="pfp-klh-101">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">pfp-klh-101</div>
+          <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
+        </div>
+        <span class="complexity-badge badge-algo">FPTAS</span>
+      </div>
+      <h3 class="card-title">Stable quantum perturbation of a classical spin system</h3>
+      <div class="card-equation">$H_{\Phi} + \lambda H_{\Psi}$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$H_{\Phi}$ is diagonal in a basis indexed by a classical spin system</li>
+          <li>$H_{\Psi}$ is local</li>
+          <li>$|\lambda|$ is small and $|\lambda| \leq \lambda^{\star}$</li>
+          <li>Stable quantum perturbation; $G = (V,E)$ is a finite induced subgraph of $\mathbb{Z}^\nu$</li>
+          <li>$\beta \geq \beta^{\star}$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Cluster expansion</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#HM23" class="ref-chip">HM23</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SUCCINCT STATE LH -->
+  <section class="problem-group" id="succinct-state-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Succinct State Local Hamiltonian</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-MA" id="sslh-klh-002">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">sslh-klh-002</div>
+          <div class="card-problem"><a href="glossary.html#succinct-state-local-hamiltonian">Succinct State LH</a></div>
+        </div>
+        <span class="complexity-badge badge-MA">MA-complete</span>
+      </div>
+      <h3 class="card-title">The 6-local Hamiltonian with a Succinct Ground State</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $6$ of the $n$ qubits</li>
+          <li>The ground state has amplitudes exactly expressible in a polynomial number of bits</li>
+          <li>$m = O\big(\text{poly}(n)\big)$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Circuit-to-Hamiltonian construction</span>
+          <span class="technique-tag">Fixed-node Hamiltonian mapping</span>
+        </div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary MA circuits</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Jia25" class="ref-chip">Jia25</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- HAMILTONIAN LEARNING -->
+  <section class="problem-group" id="hamiltonian-learning">
+    <div class="problem-group-header">
+      <h2>Hamiltonian Learning</h2>
+      <span class="problem-group-count">2 results</span>
+    </div>
+
+    <div class="instance-card cc-P" id="hl-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">hl-klh-001</div>
+          <div class="card-problem"><a href="glossary.html#hamiltonian-learning">Hamiltonian Learning</a></div>
+        </div>
+        <span class="complexity-badge badge-P">Polynomial time</span>
+      </div>
+      <h3 class="card-title">Hamiltonian Learning from Gibbs States at Any Temperature</h3>
+      <div class="card-equation">$\displaystyle\sum_{a=1}^m \lambda_a E_a$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Terms $E_a$ are known distinct non-identity Pauli operators on at most $k$ qubits</li>
+          <li>Coefficients $\lambda_a \in [-1,1]$</li>
+          <li>Access to polynomially many copies of $\rho = e^{-\beta H}/\mathrm{Tr}(e^{-\beta H})$ at known $\beta > \beta_c$</li>
+          <li>Desired precision $\varepsilon > 0$</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#BLMT23" class="ref-chip">BLMT23</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-algo" id="hl-klh-002">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">hl-klh-002</div>
+          <div class="card-problem"><a href="glossary.html#hamiltonian-learning">Hamiltonian Learning</a></div>
+        </div>
+        <span class="complexity-badge badge-algo">Sample-efficient algorithm</span>
+      </div>
+      <h3 class="card-title">Low-Intersection Hamiltonian Learning</h3>
+      <div class="card-equation">$\displaystyle\sum_{a=1}^M \lambda_a E_a$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$H$ is a low-intersection Hamiltonian on $N$ qubits</li>
+          <li>Inverse temperature $\beta < \beta_c$ (a constant; high temperature)</li>
+          <li>Access to copies of $\rho = e^{-\beta H}/\mathrm{Tr}(e^{-\beta H})$</li>
+          <li>Desired $\ell^\infty$-norm error $\varepsilon$; failure probability at most $\delta$</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#HKT23" class="ref-chip">HKT23</a>
+      </div>
+      <div class="card-notes">Sample complexity $\Theta\bigl((1/(\beta^2\varepsilon^2))\cdot\log(N/\delta)\bigr)$; time complexity $\Theta\bigl(N\cdot(1/(\beta^2\varepsilon^2))\cdot\log(N/\delta)\bigr)$.</div>
+    </div>
+
+  </section>
+
+  <!-- EQUILIBRIUM OBSERVABLE TI -->
+  <section class="problem-group" id="equilibrium-observable-ti">
+    <div class="problem-group-header">
+      <h2>Equilibrium Observable (Translation-Invariant)</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-algo" id="eo-klh-ti-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">eo-klh-ti-001</div>
+          <div class="card-problem"><a href="glossary.html#equilibrium-observable-ti">Equilibrium Observable (TI)</a></div>
+        </div>
+        <span class="complexity-badge badge-algo">Decidable</span>
+      </div>
+      <h3 class="card-title">General local Hamiltonian (Translation-Invariant)</h3>
+      <div class="card-equation">$\displaystyle\sum_{X\subset \Gamma} h_X$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Local dimension $d$, local Hamiltonian term $h$ with rational coefficients</li>
+          <li>Local observable $O$ with rational coefficients; rational threshold $a$</li>
+          <li>Temperature $\beta \in [0, +\infty]$</li>
+          <li>Promise: either $\langle O \rangle_{\min,\text{TI},\beta} > a$ or $\langle O \rangle_{\max,\text{TI},\beta} < a$</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#FFS24" class="ref-chip">FFS24</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PINNED LH -->
+  <section class="problem-group" id="pinned-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Pinned Local Hamiltonian</h2>
+      <span class="problem-group-count">2 results</span>
+    </div>
+
+    <div class="instance-card cc-QMA" id="plh-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">plh-klh-001</div>
+          <div class="card-problem"><a href="glossary.html#pinned-local-hamiltonian">Pinned LH</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">General $k$-local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ of the $n$ qubits</li>
+          <li>$p$ qubits are pinned in state $|\phi\rangle$ with $p = \text{poly}(n)$</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#NHES20" class="ref-chip">NHES20</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="plh-klh-002">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">plh-klh-002</div>
+          <div class="card-problem"><a href="glossary.html#pinned-local-permutation-hamiltonian">Pinned Permutation LH</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">Pinned Local Permutation Hamiltonian</h3>
+      <div class="card-equation">$H'' = \sum_{j=1}^M P_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $P_j$ acts on at most $5$ of the $n$ qubits</li>
+          <li>The entries are $0/1$ and each $P_j$ is a permutation matrix</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#NHES20" class="ref-chip">NHES20</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- GROUND STATE CONNECTIVITY -->
+  <section class="problem-group" id="ground-state-connectivity">
+    <div class="problem-group-header">
+      <h2>Ground State Connectivity</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-QCMA" id="gsc-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">gsc-klh-001</div>
+          <div class="card-problem"><a href="glossary.html#ground-state-connectivity">Ground State Connectivity</a></div>
+        </div>
+        <span class="complexity-badge badge-QCMA">QCMA-complete</span>
+      </div>
+      <h3 class="card-title">General $k$-local Hamiltonian (GSCON)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ of the $n$ qubits</li>
+          <li>Real thresholds $\eta_1 < \eta_2, \eta_3 < \eta_4$ and $\Delta$ with $\eta_2 - \eta_1 \geq \Delta$, $\eta_4 - \eta_3 \geq \Delta$</li>
+          <li>Poly-size circuits $U_\psi, U_\phi$ prepare $|\psi\rangle, |\phi\rangle$ with $\langle\psi|H|\psi\rangle, \langle\phi|H|\phi\rangle \leq \eta_1$</li>
+          <li>Sequence of $l$-local unitaries of length at most $m$</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#NHES20" class="ref-chip">NHES20</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- GUIDED BERRY PHASE ESTIMATION -->
+  <section class="problem-group" id="guided-berry-phase-estimation">
+    <div class="problem-group-header">
+      <h2>Guided Berry Phase Estimation</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-BQP" id="gbpe-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">gbpe-klh-001</div>
+          <div class="card-problem"><a href="glossary.html#guided-berry-phase-estimation">Guided Berry Phase Estimation</a></div>
+        </div>
+        <span class="complexity-badge badge-BQP">BQP-complete</span>
+      </div>
+      <h3 class="card-title">Guided Berry Phase Estimation for 5-local Hamiltonians</h3>
+      <div class="card-equation">$\{H(s)\}_{s \in [0,1]}, \quad H(s) = \displaystyle\sum_j H_j(s)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j(s)$ acts on at most $5$ of the $n$ qubits</li>
+          <li>$\|H_j(s)\| \leq \text{poly}(n)$ for all $s$</li>
+          <li>Family is continuously parameterised with $H(0) = H(1)$, non-degenerate ground state, and inverse-polynomial spectral gap</li>
+          <li>Guiding state $|\xi\rangle$ provided with inverse-polynomial overlap with the ground state of $H(0)$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Feynman-Kitaev circuit-to-Hamiltonian construction</span>
+          <span class="technique-tag">Second-order perturbation theory</span>
+          <span class="technique-tag">New quantum algorithm using two adiabatic evolutions</span>
+        </div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary BQP circuits</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>2-local Guided Berry Phase Estimation on square/triangular lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#HSK25" class="ref-chip">HSK25</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- BERRY PHASE ESTIMATION -->
+  <section class="problem-group" id="berry-phase-estimation">
+    <div class="problem-group-header">
+      <h2>Berry Phase Estimation</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-UQMA" id="bpe-klh-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">bpe-klh-001</div>
+          <div class="card-problem"><a href="glossary.html#berry-phase-estimation">Berry Phase Estimation</a></div>
+        </div>
+        <span class="complexity-badge badge-UQMA">UQMA ∩ co-UQMA-complete</span>
+      </div>
+      <h3 class="card-title">Berry Phase Estimation for 5-local Hamiltonians (with energy threshold)</h3>
+      <div class="card-equation">$\{H(s)\}_{s \in [0,1]}, \quad H(s) = \displaystyle\sum_j H_j(s)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j(s)$ acts on at most $5$ of the $n$ qubits</li>
+          <li>$\|H_j(s)\| \leq \text{poly}(n)$ for all $s$</li>
+          <li>Family is continuously parameterised with $H(0) = H(1)$, non-degenerate ground state, and inverse-polynomial spectral gap</li>
+          <li>Energy threshold $E_{\rm th}$ separating ground and first excited-state energies of $H(0)$ by $\geq 1/\text{poly}(n)$ (no guiding state given)</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Feynman-Kitaev circuit-to-Hamiltonian construction</span>
+          <span class="technique-tag">dUQMA (doubly Unique QMA) class equivalence</span>
+        </div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary UQMA circuits</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#HSK25" class="ref-chip">HSK25</a>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- .page-wrap -->
+</body>
+</html>

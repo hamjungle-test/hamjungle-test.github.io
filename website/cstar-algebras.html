@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C*-Algebras — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+  <style>
+    .thm-box {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+    .thm-box.def-box { border-left-color: var(--border); }
+    .thm-box .thm-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .thm-box.def-box .thm-label { color: var(--text-sec); }
+    .thm-box p, .thm-box ol { margin: 0.4rem 0 0; }
+    .thm-box ol { padding-left: 1.5rem; }
+    .supp-rule { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .recap-list { margin: 0; padding-left: 1.25rem; }
+    .recap-list li { margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html" class="active" aria-current="page">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>C*-Algebras</h1>
+    <p class="subtitle">The algebraic machinery behind commuting local Hamiltonians. C*-algebras provide a systematic way to decompose local Hilbert spaces, enabling analysis of the commuting LH problem through the Structure Lemma.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#operator-fundamentals">Operator Fundamentals</a></li>
+      <li><a href="#star-algebras">*-Algebras and C*-Algebras</a></li>
+      <li><a href="#center">Commutant and Center</a></li>
+      <li><a href="#key-lemmas">Key Lemmas</a></li>
+      <li><a href="#structure-lemma">The Structure Lemma</a></li>
+      <li><a href="#recap">Summary</a></li>
+    </ul>
+  </nav>
+
+  <div class="about-body">
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>The general goal of using C*-algebra theory in Hamiltonian complexity is to find a structured decomposition of local Hilbert spaces for commuting systems. When all terms of a Hamiltonian mutually commute, the C*-algebraic language gives a fine-grained partition of each local Hilbert space $\mathcal{H}_j$ into smaller independent subspaces:
+      $$\mathcal{H}_j = \bigotimes_{k} \mathcal{H}_{j,k},$$
+      where each factor $\mathcal{H}_{j,k}$ is controlled by a subalgebra $\mathfrak{A}_{j,k} = \mathbf{L}(\mathcal{H}_{j,k}) \otimes \mathbb{I}$. Crucially, any operator in $\mathbf{L}(\mathcal{H}_j)$ admits a decomposition as a sum of tensor products over these factors. This decomposition is the foundation of algorithms and hardness proofs for the <a href="commuting.html">Commuting Local Hamiltonian</a> problem.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="operator-fundamentals">
+      <h2>Operator Fundamentals</h2>
+      <p>We work with the space $\mathbf{L}(\mathcal{H})$ of bounded linear operators on a Hilbert space $\mathcal{H}$. Key operations include:</p>
+      <ul>
+        <li><strong>Hermitian adjoint</strong> $\dagger$: maps $A \mapsto A^\dagger$ (conjugate transpose). Operators satisfying $A = A^\dagger$ are <em>Hermitian (self-adjoint)</em>. The adjoint is an involution: $(A^\dagger)^\dagger = A$.</li>
+        <li><strong>Commutator</strong>: $[A,B] := AB - BA$. If $[A,B] = 0$ the operators <em>commute</em>. Commuting operators share a common eigenbasis and can be simultaneously diagonalised.</li>
+        <li><strong>Direct sum</strong>: $A \oplus B$ is the block-diagonal operator acting as $A$ on one subspace and $B$ on another.</li>
+        <li><strong>Tensor product</strong>: a bilinear map $(V, W) \mapsto V \otimes W$ combining operators from different spaces.</li>
+      </ul>
+      <p>For a set of pairwise-commuting operators $\{A_i\}$, every simultaneous eigenvector $|\lambda\rangle$ satisfies $A_i|\lambda\rangle = \lambda_i|\lambda\rangle$. The energy of such a state in the Hamiltonian $H = \sum_i A_i$ is $\sum_i \lambda_i$.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="star-algebras">
+      <h2>*-Algebras and C*-Algebras</h2>
+
+      <div class="thm-box def-box">
+        <div class="thm-label">Definition — *-algebra</div>
+        <p>A <em>*-algebra</em> $\mathfrak{A}$ is an associative algebra over $\mathbb{C}$ equipped with a norm $\|\cdot\|$ and an involution ${}^* : \mathfrak{A} \to \mathfrak{A}$ that is:</p>
+        <ol>
+          <li>conjugate-linear: $(\alpha A + \beta B)^* = \bar\alpha A^* + \bar\beta B^*$;</li>
+          <li>anti-multiplicative: $(AB)^* = B^*A^*$.</li>
+        </ol>
+      </div>
+
+      <div class="thm-box def-box">
+        <div class="thm-label">Definition — C*-algebra</div>
+        <p>A <em>C*-algebra</em> is a *-algebra satisfying the C*-condition:
+        $$\|a^*a\| = \|a\|^2 \quad \text{for all } a \in \mathfrak{A}.$$</p>
+      </div>
+
+      <p>The set $\mathbf{L}(\mathcal{H})$ of bounded linear operators on a Hilbert space, equipped with the operator norm and the Hermitian adjoint, is a canonical example of a C*-algebra. A C*-algebra that contains the identity operator is called <em>unital</em>.</p>
+
+      <p>A <strong>subalgebra</strong> $\mathfrak{B} \subseteq \mathfrak{A}$ is a subset closed under the operations of $\mathfrak{A}$. We say $\mathfrak{A}$ is <em>generated</em> by a set $\{A_\alpha\}$ if
+      $$\mathfrak{A} = \overline{\mathrm{span}}\bigl\{A_1^{i} A_2^{j} \cdots A_n^{l} : i,j,\ldots,l \in \mathbb{Z}\bigr\}.$$</p>
+
+      <p>A C*-algebra is <em>commutative</em> if its underlying algebra is commutative. By the <strong>Gelfand–Naimark theorem</strong>, every commutative C*-algebra is isomorphic to the algebra of continuous complex-valued functions on a compact Hausdorff space.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="center">
+      <h2>Commutant and Center</h2>
+      <p>The <em>center</em> of an algebra $\mathfrak{A}$ is the subalgebra of elements that commute with everything:
+      $$Z(\mathfrak{A}) := \{A \in \mathfrak{A} : [A, B] = 0 \text{ for all } B \in \mathfrak{A}\}.$$
+      If $Z(\mathfrak{A}) = \mathbb{C}\,\mathbb{I}$ (the scalar multiples of the identity), the algebra is said to have a <em>trivial center</em>, or equivalently to be <em>irreducible</em>. Algebras with trivial center are the atomic building blocks in the decomposition theory below.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="key-lemmas">
+      <h2>Key Lemmas</h2>
+      <p>Three structural lemmas underpin the Structure Lemma. Together they justify the decomposition of a Hilbert space controlled by a C*-algebra into a direct sum of tensor-product components.</p>
+
+      <div class="thm-box">
+        <div class="thm-label">Lemma — Span of projectors</div>
+        <p>Any commutative C*-algebra $\mathfrak{A}$ of complex matrices is of the form
+        $$\mathfrak{A} = \mathrm{span}(\Pi_1, \ldots, \Pi_n),$$
+        where $\Pi_i$ are mutually orthogonal projections and $n = \dim \mathfrak{A}$.</p>
+      </div>
+
+      <div class="thm-box">
+        <div class="thm-label">Lemma — Direct sum decomposition</div>
+        <p>For any C*-algebra $\mathfrak{A}$ of complex matrices there exists a decomposition into subalgebras with trivial centers:
+        $$\mathfrak{A} = \bigoplus_j \mathfrak{A}_j, \quad Z(\mathfrak{A}_j) = \mathbb{C}\,\mathbb{I}.$$</p>
+      </div>
+
+      <div class="thm-box">
+        <div class="thm-label">Lemma — Tensor product decomposition</div>
+        <p>Let $\mathfrak{A} \subseteq \mathbf{L}(\mathcal{H})$ be a C*-algebra with trivial center. Then there is a tensor product decomposition $\mathcal{H} = \mathcal{H}_1 \otimes \mathcal{H}_2$ such that
+        $$\mathfrak{A} = \mathbf{L}(\mathcal{H}_1) \otimes \mathbb{I}_2.$$</p>
+      </div>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="structure-lemma">
+      <h2>The Structure Lemma</h2>
+      <p>Consider a system of particles with full Hilbert space $\mathcal{H} = \bigotimes_p \mathcal{H}_p$. Fix a particle $p$ with $\dim \mathcal{H}_p = d$. The interactions of $p$ with its neighbours $q, r, s, \ldots$ are described by 2-local terms $h_{pq} \in \mathbf{L}(\mathcal{H}_p \otimes \mathcal{H}_q)$. This analysis closely follows <a href="references.html#BV03">BV03</a>.</p>
+
+      <p><strong>Step 1 — Self-commutant algebra.</strong> Define the C*-algebra of operators on $\mathcal{H}_p$ that commute with every interaction at $p$:
+      $$\mathfrak{A}_{p.p} := \{O_p \in \mathbf{L}(\mathcal{H}_p) : [O_p, h_{pq}] = 0 \text{ for all } (p,q) \in E\}.$$
+      By the span-of-projectors lemma, $\mathfrak{A}_{p.p}$ is spanned by mutually orthogonal projectors. The direct-sum-decomposition lemma then gives
+      $$\mathcal{H}_p = \bigoplus_\alpha \mathcal{H}_p^{(\alpha)}, \qquad \mathfrak{A}_{p.p} = \bigoplus_\alpha \mathfrak{A}_{p.p}^{(\alpha)},$$
+      where each summand (called a <em>slice</em> $\alpha$) has trivial center. The tensor-product-decomposition lemma further gives, within each slice,
+      $$\mathcal{H}_p^{(\alpha)} = \mathcal{H}_{p.p}^{(\alpha)} \otimes \mathcal{V}_p^{(\alpha)}, \qquad \mathfrak{A}_{p.p}^{(\alpha)} = \mathbf{L}(\mathcal{H}_{p.p}^{(\alpha)}) \otimes \mathbb{I}.$$</p>
+
+      <p><strong>Step 2 — Interaction algebras.</strong> For each edge $(p,q)$, decompose $h_{pq} = \sum_j A_j^{(p)} \otimes B_j^{(q)}$ and let $\mathfrak{A}_{p.q}$ be the minimal C*-algebra on $\mathcal{H}_p$ containing $\{A_j^{(p)}\}$. A commutation argument shows that $[\mathfrak{A}_{p.q}, \mathfrak{A}_{p.r}] = 0$ for distinct edges $(p,q)$ and $(p,r)$: the terms $h_{pq} \otimes \mathbb{I}_r$ and $\mathbb{I}_q \otimes h_{pr}$ commute in the full Hilbert space, forcing $[A_j^{(p)}, C_k^{(p)}] = 0$ for all generators.</p>
+
+      <p><strong>Step 3 — Operators act trivially on the self-commutant factor.</strong> Since $[\mathfrak{A}_{p.q}, \mathfrak{A}_{p.p}] = 0$ and $\mathfrak{A}_{p.p}^{(\alpha)} = \mathbf{L}(\mathcal{H}_{p.p}^{(\alpha)}) \otimes \mathbb{I}$, any $B \in \mathfrak{A}_{p.q}^{(\alpha)}$ must act as $\mathbb{I} \otimes Q$ for some $Q \in \mathbf{L}(\mathcal{V}_p^{(\alpha)})$. That is, the interaction algebra $\mathfrak{A}_{p.q}$ acts only on the residual factor $\mathcal{V}_p^{(\alpha)}$.</p>
+
+      <p><strong>Step 4 — Iterative tensor product decomposition.</strong> Apply the tensor-product-decomposition lemma to $\mathcal{V}_p^{(\alpha)}$ and $\mathfrak{A}_{p.q}^{(\alpha)}$:
+      $$\mathcal{V}_p^{(\alpha)} = \mathcal{H}_{p.q}^{(\alpha)} \otimes \mathcal{V}_p^{\prime(\alpha)}, \qquad \mathfrak{A}_{p.q}^{(\alpha)} = \mathbf{L}(\mathcal{H}_{p.q}^{(\alpha)}) \otimes \mathbb{I}.$$
+      Repeating for each neighbouring edge yields the full decomposition:
+      $$\mathcal{H}_p = \bigoplus_\alpha \biggl(\mathcal{H}_{p.p}^{(\alpha)} \otimes \bigotimes_{q: (p,q)\in E} \mathcal{H}_{p.q}^{(\alpha)}\biggr).$$</p>
+
+      <div class="thm-box">
+        <div class="thm-label">Lemma — Structure Lemma for finite-dimensional C*-algebras</div>
+        <p>Let $\mathfrak{A} \subseteq \mathbf{L}(\mathcal{H})$ be a C*-algebra on a finite-dimensional Hilbert space $\mathcal{H}$. Then there exists a direct-sum decomposition and local tensor-product decompositions $\mathcal{H}^{(\alpha)} = \mathcal{H}_1^{(\alpha)} \otimes \mathcal{H}_2^{(\alpha)}$ such that
+        $$\mathcal{H} = \bigoplus_\alpha \mathcal{H}_1^{(\alpha)} \otimes \mathcal{H}_2^{(\alpha)}, \qquad \mathfrak{A} = \bigoplus_\alpha \mathbf{L}(\mathcal{H}_1^{(\alpha)}) \otimes \mathbb{I}_2^{(\alpha)}.$$</p>
+      </div>
+
+      <p>Note: this lemma cannot always be applied. For instance, it fails for 3-local commuting Hamiltonians on qubits. The power of the C*-algebra language here is in giving a systematic framework for cases where the decomposition does hold.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="recap">
+      <h2>Summary</h2>
+      <p>The chain of argument above can be summarised as follows:</p>
+      <ul class="recap-list">
+        <li>Define the self-commutant algebra $\mathfrak{A}_{p.p}$ of operators at particle $p$ that commute with all its interactions.</li>
+        <li>Apply the direct-sum decomposition to slice $\mathcal{H}_p$ into independent components (slices).</li>
+        <li>Apply the tensor-product decomposition within each slice, exposing a "self" factor $\mathcal{H}_{p.p}^{(\alpha)}$.</li>
+        <li>Show that interaction algebras $\mathfrak{A}_{p.q}$ pairwise commute and act trivially on the self factor.</li>
+        <li>Iteratively apply the tensor-product decomposition to the residual Hilbert space $\mathcal{V}_p^{(\alpha)}$ for each neighbouring edge $(p,q)$, peeling off one factor $\mathcal{H}_{p.q}^{(\alpha)}$ at a time.</li>
+        <li>Collect the pieces to give the full tensor-product partition of $\mathcal{H}_p$ into sub-particle Hilbert spaces indexed by $p$'s neighbours.</li>
+      </ul>
+      <p>The result is that the local Hilbert space of any particle decomposes as a direct sum of tensor products of "sub-particle" spaces, one per interaction edge. This fine-grained structure is the key ingredient in algorithms and hardness proofs for the commuting local Hamiltonian problem.</p>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

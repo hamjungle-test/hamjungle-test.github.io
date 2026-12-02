@@ -1,0 +1,56 @@
+# Combined example: review this report before applying.
+# Includes the same addition as appendix-c-frustration-free-add.yaml;
+# apply one of these examples, not both.
+# The update section comes from reports/instance_note_update.yaml.
+submission_version: 1
+id: wai25-appendix-c-combined
+description: Add the Appendix C BPP membership result and apply the instance-note corrections in one report.
+add:
+  results:
+  - schema_version: '2.0'
+    id: glstoq-stoq-001
+    hamiltonian_model: stoquastic
+    name: Guided Stoquastic Hamiltonian (Frustration-Free YES Instances)
+    equation: $H = \displaystyle\sum_{j=1}^{m} h_j$
+    problem: guided-local-stoquastic-hamiltonian
+    result:
+      statement: BPP
+      complexity_class: BPP
+      result_type: membership
+    references:
+    - Wai25
+    conditions:
+    - $H$ acts on $n$ qubits, with $m = \mathrm{poly}(n)$ terms and locality $k = O(1)$.
+    - Every $h_j$ is stoquastic in the computational basis, $0 \preceq h_j \preceq I$, and $\lambda_{\min}(h_j)=0$.
+    - $1/\mathrm{poly}(n) \leq \varepsilon \leq m$ and $1/\mathrm{poly}(n) \leq \delta \leq 1$.
+    - The input includes a polynomial-size classical description of a normalised guiding state $|\xi\rangle = \sum_x
+      \xi_x |x\rangle$ from which samples of $q(x)=|\xi_x|^2$ can be generated in classical polynomial time.
+    - 'YES: $\lambda_{\min}(H)=0$ and $\|\Pi_0|\xi\rangle\|^2 \geq \delta$, where $\Pi_0$ projects onto the ground
+      space; NO: $\lambda_{\min}(H) \geq \varepsilon$.'
+    - It is promised that one of the YES and NO cases holds. Ground-space overlap is required only in the YES case.
+    techniques:
+    - Bravyi-Terhal stoquastic satisfiability random walk
+    - Sampling the initial basis string from the guiding-state distribution
+    - Replacement of local terms by projector penalties preserving the common kernel
+    - Amplitude-ratio tracking with a relaxed acceptance threshold
+    extras: {}
+    tags:
+    - k-local
+    - stoquastic
+    - guided
+    - frustration-free-yes
+    - classically-sampleable-guide
+    - bpp
+    notes: Appendix C, Proposition 7, of the supplied main_v2 manuscript (printed pp. 16-18; PDF pp. 18-20). This
+      is containment in BPP, not a completeness result. Frustration-freeness is a YES-case promise; NO instances
+      need not be frustration-free. Degenerate ground spaces are allowed. The result assumes neither a spectral
+      gap above the ground space nor pointwise domination by the guide, and it does not require evaluation of guiding-state
+      amplitudes. It is separate from the unrestricted BPP-hard guided stoquastic results already listed.
+update:
+  results:
+  - id: nr-elst-001
+    notes: ''
+  - id: qsat-stoq-001
+    notes: ''
+  - id: sc-stoq-001
+    notes: ''

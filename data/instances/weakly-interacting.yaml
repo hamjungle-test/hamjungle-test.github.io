@@ -1,0 +1,55 @@
+schema_version: '2.0'
+hamiltonian_model: weakly-interacting
+instances:
+- schema_version: '2.0'
+  id: pfp-wi-001
+  hamiltonian_model: weakly-interacting
+  name: Weakly-Interacting Hamiltonian
+  equation: $\displaystyle\sum_{v\in V}\phi_v + \lambda \displaystyle\sum_{e\in E} \psi_e$
+  problem: partition-function
+  result:
+    statement: FPTAS
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - MW26
+  conditions:
+  - $G = (V,E)$ is a graph of bounded degree $\Delta$ and maximum rank $r$
+  - $\|\phi_v\|, \|\psi_e\| \leq 1$
+  - $|\lambda| \leq \dfrac{e^{-2r\beta}}{e^4 \beta \Delta \binom{r}{2}}$
+  techniques:
+  - Cluster expansion
+  extras: {}
+  tags:
+  - weakly-interacting
+  - partition-function
+  - fptas
+  - cluster-expansion
+  notes: ''
+  problem_label: Partition Function
+- schema_version: '2.0'
+  id: as-wi-001
+  hamiltonian_model: weakly-interacting
+  name: Weakly-Interacting Hamiltonian
+  equation: $\displaystyle\sum_{v\in V}\phi_v + \lambda \displaystyle\sum_{e\in E} \psi_e$
+  problem: approximate-sampling
+  result:
+    statement: EASS
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - MW26
+  conditions:
+  - $G = (V,E)$ is a graph of bounded degree $\Delta$ and maximum rank $r$
+  - $\|\phi_v\|, \|\psi_e\| \leq 1$
+  - $|\lambda| \leq \dfrac{e^{-2r\beta}}{e^4 \beta \Delta \binom{r}{2}}$
+  techniques:
+  - Cluster expansion
+  extras: {}
+  tags:
+  - weakly-interacting
+  - approximate-sampling
+  - eass
+  - cluster-expansion
+  notes: EASS = Efficient Approximate Sampling Scheme.
+  problem_label: Approximate Sampling

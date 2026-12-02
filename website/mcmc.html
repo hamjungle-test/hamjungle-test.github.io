@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCMC — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+  <style>
+    .thm-box {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+    .thm-box .thm-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .thm-box p { margin: 0.4rem 0 0; }
+    .algo-steps {
+      margin: 0.75rem 0;
+      padding-left: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    .algo-steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 1.75rem 1fr;
+      gap: 0 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+    .algo-steps li::before {
+      content: counter(step) ".";
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 0.05em;
+    }
+    .supp-rule { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html" class="active" aria-current="page">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Markov Chain Monte Carlo</h1>
+    <p class="subtitle">How Markov chains can be designed to sample from the Gibbs distribution, enabling approximation of partition functions. Covers Monte Carlo methods, Markov chains, and Glauber dynamics.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#monte-carlo">Monte Carlo</a></li>
+      <li><a href="#markov-chains">Markov Chains</a></li>
+      <li><a href="#glauber">Glauber Dynamics</a></li>
+    </ul>
+  </nav>
+
+  <div class="about-body">
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Markov chain Monte Carlo (MCMC) is a family of algorithms for sampling from probability distributions that are difficult to sample from directly — such as the Gibbs (Boltzmann) distribution of a Hamiltonian. The key insight is to construct a Markov chain whose <em>stationary distribution</em> is the target distribution. By running the chain long enough and sampling its states, one can estimate properties of the distribution, including the partition function.</p>
+
+      <p>Each element of the stationary distribution takes the form $$\pi(x) = \frac{w(x)}{\displaystyle\sum_{x\in\Omega} w(x)},$$
+      where the denominator is precisely the partition function. In the Hamiltonian setting we set $$w(x) = e^{-\beta H(x)},$$
+      making the stationary distribution the Gibbs distribution at inverse temperature $\beta$. Sampling from $\pi$ then yields an estimate of $Z = \sum_x e^{-\beta H(x)}$. The central difficulty is ensuring the Markov chain <em>mixes</em> in polynomial time.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="monte-carlo">
+      <h2>Monte Carlo</h2>
+      <p>Monte Carlo methods use repeated random sampling to estimate numerical quantities. Rather than evaluating a quantity directly over an entire domain $D$, one draws samples according to some probability distribution over $D$ and uses them to construct an estimator. The distribution may be uniform, or it may be tailored to the problem — concentrating samples in regions that contribute most to the quantity of interest (importance sampling).</p>
+
+      <p>The law of large numbers guarantees that the sample average converges to the true expectation as the number of samples grows. The rate of convergence is typically $O(1/\sqrt{N})$ in the number of samples $N$, independent of the dimension of the domain — making Monte Carlo particularly attractive for high-dimensional integrals.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="markov-chains">
+      <h2>Markov Chains</h2>
+      <p>A <strong>Markov chain</strong> is a sequence of random variables $X_1, X_2, \ldots$ over a state space $\Omega$ satisfying the <em>Markov property</em>: the distribution of $X_{t+1}$ depends only on $X_t$, not on the history $X_1, \ldots, X_{t-1}$. The dynamics are encoded in a <em>transition matrix</em> $P$ where $P_{ij}$ is the probability of moving from state $i$ to state $j$. Each row sums to one (stochastic property):
+      $$\sum_j P_{ij} = 1.$$</p>
+
+      <p>A distribution $\pi$ is <em>stationary</em> if it satisfies $\pi = \pi P$, i.e. it is a left eigenvector of $P$ with eigenvalue $1$. The chain converges to $\pi$ from any starting distribution, provided it is <em>irreducible</em> (every state is reachable from every other) and <em>aperiodic</em>. The speed of convergence is characterised by the <em>mixing time</em>:
+      $$\tau(\epsilon) = \min\bigl\{t : \|\mu P^t - \pi\|_{\mathrm{TV}} \leq \epsilon\bigr\},$$
+      where $\|\cdot\|_{\mathrm{TV}}$ is the total variation distance. A polynomial mixing time (in the system size $n$) is necessary for an efficient algorithm.</p>
+
+      <div class="thm-box">
+        <div class="thm-label">Theorem — Convergence to equilibrium</div>
+        <p>Let $P$ be an irreducible and aperiodic transition matrix on a finite state space with stationary distribution $\pi$. Then for any initial distribution $\mu$,
+        $$\|\mu P^t - \pi\|_{\mathrm{TV}} \to 0 \quad\text{as}\quad t \to \infty.$$</p>
+      </div>
+
+      <p>Once the chain has run for $\tau(\epsilon)$ steps, all subsequent steps keep the distribution close to $\pi$. If one could "warm-start" the chain near the stationary distribution, the effective mixing time would be reduced — this motivates the design of clever initial states and transition rules.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="glauber">
+      <h2>Glauber Dynamics</h2>
+      <p>Glauber dynamics <a href="references.html#Gla63">Gla63</a> is an MCMC algorithm originally designed to study the Ising model. It defines a reversible Markov chain on spin configurations $\sigma : V \to \{+1,-1\}$ of an Ising model on a graph $G = (V,E)$ with Hamiltonian $$H(\sigma) = \sum_{(u,v)\in E} J(\sigma_u, \sigma_v).$$
+      The goal is to sample from the Gibbs distribution $P(\sigma) \propto e^{-\beta H(\sigma)}$.</p>
+
+      <p>Write $N(\sigma_v)$ for the neighbourhood of vertex $v$, and define the <em>neighbourhood energy</em> $$S_{\sigma_v}(\sigma) = \sum_{u\,:\,(u,v)\in E} J(\sigma_u, \sigma_v).$$
+      A single step of Glauber dynamics produces a new configuration $\sigma'$ by updating one spin <a href="references.html#HS07">HS07</a>, <a href="references.html#MS13">MS13</a>, <a href="references.html#CHK21">CHK21</a>:</p>
+
+      <ol class="algo-steps">
+        <li><span>Pick a vertex $v$ uniformly at random.</span></li>
+        <li><span>Set $\sigma'(u) = \sigma(u)$ for all $u \neq v$.</span></li>
+        <li><span>Set $\sigma'(v) = +1$ with probability $\mathbb{P}(\sigma_v = +1 \mid N(\sigma_v))$.</span></li>
+      </ol>
+
+      <p>These are called <em>heat-bath dynamics</em> and are a special case of the Metropolis–Hastings algorithm. The transition probability is $$\mathbb{P}(\sigma_v = +1 \mid N(\sigma_v)) = \frac{e^{-\beta S_{+1}(\sigma)}}{e^{-\beta S_{+1}(\sigma)} + e^{-\beta S_{-1}(\sigma)}},$$
+      which depends only on the neighbourhood of $v$. These probabilities satisfy the <em>detailed balance</em> (reversibility) condition $$\pi(\sigma)\,\mathbb{P}(\sigma\to\sigma') = \pi(\sigma')\,\mathbb{P}(\sigma'\to\sigma),$$
+      confirming that the Gibbs distribution is stationary.</p>
+
+      <p>Setting $J(u,v) = 1 - \delta_{u,v}$ (a penalty for anti-aligned spins) and letting $p$, $m$ be the number of $+1$ and $-1$ neighbours of $v$, one obtains $S_{+1} = m$ and $S_{-1} = p$. With $\lambda = e^{-\beta}$ the transition probability simplifies to $$\mathbb{P}(\sigma_v = +1 \mid N(\sigma_v)) = \frac{\lambda^m}{\lambda^m + \lambda^p}.$$</p>
+
+      <p>Bounding the mixing time is the central analytical challenge. Setting $\epsilon = 1/(2e)$, the chain achieves total variation distance less than $\epsilon^\eta$ after $\eta\tau$ steps <a href="references.html#HS07">HS07</a>, <a href="references.html#MS13">MS13</a>, <a href="references.html#AS17">AS17</a>. Known results include:</p>
+      <ul>
+        <li>Hayes and Sinclair <a href="references.html#HS07">HS07</a> showed the mixing time for Glauber dynamics on the ferromagnetic Ising model is at least $\Omega(n\log n / (\Delta\log^2\!\Delta))$ for bounded-degree graphs with $\Delta \geq 2$.</li>
+        <li>Ding and Peres improved this for general $n$-vertex graphs, giving a lower bound of $(1/4 + o(1))\,n\log n$ <a href="references.html#DP11">DP11</a>.</li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

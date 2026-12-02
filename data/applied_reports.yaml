@@ -1,0 +1,10 @@
+reports:
+- id: wl25-doi-update
+  sha256: 9322e1491f45dc03d8fcf71e769c333190f0fab65720e5590c05d52f4d0a34e1
+  applied_at: '2026-11-29T23:47:20.745364+00:00'
+- id: wai25-appendix-c-combined
+  sha256: 9fdf79ada370d7c4a1af417fb24072efa661634cf8e093e7f5e98b4a828c85cc
+  applied_at: '2026-12-01T23:11:57.048477+00:00'
+- id: clear-unwanted-note
+  sha256: 13b36b53453260ce07c4325ff9e15f62d46babaa2fe0a555ad6523175d56b9d5
+  applied_at: '2026-12-01T23:14:53.802137+00:00'

@@ -1,0 +1,107 @@
+schema_version: '2.0'
+hamiltonian_model: qudit
+instances:
+- schema_version: '2.0'
+  id: lh-qdh-001
+  hamiltonian_model: qudit
+  name: The 1D 12-state Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - AGIK09
+  conditions:
+  - $m = O\big(\text{poly}(n)\big)$
+  - Each $H_j$ acts on at most 2 of the $n$ 12-state particles
+  - Particles arranged on a 1D line
+  techniques: []
+  extras: {}
+  tags:
+  - qudit
+  - 1d
+  - d12
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-qdh-002
+  hamiltonian_model: qudit
+  name: The 1D 11-state Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - Nag08
+  conditions:
+  - $m = O\big(\text{poly}(n)\big)$
+  - Each $H_j$ acts on at most 2 of the $n$ 11-state particles
+  - Particles arranged on a 1D line
+  techniques: []
+  extras: {}
+  tags:
+  - qudit
+  - 1d
+  - d11
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-qdh-003
+  hamiltonian_model: qudit
+  name: The 1D 8-state Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - HNN13
+  conditions:
+  - $m = O\big(\text{poly}(n)\big)$
+  - Each $H_j$ acts on at most 2 of the $n$ 8-state particles
+  - Particles arranged on a 1D line
+  techniques: []
+  extras: {}
+  tags:
+  - qudit
+  - 1d
+  - d8
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-qdh-ti-001
+  hamiltonian_model: qudit
+  name: Translation-Invariant 1D Qudit Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^{n} h_{j,j+1}$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - Kay07
+  - GI09
+  conditions:
+  - The same 2-local interaction $h$ is applied to every adjacent pair
+  - Particles arranged on a 1D ring or line
+  - Local Hilbert space dimension $d = O(1)$
+  techniques:
+  - Universal Hamiltonian construction
+  - History state encoding
+  extras: {}
+  tags:
+  - qudit
+  - 1d
+  - translation-invariant
+  - qma-complete
+  notes: QMA-complete for translation-invariant Hamiltonians on a 1D line of constant-dimensional qudits, with the
+    same local interaction term repeated across all sites.
+  problem_label: Local Hamiltonian

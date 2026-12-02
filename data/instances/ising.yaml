@@ -1,0 +1,293 @@
+schema_version: '2.0'
+hamiltonian_model: ising
+instances:
+- schema_version: '2.0'
+  id: lh-isi-001
+  hamiltonian_model: ising
+  name: The Ising Hamiltonian (2D grid)
+  equation: $\displaystyle\sum_{\langle i,j \rangle} J_{ij} S_iS_j$
+  problem: local-hamiltonian
+  result:
+    statement: NP-complete
+    complexity_class: NP
+    result_type: complete
+  references:
+  - Bar82
+  conditions:
+  - $J_{ij} \in \{-1,0,1\}$, $S_i \in \{-1,1\}$
+  - $G = (V,E)$ represents a 2-level grid (classical Ising model)
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - NP-hard spin glass problems
+      to: []
+      other: []
+  tags:
+  - ising
+  - classical
+  - np-complete
+  - 2d-grid
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-isi-002
+  hamiltonian_model: ising
+  name: The Ising Hamiltonian (planar)
+  equation: $\displaystyle\sum_{\langle i,j \rangle} S_iS_j + \sum_{i \in V} S_i$
+  problem: local-hamiltonian
+  result:
+    statement: NP-complete
+    complexity_class: NP
+    result_type: complete
+  references:
+  - Bar82
+  conditions:
+  - Antiferromagnetic interactions $J_{ij} = 1$
+  - $S_i \in \{-1,1\}$
+  - $G = (V,E)$ represents a planar graph
+  techniques: []
+  extras: {}
+  tags:
+  - ising
+  - classical
+  - antiferromagnetic
+  - planar-graph
+  - np-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-isi-003
+  hamiltonian_model: ising
+  name: The Ferromagnetic Transverse-Field Ising Model
+  equation: $\displaystyle\sum_{\{i,j\}\in E} J_{ij}^{\leq 0} Z_iZ_j + \sum_{i \in V} h_i X_i$
+  problem: local-hamiltonian
+  result:
+    statement: BPP
+    complexity_class: BPP
+    result_type: membership
+  references:
+  - BH16
+  conditions:
+  - $J_{ij} \in \mathbb{R}^{-}$ (ferromagnetic)
+  - $h_i \in \mathbb{R}$
+  - $G = (V,E)$ is an interaction graph
+  techniques: []
+  extras: {}
+  tags:
+  - transverse-field-ising
+  - ferromagnetic
+  - stoquastic
+  - tractable
+  - bpp
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-isi-004
+  hamiltonian_model: ising
+  name: The Antiferromagnetic Transverse-Field Ising Model
+  equation: $\displaystyle\sum_{\{i,j\}\in E} J_{ij}^{\geq 0} Z_iZ_j + \sum_{i \in V} h_i X_i$
+  problem: local-hamiltonian
+  result:
+    statement: StoqMA-complete
+    complexity_class: StoqMA
+    result_type: complete
+  references:
+  - PM15
+  conditions:
+  - $J_{ij} \in \mathbb{R}^{+}$ (antiferromagnetic)
+  - $h_i \in \mathbb{R}$
+  - $G = (V,E)$ is an interaction graph
+  techniques: []
+  extras: {}
+  tags:
+  - transverse-field-ising
+  - antiferromagnetic
+  - stoquastic
+  - stoqma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-isi-005
+  hamiltonian_model: ising
+  name: The Transverse-Field Ising Model (mixed)
+  equation: $\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i X_i$
+  problem: local-hamiltonian
+  result:
+    statement: StoqMA-complete
+    complexity_class: StoqMA
+    result_type: complete
+  references:
+  - BH16
+  conditions:
+  - $J_{ij} \in \mathbb{R}$ (mixed ferromagnetic/antiferromagnetic)
+  - $h_i \in \mathbb{R}$
+  - $G = (V,E)$ is an interaction graph
+  techniques: []
+  extras: {}
+  tags:
+  - transverse-field-ising
+  - stoquastic
+  - stoqma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-isi-006
+  hamiltonian_model: ising
+  name: Classical Ising Hamiltonian on Planar Graphs
+  equation: $\displaystyle\sum_{\{i,j\}\in E} J_{ij} S_iS_j + \sum_{i \in V} h_i S_i$
+  problem: local-hamiltonian
+  result:
+    statement: FPTAS
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - BBT07
+  conditions:
+  - $J_{ij} \in \mathbb{R}$, $h_i \in \mathbb{R}$
+  - $S_i \in \{-1, +1\}$
+  - $G = (V, E)$ is a planar graph
+  techniques:
+  - FPTAS via planar graph structure
+  extras: {}
+  tags:
+  - ising
+  - planar-graph
+  - classical
+  - fptas
+  - ground-energy
+  notes: Bansal–Bravyi–Terhal 2007. FPTAS for the ground state energy of the classical Ising model on planar graphs.
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-isi-007
+  hamiltonian_model: ising
+  name: Quantum (Transverse-Field) Ising Hamiltonian on Planar Graphs
+  equation: $\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i X_i$
+  problem: local-hamiltonian
+  result:
+    statement: PTAS
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - BBT07
+  conditions:
+  - $J_{ij} \in \mathbb{R}$, $h_i \in \mathbb{R}$
+  - $G = (V, E)$ is a planar graph
+  - Transverse-field (quantum) Ising model
+  techniques:
+  - PTAS via planar graph decomposition and local approximation
+  extras: {}
+  tags:
+  - transverse-field-ising
+  - planar-graph
+  - quantum
+  - ptas
+  - ground-energy
+  notes: Bansal–Bravyi–Terhal 2007. PTAS for the ground state energy of the quantum (transverse-field) Ising model
+    on planar graphs.
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: mc-isi-001
+  hamiltonian_model: ising
+  name: The Ising Hamiltonian (Max-Cut)
+  equation: $\frac{1}{2}\displaystyle\sum_{\{i,j\}\in E} w_{ij}(I - S_i \cdot S_j)$
+  problem: max-cut
+  result:
+    statement: NP-complete
+    complexity_class: NP
+    result_type: complete
+  references:
+  - GW95
+  conditions:
+  - $w_{ij} \geq 0$, $w_{ij} = O(\text{poly}(n))$
+  - $S_i \in \{-1,1\}$
+  - $G = (V,E)$ represents an edge-weighted graph
+  techniques: []
+  extras: {}
+  tags:
+  - ising
+  - classical
+  - max-cut
+  - np-complete
+  notes: ''
+  problem_label: Max-Cut
+- schema_version: '2.0'
+  id: pfp-isi-001
+  hamiltonian_model: ising
+  name: Ferromagnetic Ising Model
+  equation: $-\sum_{\{i,j\}\in E} L_{ij}Z_iZ_j - B\sum_{i \in V}Z_i$
+  problem: partition-function
+  result:
+    statement: FPRAS
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - JS93
+  conditions:
+  - $J_{ij} \in \mathbb{R} \setminus \{0\}$, $B \in \mathbb{R}$
+  - $\beta \in \mathbb{R}^+$
+  - $G = (V,E)$ represents a graph
+  techniques: []
+  extras: {}
+  tags:
+  - ising
+  - ferromagnetic
+  - partition-function
+  - fpras
+  notes: ''
+  problem_label: Partition Function
+- schema_version: '2.0'
+  id: pfp-isi-101
+  hamiltonian_model: ising
+  name: Antiferromagnetic Ising Hamiltonian (uniqueness region)
+  equation: $\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i Z_i$
+  problem: partition-function
+  result:
+    statement: FPTAS
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - SST14
+  conditions:
+  - $J_{ij} \in \mathbb{R}^+$ (antiferromagnetic)
+  - $G = (V,E)$ has maximum degree $\Delta$
+  - Parameters in the interior of the uniqueness region of the infinite $(\Delta-1)$-regular tree
+  - $\beta \in \mathbb{R}^+$
+  techniques: []
+  extras: {}
+  tags:
+  - ising
+  - antiferromagnetic
+  - partition-function
+  - fptas
+  - uniqueness-region
+  notes: ''
+  problem_label: Partition Function
+- schema_version: '2.0'
+  id: pfp-isi-102
+  hamiltonian_model: ising
+  name: Antiferromagnetic Ising Hamiltonian (non-uniqueness region)
+  equation: $\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i Z_i$
+  problem: partition-function
+  result:
+    statement: No FPRAS
+    complexity_class: null
+    result_type: inapprox
+  references:
+  - SS14
+  - GSV16
+  conditions:
+  - $J_{ij} \in \mathbb{R}^+$ (antiferromagnetic)
+  - $G = (V,E)$ has maximum degree $\Delta$
+  - Parameters in the interior of the <em>non-uniqueness</em> region of the infinite $(\Delta-1)$-regular tree
+  - $\beta \in \mathbb{R}^+$
+  techniques: []
+  extras: {}
+  tags:
+  - ising
+  - antiferromagnetic
+  - partition-function
+  - inapprox
+  - non-uniqueness-region
+  notes: No FPRAS unless RP = NP.
+  problem_label: Partition Function

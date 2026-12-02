@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perturbation Gadgets — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="media/scripts/main.js"></script>
+  <style>
+    .gadget-guide [id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+    .gadget-toc-title { margin-bottom: 12px; font-size: 0.85rem; color: var(--text-sec); }
+    .gadget-guide .gadget-intro { margin-bottom: 48px; }
+    .gadget-guide .gadget-intro h2 { margin-top: 0; }
+    .gadget-guide .gadget-intro h3 { margin: 24px 0 10px; font-size: 1.05rem; }
+    .gadget-guide .problem-group > .techniques-list { margin-bottom: 14px; }
+    .gadget-guide .card-section > p + p { margin-top: 8px; }
+    .gadget-guide .card-section .card-equation { margin: 8px 0; }
+    .gadget-guide .card-equation .katex-display { margin: 0; }
+    .gadget-figure {
+      margin: 0 0 1.2em;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      text-align: center;
+    }
+    .gadget-chain { display: flex; align-items: center; width: min(100%, 240px); margin: 0 auto 10px; }
+    .gadget-chain span {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border-soft);
+      border-radius: 50%;
+      background: var(--surface-hi);
+    }
+    .gadget-chain .gadget-mediator { border-color: var(--strong-g); color: var(--strong-g); }
+    .gadget-chain i { flex: 1; border-top: 1px solid var(--border-soft); }
+    .gadget-figure figcaption { color: var(--text-sec); font-size: 0.85rem; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.renderMathInElement !== 'function') return;
+
+      const render = (section) => window.renderMathInElement(section);
+      const sections = document.querySelectorAll('.gadget-guide [data-gadget-math]');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(render);
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          render(entry.target);
+        }
+      }, { rootMargin: '200px 0px' });
+      sections.forEach((section) => observer.observe(section));
+    });
+  </script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html" class="active" aria-current="page">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page-wrap gadget-guide">
+  <header class="page-header">
+    <h1>Perturbation gadgets</h1>
+    <p class="subtitle">Perturbative constructions for simulating Hamiltonians with restricted interactions.</p>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <h2 class="gadget-toc-title">On this page</h2>
+    <ul>
+      <li><a href="#gadget-recipe">A worked example</a></li>
+      <li><a href="#OTSubdivison">Subdivision</a></li>
+      <li><a href="#OTFork">Fork</a></li>
+      <li><a href="#OTCrossing">Crossing</a></li>
+      <li><a href="#OTTriangle">Triangle</a></li>
+      <li><a href="#OT3-to-2Local">3-local to 2-local</a></li>
+      <li><a href="#BLZZXX">ZZXX</a></li>
+      <li><a href="#BLZX">ZX</a></li>
+      <li><a href="#SVParameterFixing">Parameter fixing</a></li>
+      <li><a href="#SVPauli-to-Ising">Pauli-to-Ising</a></li>
+      <li><a href="#SVIsing-to-XX">Ising couplings from XX-type interactions</a></li>
+      <li><a href="#SVXX-to-Heisenberg">XX-type interactions from Heisenberg couplings</a></li>
+      <li><a href="#SVErasure">Erasure</a></li>
+      <li><a href="#PMBasic">Two-qubit mediator</a></li>
+      <li><a href="#PMPositiveSubdivision">Positive subdivision</a></li>
+      <li><a href="#PMNegativeSubdivision">Negative subdivision</a></li>
+    </ul>
+  </nav>
+
+  <section class="about-body gadget-intro" data-gadget-math id="gadget-recipe" aria-labelledby="gadget-build">
+    <h2 id="gadget-build">A worked example</h2>
+
+    <h3>Ferromagnetic coupling through a mediator</h3>
+    <p>Consider a target interaction \(H=-Z_aZ_b\) between two qubits \(a\) and \(b\). This interaction is ferromagnetic. Its energy is \(-1\) when the spins are aligned in the \(Z\) basis and \(+1\) when they are opposed. We seek a simulator with no direct coupling between \(a\) and \(b\).</p>
+    <figure class="gadget-figure">
+      <div class="gadget-chain" role="img" aria-label="Spin a is linked to mediator m, which is linked to spin b. There is no direct link between a and b.">
+        <span aria-hidden="true">a</span><i aria-hidden="true"></i>
+        <span class="gadget-mediator" aria-hidden="true">m</span><i aria-hidden="true"></i>
+        <span aria-hidden="true">b</span>
+      </div>
+      <figcaption>Interaction graph with mediator \(m\) and system qubits \(a\) and \(b\).</figcaption>
+    </figure>
+    <p>A classical example illustrates how the mediator induces a coupling. Take both edges in the figure to be antiferromagnetic. If \(a\) and \(b\) are aligned, \(m\) can oppose both and minimise the energy of both edges. If \(a\) and \(b\) are opposed, \(m\) can minimise the energy of only one edge. Minimising over the mediator therefore favours aligned endpoint spins.</p>
+
+    <h3>Mediator penalty and perturbation</h3>
+    <p>In the perturbative construction, we favour the same mediator state for every endpoint configuration. The penalty \(\Delta H_0\), with \(H_0=|1\rangle\langle1|_m\), assigns energy \(0\) to \(|0\rangle_m\) and \(\Delta\) to \(|1\rangle_m\). We couple each endpoint to \(X_m\), which flips the mediator.</p>
+    <div class="card-equation">\[\widetilde H=\Delta H_0+t Z_aX_m+t Z_bX_m.\]</div>
+    <p>For fixed \(Z\)-eigenvalues \(z_a,z_b\in\{+1,-1\}\), the two couplings give a combined transition amplitude \(w=t(z_a+z_b)\). The mediator Hamiltonian and its lower eigenvalue are</p>
+    <div class="card-equation">
+      \[\begin{aligned}
+      &\begin{pmatrix}0&w\\w&\Delta\end{pmatrix},\\
+      &E_-=\frac{\Delta-\sqrt{\Delta^2+4w^2}}{2}
+      \approx -\frac{w^2}{\Delta}.
+      \end{aligned}\]
+    </div>
+    <p>The amplitudes add for aligned spins and cancel for opposed spins, so the perturbation lowers the energy only for aligned configurations. The leading shift is quadratic in \(w\) because a contribution within the low-energy sector requires two transitions, one to excite the mediator and one to return it to \(|0\rangle_m\).</p>
+
+    <h3>Coupling strength and counterterms</h3>
+    <p>Expanding the second-order shift on the system qubits separates the two types of transition. Exciting and de-exciting the mediator through the same edge gives \(Z_a^2\) or \(Z_b^2\). Using different edges gives \(Z_aZ_b\) in either order.</p>
+    <div class="card-equation">
+      \[\begin{aligned}
+      -\frac{t^2}{\Delta}(Z_a+Z_b)^2
+      &=-\frac{t^2}{\Delta}(Z_a^2+Z_b^2+2Z_aZ_b)\\
+      &=-\frac{2t^2}{\Delta}(I+Z_aZ_b).
+      \end{aligned}\]
+    </div>
+    <p>Choose \(t=\sqrt{\Delta/2}\) to obtain the target coefficient of \(-1\). This leaves the scalar shift \(-I\), which we cancel with the counterterm \(V_{\mathrm{extra}}=I\). The simulator is then</p>
+    <div class="card-equation">
+      \[\begin{aligned}
+      \widetilde H&=\Delta H_0+\sqrt{\Delta}\,V_{\mathrm{main}}+V_{\mathrm{extra}},\\
+      V_{\mathrm{main}}&=(Z_a+Z_b)X_m/\sqrt2.
+      \end{aligned}\]
+    </div>
+    <p>Increasing \(\Delta\) keeps the leading coupling fixed while reducing the ratio \(t/\Delta\) that controls mixing with the excited state. Reversing the sign of one edge gives \(+Z_aZ_b\). The <a href="#OTSubdivison">subdivision gadget</a> uses the same calculation for operators on disjoint blocks of qubits, where the same-edge terms \(A^2\) and \(B^2\) need not be scalar.</p>
+
+    <h3>Second-order effective Hamiltonian</h3>
+    <p>Let \(\Pi_-\) and \(\Pi_+\) project onto the unperturbed low- and high-energy sectors of \(H_0\). In block notation, the two transitions are \(V_{+-}=\Pi_+V\Pi_-\) and \(V_{-+}=V_{+-}^\dagger\). The inverse \(R=(H_0^{-1})_{++}\) acts on the high-energy sector, and \(V_-=\Pi_-V\Pi_-\) is the direct contribution within the low-energy sector. The Schrieffer–Wolff expansion through second order gives</p>
+    <div class="card-equation">\[H_{\mathrm{eff}}^{(2)}=V_- - \Delta^{-1}V_{-+}R V_{+-}.\]</div>
+    <p>For \(V=\sqrt{\Delta}\,V_{\mathrm{main}}+V_{\mathrm{extra}}\), assume \(V_{\mathrm{main}}\) has zero low-energy block and \(V_{\mathrm{extra}}\) preserves the two sectors. For a single mediator with ground state \(|g\rangle\) and excited state \(|e\rangle\) at unit energy under \(H_0\), set \(M=\langle e|V_{\mathrm{main}}|g\rangle\). The two factors of \(\sqrt{\Delta}\) cancel \(\Delta^{-1}\), giving</p>
+    <div class="card-equation">\[h^{(2)}=\langle g|V_{\mathrm{extra}}|g\rangle-M^\dagger M.\]</div>
+    <p>Here \(h^{(r)}=\mathcal V^\dagger H_{\mathrm{eff}}^{(r)}\mathcal V\) acts on the system qubits, where \(\mathcal V\) appends the unperturbed mediator ground state. The Schrieffer–Wolff transformation identifies the simulator’s true low-energy sector with this unperturbed sector. An \((\eta,\epsilon)\)-simulation bounds the change in encoding by \(\eta\) and the operator-norm error in the effective Hamiltonian by \(\epsilon\).</p>
+    <p>The allowed interactions of the simulator constrain both mediator couplings and counterterms. In a hardness reduction, the simulation error must also be small enough to preserve the target’s energy promise gap.</p>
+    <div class="card-refs"><a class="ref-chip" href="https://doi.org/10.22331/q-2026-05-06-2097">Schrieffer–Wolff and the simulation definition, §4.1</a></div>
+  </section>
+
+  <section class="problem-group" aria-labelledby="gadget-ot">
+    <div class="problem-group-header"><h2 id="gadget-ot">Oliveira and Terhal</h2></div>
+    <p class="techniques-list" data-gadget-math>These gadgets change locality or reshape the interaction graph. Operators \(A,B,C,D\) act on disjoint system registers, and products such as \(AB\) stand for tensor products. Use \(H_0=|1\rangle\langle1|_m\) unless a card specifies a sequence of gadgets.</p>
+
+    <article class="instance-card" data-gadget-math id="OTSubdivison">
+      <h3 class="card-title">Subdivision</h3>
+      <p><strong>Target.</strong> Reproduce \(H=AB\) by coupling the two factors to a mediator.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Use \(V_{\mathrm{main}}=(A-B)X_m/\sqrt2\) and \(V_{\mathrm{extra}}=(A^2+B^2)/2\).</p>
+        <p><strong>Calculation.</strong> The mediator flip gives \(M=(A-B)/\sqrt2\).</p>
+        <div class="card-equation">\[h^{(2)}=\tfrac12(A^2+B^2)-\tfrac12(A-B)^2=AB.\]</div>
+        <p>A balanced split of a \(k\)-local term gives couplings of locality at most \(\lceil k/2\rceil+1\). Repeat until the terms are at most 3-local.</p>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="OTFork">
+      <h3 class="card-title">Fork</h3>
+      <p><strong>Target.</strong> Reproduce \(H=AB+AC\) with a single edge incident on \(A\) in this part of the simulator graph.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Use \(V_{\mathrm{main}}=(A-B-C)X_m/\sqrt2\) and \(V_{\mathrm{extra}}=(A^2+B^2+C^2)/2+BC\).</p>
+        <p><strong>Calculation.</strong> Squaring \(M=(A-B-C)/\sqrt2\) produces an unwanted \(-BC\) in \(-M^\dagger M\). The counterterm adds the \(BC\) edge to the simulator.</p>
+        <div class="card-equation">\[h^{(2)}=V_{\mathrm{extra}}-\tfrac12(A-B-C)^2=AB+AC.\]</div>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="OTCrossing">
+      <h3 class="card-title">Crossing</h3>
+      <p><strong>Target.</strong> Reproduce \(H=AD+BC\) when edges \(ad\) and \(bc\) cross. Label the vertices \(a,b,d,c\) around the perimeter.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Put \(m\) at the crossing and couple it to the four corners. Use \(V_{\mathrm{main}}=(A+B-C-D)X_m/\sqrt2\) and add perimeter counterterms.</p>
+        <div class="card-equation">\[V_{\mathrm{extra}}=\tfrac12(A^2+B^2+C^2+D^2)+AB+CD-AC-BD.\]</div>
+        <p><strong>Calculation.</strong> The counterterms cancel the perimeter interactions generated by the mediator.</p>
+        <div class="card-equation">\[h^{(2)}=V_{\mathrm{extra}}-\tfrac12(A+B-C-D)^2=AD+BC.\]</div>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="OTTriangle">
+      <h3 class="card-title">Triangle</h3>
+      <p><strong>Target.</strong> Reproduce \(H=AB+AC\), lowering the degree at \(a\) without adding an edge between the original neighbours \(b\) and \(c\).</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Subdivide \(ab\) and \(ac\) in parallel using mediators \(u,v\) and a common penalty \(\Delta_1\). Then fork the new edges \(au,av\) through a third mediator \(m\) with penalty \(\Delta_2\), chosen relative to the first simulator's interaction strengths.</p>
+        <p><strong>Calculation.</strong> In the intermediate Hamiltonian the two edges at \(a\) are \(AF_u+AF_v\), with \(F_u=\sqrt{\Delta_1/2}\,X_u\) and \(F_v=\sqrt{\Delta_1/2}\,X_v\). Using the fork formula with \(B=F_u\) and \(C=F_v\) restores these edges to second order. Its counterterm \(F_uF_v\) links the two subdivision mediators, forming a triangle with \(m\). Then the two subdivision calculations recover \(AB+AC\).</p>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="OT3-to-2Local">
+      <h3 class="card-title">3-local to 2-local</h3>
+      <p><strong>Target.</strong> Reproduce \(H=ABC\) for three single-qubit Hermitian factors using only two-qubit couplings and local terms.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Let \(T=(A-B)/\sqrt2\) and \(P_1=|1\rangle\langle1|_m\). Use a \(\Delta^{2/3}\) coupling and two counterterms.</p>
+        <div class="card-equation">
+          \[\begin{aligned}
+          V_{\mathrm{main}}&=TX_m-CP_1,\\
+          V_{\mathrm{extra}}'&=T^2,\qquad
+          V_{\mathrm{extra}}=\tfrac12(A^2+B^2)C,\\
+          V&=\Delta^{2/3}V_{\mathrm{main}}
+            +\Delta^{1/3}V_{\mathrm{extra}}'+V_{\mathrm{extra}}.
+          \end{aligned}\]
+        </div>
+        <p><strong>Calculation.</strong> Two flips contribute \(-\Delta^{1/3}T^2\). Inserting \(-C\) between the flips contributes \(-TCT\) at third order. The counterterms leave</p>
+        <div class="card-equation">\[h^{(3)}=V_{\mathrm{extra}}-TCT=ABC.\]</div>
+        <p>The omitted terms are \(O(\Delta^{-1/3})\) for fixed \(A,B,C\).</p>
+      </div>
+    </article>
+    <p class="card-refs"><a class="ref-chip" href="https://arxiv.org/abs/quant-ph/0504050">Oliveira and Terhal, §3</a></p>
+  </section>
+
+  <section class="problem-group" aria-labelledby="gadget-bl">
+    <div class="problem-group-header"><h2 id="gadget-bl">Biamonte and Love</h2></div>
+    <p class="techniques-list" data-gadget-math>These constructions generate unit-strength Pauli couplings from restricted interaction sets. A fixed background Hamiltonian \(\Gamma\) on the system qubits can be included in \(V_{\mathrm{extra}}\) and carried through to the target.</p>
+
+    <article class="instance-card" data-gadget-math id="BLZZXX">
+      <h3 class="card-title">ZZXX</h3>
+      <p><strong>Target.</strong> Generate \(X_iZ_j\) using \(XX\) and \(ZZ\) couplings and local fields.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Use the <a href="#OT3-to-2Local">third-order construction</a> with \(A=X_i,\ B=I,\ C=Z_j\) and \(H_0=|1\rangle\langle1|_m\). Then</p>
+        <div class="card-equation">
+          \[\begin{aligned}
+          V_{\mathrm{main}}&=(X_i-I)X_m/\sqrt2-Z_j|1\rangle\langle1|_m,\\
+          V_{\mathrm{extra}}'&=I-X_i,\qquad V_{\mathrm{extra}}=Z_j.
+          \end{aligned}\]
+        </div>
+        <p><strong>Calculation.</strong> Since \(T^2=I-X_i\) and \(T\) commutes with \(Z_j\), the surviving third-order result is \(Z_j-TZ_jT=X_iZ_j\).</p>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="BLZX">
+      <h3 class="card-title">ZX</h3>
+      <p><strong>Target.</strong> Generate \(Z_iZ_j\) using mixed \(ZX\) couplings and local fields.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Set \(H_0=|1\rangle\langle1|_m\), \(V_{\mathrm{main}}=(Z_i-Z_j)X_m/\sqrt2\) and \(V_{\mathrm{extra}}=I\).</p>
+        <p><strong>Calculation.</strong> The same-qubit products are identities, so the counterterm is a scalar energy shift.</p>
+        <div class="card-equation">\[h^{(2)}=I-\tfrac12(Z_i-Z_j)^2=Z_iZ_j.\]</div>
+        <p>Conjugation by Hadamards exchanges \(X\) and \(Z\) and yields an \(XX\) interaction.</p>
+      </div>
+    </article>
+    <p class="card-refs"><a class="ref-chip" href="https://arxiv.org/abs/0704.1287">Biamonte and Love, §III</a></p>
+  </section>
+
+  <section class="problem-group" aria-labelledby="gadget-sv">
+    <div class="problem-group-header"><h2 id="gadget-sv">Schuch and Verstraete</h2></div>
+    <p class="techniques-list" data-gadget-math>A strong local field selects the mediator state. For the first four cards, take \(H_0=|e\rangle\langle e|_m\) and let \(T\) be the sum of the displayed mediator couplings. Set \(V_{\mathrm{main}}=T-\langle g|T|g\rangle\), with the subtraction acting only on the system. This cancels the direct local fields at order \(\sqrt\Delta\) and leaves \(M=\langle e|T|g\rangle\).</p>
+
+    <article class="instance-card" data-gadget-math id="SVParameterFixing">
+      <h3 class="card-title">Parameter fixing</h3>
+      <p><strong>Target.</strong> Tune the strength of \(P_iQ_j\) by rotating a field, keeping the two mediator couplings at the same fixed strength for a given \(\Delta\). Here \(P,Q\) are single-qubit Pauli matrices.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Use \(T=P_iX_m+Y_mQ_j\) and \(V_{\mathrm{extra}}=I\). Choose the mediator states</p>
+        <div class="card-equation">
+          \[|g_\phi\rangle=\frac{|0\rangle+e^{i\phi}|1\rangle}{\sqrt2},
+          \qquad |e_\phi\rangle=\frac{|0\rangle-e^{i\phi}|1\rangle}{\sqrt2}.\]
+        </div>
+        <p><strong>Calculation.</strong> The diagonal part of \(T\) is \(\cos\phi\,P_i+\sin\phi\,Q_j\). The transition gives \(M=i(\sin\phi\,P_i-\cos\phi\,Q_j)\), hence</p>
+        <div class="card-equation">\[h^{(2)}=I-M^\dagger M=\sin(2\phi)\,P_iQ_j.\]</div>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="SVPauli-to-Ising">
+      <h3 class="card-title">Pauli-to-Ising</h3>
+      <p><strong>Target.</strong> Generate a mixed-axis coupling \(X_iY_j\) from same-axis Ising couplings.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Use \(T=-X_iX_m-Y_mY_j\), \(V_{\mathrm{extra}}=I\) and the states above at \(\phi=\pi/4\).</p>
+        <p><strong>Calculation.</strong> The fixed angle gives equal transition magnitudes and \(M=-i(X_i-Y_j)/\sqrt2\).</p>
+        <div class="card-equation">\[h^{(2)}=I-\tfrac12(X_i-Y_j)^2=X_iY_j.\]</div>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="SVIsing-to-XX">
+      <h3 class="card-title">Ising couplings from XX-type interactions</h3>
+      <p><strong>Target.</strong> Generate the Ising term \(-X_iX_j\) using pairs of equal-strength \(XX+YY\) couplings.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Choose \(H_0=(I-Y_m)/2\) and \(V_{\mathrm{extra}}=I\). Use</p>
+        <div class="card-equation">
+          \[T=-\tfrac1{\sqrt2}(X_iX_m+Y_iY_m+X_mX_j+Y_mY_j).\]
+        </div>
+        <p><strong>Calculation.</strong> In the \(Y\) basis, \(Y_m\) contributes a direct local field that the subtraction removes. Only \(X_m\) flips the mediator. With \(\phi=\pi/2\) in the states above, \(M=-i(X_i+X_j)/\sqrt2\).</p>
+        <div class="card-equation">\[h^{(2)}=I-\tfrac12(X_i+X_j)^2=-X_iX_j.\]</div>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="SVXX-to-Heisenberg">
+      <h3 class="card-title">XX-type interactions from Heisenberg couplings</h3>
+      <p><strong>Target.</strong> Generate \(-X_iX_j-Y_iY_j\) using antiferromagnetic Heisenberg couplings and local fields.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Choose \(H_0=(I-Z_m)/2\) and \(V_{\mathrm{extra}}=2I-Z_i-Z_j\). Use</p>
+        <div class="card-equation">
+          \[T=\tfrac1{\sqrt2}\sum_{P\in\{X,Y,Z\}}(P_iP_m+P_mP_j).\]
+        </div>
+        <p><strong>Calculation.</strong> \(Z_m\) gives a direct local field. The \(X_m,Y_m\) terms give \(M=(X_i+iY_i+X_j+iY_j)/\sqrt2\). Paths that return to the same site contribute \(2I-Z_i-Z_j\) to \(M^\dagger M\). The rest couples the two sites.</p>
+        <div class="card-equation">\[h^{(2)}=2I-Z_i-Z_j-M^\dagger M=-X_iX_j-Y_iY_j.\]</div>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="SVErasure">
+      <h3 class="card-title">Erasure</h3>
+      <p><strong>Target.</strong> Simulate a Heisenberg Hamiltonian on a subset of sites using couplings on the full lattice.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> For the sites \(F\) to freeze, use \(H_0=\sum_{m\in F}|1\rangle\langle1|_m\). Put the full-lattice Heisenberg couplings and local fields in \(V\). Keep \(V\) fixed as \(\Delta\) grows.</p>
+        <p><strong>Calculation.</strong> At first order, \(H_{\mathrm{eff}}^{(1)}=V_-\). A link from an active site \(i\) to a frozen site \(m\) projects to \(JZ_i\) for coupling strength \(J\). Offset that field on \(i\). A link between two frozen sites contributes the scalar \(J\). After accounting for these shifts, \(h^{(1)}=H\), with corrections of order \(\|V\|^2/\Delta\).</p>
+      </div>
+    </article>
+    <p class="card-refs"><a class="ref-chip" href="https://arxiv.org/abs/0712.0483">Schuch and Verstraete, Supplementary Material §§2–3</a></p>
+  </section>
+
+  <section class="problem-group" aria-labelledby="gadget-pm">
+    <div class="problem-group-header"><h2 id="gadget-pm">Piddock and Montanaro</h2></div>
+    <p class="techniques-list" data-gadget-math>These examples use the same interaction \(K_{ij}=\alpha X_iX_j+\beta Y_iY_j+\gamma Z_iZ_j\) on each physical edge. The placement of the edges sets the sign of the effective coupling.</p>
+
+    <article class="instance-card" data-gadget-math id="PMBasic">
+      <h3 class="card-title">Two-qubit mediator</h3>
+      <p><strong>Target.</strong> Prepare a two-qubit mediator with a unique low-energy state and three known excitation energies.</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Use the interaction \(K_{ab}\), shifted so its singlet has zero energy. Assume \(\alpha+\beta,\alpha+\gamma,\beta+\gamma&gt;0\) and let \(d\) be the smallest of the three sums. Choose</p>
+        <div class="card-equation">\[H_0=\frac{K_{ab}+(\alpha+\beta+\gamma)I}{2d}.\]</div>
+        <p><strong>Calculation.</strong> The Bell states diagonalise \(H_0\). The ground state is \(|s\rangle=|\Psi^-\rangle=(|01\rangle-|10\rangle)/\sqrt2\). Applying \(X_a,Y_a,Z_a\) to \(|s\rangle\) gives, up to phases, \(\Phi^-,\Phi^+,\Psi^+\), respectively. Their energies are</p>
+        <div class="card-equation">
+          \[r_X=(\beta+\gamma)/d,\qquad r_Y=(\alpha+\gamma)/d,\qquad r_Z=(\alpha+\beta)/d.\]
+        </div>
+        <p>These are the denominators in \(R\). For \(P=X,Y,Z\), \(P_b|s\rangle=-P_a|s\rangle\). An excitation from the opposite end therefore carries the opposite sign.</p>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="PMPositiveSubdivision">
+      <h3 class="card-title">Positive subdivision</h3>
+      <p><strong>Target.</strong> Generate a positive effective coupling on the two endpoints of the chain \(i,a,b,j\).</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Use the <a href="#PMBasic">mediator pair</a> above with \(V_{\mathrm{main}}=(K_{ia}+K_{jb})/\sqrt{2d}\) and \(V_{\mathrm{extra}}=0\).</p>
+        <p><strong>Calculation.</strong> The transition in Bell channel \(P\) is proportional to \(P_i-P_j\). Orthogonality removes cross-channel terms. Each channel contributes its squared transition amplitude weighted by the inverse excitation energy. Up to a known scalar shift,</p>
+        <div class="card-equation">
+          \[h^{(2)}\ \doteq\
+          \frac{\alpha^2}{\beta+\gamma}X_iX_j
+          +\frac{\beta^2}{\alpha+\gamma}Y_iY_j
+          +\frac{\gamma^2}{\alpha+\beta}Z_iZ_j.\]
+        </div>
+      </div>
+    </article>
+
+    <article class="instance-card" data-gadget-math id="PMNegativeSubdivision">
+      <h3 class="card-title">Negative subdivision</h3>
+      <p><strong>Target.</strong> Reverse the signs of the effective couplings by attaching both endpoints to \(a\).</p>
+      <div class="card-section">
+        <p><strong>Construction.</strong> Keep the same penalty and use \(V_{\mathrm{main}}=(K_{ia}+K_{ja})/\sqrt{2d}\), with \(V_{\mathrm{extra}}=0\).</p>
+        <p><strong>Calculation.</strong> The transition in channel \(P\) is now proportional to \(P_i+P_j\). Its square reverses the sign of the cross term. Up to a known scalar shift,</p>
+        <div class="card-equation">
+          \[h^{(2)}\ \doteq\
+          -\frac{\alpha^2}{\beta+\gamma}X_iX_j
+          -\frac{\beta^2}{\alpha+\gamma}Y_iY_j
+          -\frac{\gamma^2}{\alpha+\beta}Z_iZ_j.\]
+        </div>
+        <p>Both subdivision examples shift the energy by the same scalar, \(-\alpha^2/(\beta+\gamma)-\beta^2/(\alpha+\gamma)-\gamma^2/(\alpha+\beta)\). Account for it when comparing ground-state energies.</p>
+      </div>
+    </article>
+    <p class="card-refs"><a class="ref-chip" href="https://arxiv.org/abs/1506.04014">Piddock and Montanaro, §§2.4 and 4.2.1</a></p>
+  </section>
+</main>
+</body>
+</html>

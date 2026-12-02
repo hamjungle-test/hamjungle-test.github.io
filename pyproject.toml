@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hamiltonian-jungle"
+version = "0.1.0"
+description = "Tools for maintaining the Hamiltonian Jungle"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0,<7",
+    "Jinja2>=3.1.6,<4",
+]
+
+[project.scripts]
+jungle = "hamjungle.manage:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false

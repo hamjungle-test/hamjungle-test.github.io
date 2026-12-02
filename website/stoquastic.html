@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stoquastic Hamiltonian — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <h1>Stoquastic Hamiltonian</h1>
+    <p class="subtitle">A stoquastic Hamiltonian is a Hermitian matrix with non-positive off-diagonal entries in the computational basis. This "sign-free" class is naturally associated with StoqMA, the quantum analogue of MA for stoquastic systems. It includes the transverse-field Ising model and many condensed matter models.</p>
+    <div class="model-equation">$H = \displaystyle\sum_{j=1}^m H_j, \quad \langle x | H_j | y \rangle \leq 0 \text{ for all } x \neq y$</div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#local-hamiltonian">Local Hamiltonian</a></li>
+      <li><a href="#quantum-satisfiability">Quantum Satisfiability</a></li>
+      <li><a href="#partition-function">Partition Function</a></li>
+      <li><a href="#sign-curing">Sign-Curing</a></li>
+      <li><a href="#quantum-max-cut-epr">Quantum Max-Cut (EPR)</a></li>
+      <li><a href="#succinct-state-local-hamiltonian">Succinct State LH</a></li>
+      <li><a href="#guided-pinned-local-hamiltonian">Guided Pinned LH</a></li>
+      <li><a href="#pinned-local-hamiltonian">Pinned LH</a></li>
+      <li><a href="#ground-state-connectivity">Ground State Connectivity</a></li>
+      <li><a href="#guidable-local-hamiltonian">Guidable LH</a></li>
+      <li><a href="#guided-local-stoquastic-hamiltonian">Guided Local Stoquastic LH</a></li>
+    </ul>
+  </nav>
+
+  <!-- LOCAL HAMILTONIAN -->
+  <section class="problem-group" id="local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Local Hamiltonian</h2>
+      <span class="problem-group-count">6 results</span>
+    </div>
+
+    <div class="instance-card cc-StoqMA" id="lhp-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lhp-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-StoqMA">StoqMA-complete</span>
+      </div>
+      <h3 class="card-title">The 6-Local Stoquastic Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each term $H_j$ is stoquastic</li>
+          <li>Each $H_j$ acts on at most $6$ of the $n$ qubits</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary StoqMA circuits</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>2-local stoquastic Hamiltonian</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#BBT06" class="ref-chip">BBT06</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-StoqMA" id="lhp-stoq-002">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lhp-stoq-002</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-StoqMA">StoqMA-complete</span>
+      </div>
+      <h3 class="card-title">The 2-Local Stoquastic Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each term $H_j$ is stoquastic</li>
+          <li>Each $H_j$ acts on at most $2$ of the $n$ qubits</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Subdivision gadget</span>
+          <span class="technique-tag">3-to-2 local gadget</span>
+        </div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>6-local stoquastic Hamiltonian</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#BBT06" class="ref-chip">BBT06</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-StoqMA" id="lhp-stoq-003">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lhp-stoq-003</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-StoqMA">StoqMA-complete</span>
+      </div>
+      <h3 class="card-title">The 2-Local Stoquastic Hamiltonian (spatially sparse)</h3>
+      <div class="card-equation">$\displaystyle\sum_{e \in E} H_e + \displaystyle\sum_{v \in V} H_v$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$G = (V,E)$ representing a spatially sparse graph</li>
+          <li>Each term $H_j$ is stoquastic</li>
+          <li>Each $H_j$ acts on at most $2$ of the $n$ qubits</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Local stoquastic gadgets</span></div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>5-local stoquastic Hamiltonian on a spatially sparse graph</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>2-local stoquastic Hamiltonian on planar graph</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#WB24" class="ref-chip">WB24</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-StoqMA" id="lhp-stoq-004">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lhp-stoq-004</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-StoqMA">StoqMA-complete</span>
+      </div>
+      <h3 class="card-title">The 2-Local Stoquastic Hamiltonian (planar)</h3>
+      <div class="card-equation">$\displaystyle\sum_{e \in E} H_e + \displaystyle\sum_{v \in V} H_v$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$G = (V,E)$ representing a planar graph of degree $\leq 4$</li>
+          <li>Each term $H_j$ is stoquastic</li>
+          <li>Each $H_j$ acts on at most $2$ of the $n$ qubits</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Local stoquastic gadgets</span></div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>2-local stoquastic Hamiltonian on a spatially sparse graph</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>2-local stoquastic Hamiltonian on a square lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#WB24" class="ref-chip">WB24</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-StoqMA" id="lhp-stoq-005">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lhp-stoq-005</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-StoqMA">StoqMA-complete</span>
+      </div>
+      <h3 class="card-title">The 2-Local Stoquastic Hamiltonian (2D square lattice)</h3>
+      <div class="card-equation">$\displaystyle\sum_{e \in E} H_e + \displaystyle\sum_{v \in V} H_v$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$\Lambda = (V,E)$ representing a 2D square lattice</li>
+          <li>Each term $H_j$ is stoquastic</li>
+          <li>Each $H_j$ acts on at most $2$ of the $n$ qubits</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Local stoquastic gadgets</span></div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>2-local stoquastic Hamiltonian on planar graph via embedding on a square lattice of sufficient granularity</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#WB24" class="ref-chip">WB24</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-QMA" id="lhp-stoq-006">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">lhp-stoq-006</div>
+          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">3-Local Stoquastic Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ is stoquastic</li>
+          <li>Each $H_j$ acts on at most $3$ of the $n$ qubits</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Perturbative gadgets</span><span class="technique-tag">Reduction from quantum circuit Hamiltonians</span></div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary QMA circuits</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#JGL10" class="ref-chip">JGL10</a>
+      </div>
+      <div class="card-notes">Jordan–Gosset–Love 2010 show that the LH problem is QMA-complete even for stoquastic Hamiltonians, demonstrating that stoquasticity alone does not imply a lower complexity class.</div>
+    </div>
+
+  </section>
+
+  <!-- QUANTUM SATISFIABILITY -->
+  <section class="problem-group" id="quantum-satisfiability">
+    <div class="problem-group-header">
+      <h2>Quantum Satisfiability</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-MA" id="qsat-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">qsat-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#quantum-satisfiability">Quantum Satisfiability</a></div>
+        </div>
+        <span class="complexity-badge badge-MA">MA-complete</span>
+      </div>
+      <h3 class="card-title">Stoquastic $k$-SAT</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m \Pi_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $\Pi_j$ is a stoquastic $k$-local projector</li>
+          <li>The Hamiltonian is frustration-free</li>
+          <li>$k \geq 2$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Proof-by-simulation</span><span class="technique-tag">Classical witness for the ground state</span></div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary MA circuits</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#BT09" class="ref-chip">BT09</a>
+      </div>
+      <div class="card-notes">Theorem 1.9 of Bravyi–Terhal 2009. The ground state of a frustration-free stoquastic Hamiltonian has non-negative amplitudes (after phase fixing), so it admits a classical probabilistic witness, placing the problem in MA.</div>
+    </div>
+
+  </section>
+
+  <!-- PARTITION FUNCTION -->
+  <section class="problem-group" id="partition-function">
+    <div class="problem-group-header">
+      <h2>Partition Function</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-P" id="pfp-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">pfp-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
+        </div>
+        <span class="complexity-badge badge-P">P</span>
+      </div>
+      <h3 class="card-title">Frustration-Free Stoquastic Hamiltonian (Ground State Sampling)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ is stoquastic and acts on at most $k$ qubits</li>
+          <li>The Hamiltonian is frustration-free</li>
+          <li>The spectral gap is $\Omega(1/\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Quantum-to-classical reduction</span><span class="technique-tag">Perron–Frobenius theorem</span><span class="technique-tag">Classical Markov chain sampling</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#BT09" class="ref-chip">BT09</a>
+      </div>
+      <div class="card-notes">Theorem 1.4 of Bravyi–Terhal 2009. The ground state distribution of a frustration-free stoquastic Hamiltonian with polynomial spectral gap can be sampled in polynomial time by a classical algorithm.</div>
+    </div>
+
+  </section>
+
+  <!-- SIGN-CURING -->
+  <section class="problem-group" id="sign-curing">
+    <div class="problem-group-header">
+      <h2>Sign-Curing</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-NP" id="sc-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">sc-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#sign-curing">Sign-Curing</a></div>
+        </div>
+        <span class="complexity-badge badge-NP">NP-hard</span>
+      </div>
+      <h3 class="card-title">Sign-Curing</h3>
+      <div class="card-equation">$H = \displaystyle\sum_{j} h_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $h_j$ acts on at most $k$ qubits</li>
+          <li>Sign-curing by local unitaries $U = \bigotimes_i U_i$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Reduction from graph 3-coloring</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Ion22" class="ref-chip">Ion22</a>
+      </div>
+      <div class="card-notes">Ioannou et al. 2020 show that deciding whether a local Hamiltonian can be made stoquastic by a local change of basis is NP-hard, via reduction from 3-coloring.</div>
+    </div>
+
+  </section>
+
+  <!-- QUANTUM MAX-CUT EPR -->
+  <section class="problem-group" id="quantum-max-cut-epr">
+    <div class="problem-group-header">
+      <h2>Quantum Max-Cut (EPR)</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-StoqMA" id="qmcepr-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">qmcepr-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#quantum-max-cut-epr">Quantum Max-Cut (EPR)</a></div>
+        </div>
+        <span class="complexity-badge badge-StoqMA">StoqMA</span>
+      </div>
+      <h3 class="card-title">The weighted $(xyz/.)$ Hamiltonian</h3>
+      <div class="card-equation">$H_{\text{QMC(EPR)}}(G) = \frac{1}{2} \sum_{\{i,j\} \in E} w_{ij} \left(I + X_iX_j - Y_iY_j + Z_iZ_j\right)$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>$w_{ij} \geq 0$, $w_{ij} = O(\text{poly}(n))$</li>
+          <li>$S_i \in \{\pm 1\}$</li>
+          <li>$G = (V,E)$ has edge weights $w_{ij}$</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Kin23" class="ref-chip">Kin23</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SUCCINCT STATE LH -->
+  <section class="problem-group" id="succinct-state-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Succinct State Local Hamiltonian</h2>
+      <span class="problem-group-count">2 results</span>
+    </div>
+
+    <div class="instance-card cc-MA" id="sslh-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">sslh-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#succinct-state-local-hamiltonian">Succinct State LH</a></div>
+        </div>
+        <span class="complexity-badge badge-MA">MA-complete</span>
+      </div>
+      <h3 class="card-title">The 6-local Stoquastic Hamiltonian with a Real Succinct Ground State</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $6$ of the $n$ qubits</li>
+          <li>Each term $H_j$ is stoquastic</li>
+          <li>The ground state has real amplitudes exactly expressible in a polynomial number of bits</li>
+          <li>$m = O\big(\text{poly}(n)\big)$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Circuit-to-Hamiltonian construction</span></div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary MA circuits</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Liu21" class="ref-chip">Liu21</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-MA" id="sslh-stoq-002">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">sslh-stoq-002</div>
+          <div class="card-problem"><a href="glossary.html#succinct-state-local-hamiltonian">Succinct State LH</a></div>
+        </div>
+        <span class="complexity-badge badge-MA">MA-complete</span>
+      </div>
+      <h3 class="card-title">The 4-local Stoquastic Hamiltonian with a Succinct Ground State</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $4$ of the $n$ qubits</li>
+          <li>Each term $H_j$ is stoquastic</li>
+          <li>The ground state amplitudes are in $Q^+_{p(n)}[\sqrt{\cdot}1]$: rational amplitudes with a $\sqrt{\cdot}$ extension, exactly expressible in a polynomial number of bits</li>
+          <li>$m = O\big(\text{poly}(n)\big)$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list">
+          <span class="technique-tag">Clock-based circuit-to-Hamiltonian construction</span>
+          <span class="technique-tag">Kempe-Regev clock reduction</span>
+        </div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary MA circuits</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#WL25" class="ref-chip">WL25</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- GUIDED PINNED LH -->
+  <section class="problem-group" id="guided-pinned-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Guided Pinned Local Hamiltonian</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-BQP" id="gplh-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">gplh-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#guided-pinned-local-hamiltonian">Guided Pinned LH</a></div>
+        </div>
+        <span class="complexity-badge badge-BQP">BQP-complete</span>
+      </div>
+      <h3 class="card-title">Pinned Stoquastic 3-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $3$ of the $n$ qubits</li>
+          <li>Each term $H_j$ is stoquastic</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>An underlying (non-pinned) 2-local Hamiltonian BQP-complete instance of the guided local Hamiltonian problem</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Wai25" class="ref-chip">Wai25</a>
+        <a href="references.html#WLEB25" class="ref-chip">WLEB25</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PINNED LH -->
+  <section class="problem-group" id="pinned-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Pinned Local Hamiltonian</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-QMA" id="plh-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">plh-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#pinned-local-hamiltonian">Pinned LH</a></div>
+        </div>
+        <span class="complexity-badge badge-QMA">QMA-complete</span>
+      </div>
+      <h3 class="card-title">Pinned Stoquastic 3-Local Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $3$ of the $n$ qubits</li>
+          <li>Each term $H_j$ is stoquastic</li>
+          <li>The underlying (non-pinned) Hamiltonian is 2-local with $m = \text{poly}(n)$ and gap $b - a = \Omega(1/\text{poly}(n))$</li>
+          <li>One auxiliary qubit pinned in $|-\rangle$</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#NHES20" class="ref-chip">NHES20</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- GROUND STATE CONNECTIVITY -->
+  <section class="problem-group" id="ground-state-connectivity">
+    <div class="problem-group-header">
+      <h2>Ground State Connectivity</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-QCMA" id="gsc-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">gsc-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#ground-state-connectivity">Ground State Connectivity</a></div>
+        </div>
+        <span class="complexity-badge badge-QCMA">QCMA-complete</span>
+      </div>
+      <h3 class="card-title">General $k$-local Stoquastic Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $k$ qubits; each term is stoquastic</li>
+          <li>Real thresholds $\eta_1 < \eta_2, \eta_3 < \eta_4$ and $\Delta$ with $\eta_2 - \eta_1 \geq \Delta$, $\eta_4 - \eta_3 \geq \Delta$</li>
+          <li>Poly-size circuits $U_\psi, U_\phi$ prepare $|\psi\rangle, |\phi\rangle$ with $\langle\psi|H|\psi\rangle, \langle\phi|H|\phi\rangle \leq \eta_1$</li>
+          <li>Sequence of $l$-local unitaries of length at most $m$</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Instance of GSCON for general $k$-local Hamiltonians</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#NHES20" class="ref-chip">NHES20</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- GUIDABLE LH -->
+  <section class="problem-group" id="guidable-local-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Guidable Local Hamiltonian</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+
+    <div class="instance-card cc-MA" id="gblh-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">gblh-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#guidable-local-hamiltonian">Guidable LH</a></div>
+        </div>
+        <span class="complexity-badge badge-MA">MA-complete</span>
+      </div>
+      <h3 class="card-title">The 2-local Stoquastic Hamiltonian (guidable)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>A guiding state with pointwise overlap: $\langle x | \xi \rangle \geq \langle x | \phi_0 \rangle / \text{poly}(n)$ for all basis states $|x\rangle$</li>
+          <li>Each term $H_j$ is stoquastic; each $H_j$ acts on at most $2$ qubits</li>
+          <li>$m = O(\text{poly}(n))$</li>
+        </ul>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Bra15" class="ref-chip">Bra15</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- GUIDED LOCAL STOQUASTIC LH -->
+  <section class="problem-group" id="guided-local-stoquastic-hamiltonian">
+    <div class="problem-group-header">
+      <h2>Guided Local Stoquastic Hamiltonian</h2>
+      <span class="problem-group-count">3 results</span>
+    </div>
+
+    <div class="instance-card cc-BPP" id="glh-stoq-003">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">glh-stoq-003</div>
+          <div class="card-problem"><a href="glossary.html#guided-local-stoquastic-hamiltonian">Guided Local Stoquastic LH</a></div>
+        </div>
+        <span class="complexity-badge badge-BPP">BPP-hard</span>
+      </div>
+      <h3 class="card-title">6-Local Stoquastic Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $6$ qubits; each term is stoquastic</li>
+          <li>A (semi-classical encoded) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$</li>
+          <li>$\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Feynman-Kitaev circuit-to-Hamiltonian construction</span></div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary BPP circuits</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>2-local guided stoquastic Hamiltonian</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Wai25" class="ref-chip">Wai25</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-BPP" id="glh-stoq-001">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">glh-stoq-001</div>
+          <div class="card-problem"><a href="glossary.html#guided-local-stoquastic-hamiltonian">Guided Local Stoquastic LH</a></div>
+        </div>
+        <span class="complexity-badge badge-BPP">BPP-hard</span>
+      </div>
+      <h3 class="card-title">2-Local Stoquastic Hamiltonian</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $2$ qubits; each term is stoquastic</li>
+          <li>A (semi-classical encoded) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$</li>
+          <li>$\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$</li>
+        </ul>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">Techniques</div>
+        <div class="techniques-list"><span class="technique-tag">Locality reduction gadgets</span></div>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>6-local guided stoquastic Hamiltonian</span></div>
+        <div class="reductions-row"><span class="red-dir">To</span><span>2-local guided stoquastic Hamiltonian on a 2D square lattice</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Wai25" class="ref-chip">Wai25</a>
+      </div>
+    </div>
+
+    <div class="instance-card cc-BPP" id="glh-stoq-002">
+      <div class="card-top">
+        <div class="card-top-left">
+          <div class="card-id">glh-stoq-002</div>
+          <div class="card-problem"><a href="glossary.html#guided-local-stoquastic-hamiltonian">Guided Local Stoquastic LH</a></div>
+        </div>
+        <span class="complexity-badge badge-BPP">BPP-hard</span>
+      </div>
+      <h3 class="card-title">2-Local Stoquastic Hamiltonian (Square Lattice)</h3>
+      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+      <div class="card-section">
+        <div class="card-section-label">Conditions</div>
+        <ul>
+          <li>Each $H_j$ acts on at most $2$ qubits; each term is stoquastic</li>
+          <li>$\Lambda = (V,E)$ representing a 2D square lattice</li>
+          <li>A (semi-classical encoded) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$</li>
+          <li>$\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$</li>
+        </ul>
+      </div>
+      <div class="reductions-block">
+        <div class="card-section-label">Reductions</div>
+        <div class="reductions-row"><span class="red-dir">From</span><span>General guided 2-local stoquastic Hamiltonians</span></div>
+      </div>
+      <div class="card-refs">
+        <span class="card-refs-label">Refs</span>
+        <a href="references.html#Wai25" class="ref-chip">Wai25</a>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- .page-wrap -->
+</body>
+</html>

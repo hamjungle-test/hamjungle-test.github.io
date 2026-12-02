@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+  <h1>The Hamiltonian <span>Jungle</span></h1>
+  <p>A catalogue of complexity results for Hamiltonian problems</p>
+</div>
+<div class="index-content">
+  <p class="section-label">Hamiltonian models</p>
+  <div class="model-grid">
+    {% for model in home_models %}
+    <a href="{{ model.id }}.html" class="model-card">
+      <h3>{{ model.get('home_name', model.long_name)|inline }}</h3>
+      <p class="model-desc">{{ model.get('home_description', model.description)|inline }}</p>
+      <div class="model-meta">
+        {% for tag in model.get('home_tags', model.tags) %}<span class="model-tag">{{ tag }}</span>{% endfor %}
+      </div>
+      <div class="model-count">{{ counts[model.id] }} result{{ 's' if counts[model.id] != 1 else '' }}</div>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="section-label">Browse by topic</p>
+  <div class="model-grid" style="margin-bottom:0">
+    <a href="glossary.html" class="model-card" style="height: 100px;">
+      <h3>Complexity Classes &amp; Problems</h3><p class="model-desc">Formal definitions.</p>
+    </a>
+    <a href="references.html" class="model-card" style="height: 100px;">
+      <h3>References</h3><p class="model-desc">Bibliography for results</p>
+    </a>
+    <a href="about.html" class="model-card" style="height: 100px;">
+      <h3>About</h3><p class="model-desc">Background of the project.</p>
+    </a>
+  </div>
+</div>
+{% endblock %}

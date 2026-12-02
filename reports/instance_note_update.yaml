@@ -1,0 +1,12 @@
+submission_version: 1
+id: instance-note-update
+description: "Update notes for instances."
+
+update:
+  results:
+    - id: nr-elst-001
+      notes: ""
+    - id: qsat-stoq-001
+      notes: ""
+    - id: sc-stoq-001
+      notes: ""

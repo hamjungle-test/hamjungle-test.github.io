@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossary — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html" class="active">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
+        </ul>
+      </li>
+            <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Glossary</h1>
+    <p class="subtitle">Formal definitions of the complexity classes and problem types used throughout the catalogue.</p>
+  </div>
+
+  <!-- COMPLEXITY CLASSES -->
+  <section class="gloss-section" id="complexity-classes">
+    <h2>Complexity Classes</h2>
+
+    <div class="cc-card" id="P" style="border-left-color: var(--cc-p)">
+      <h3><span class="complexity-badge badge-P">P</span> <span class="cc-long">Polynomial Time</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in P if there exists a deterministic polynomial-time Turing machine $M$ such that for every input $x$:</p>
+      <ul class="cc-quantifiers">
+        <li>if $x \in L_{\text{yes}}$, then $M(x) = 1$;</li>
+        <li>if $x \in L_{\text{no}}$, then $M(x) = 0$.</li>
+      </ul>
+    </div>
+
+    <div class="cc-card" id="BPP" style="border-left-color: var(--cc-bpp)">
+      <h3><span class="complexity-badge badge-BPP">BPP</span> <span class="cc-long">Bounded-Error Probabilistic Polynomial Time</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in BPP if there exists a probabilistic polynomial-time Turing machine $M$ such that for every input $x$:</p>
+      <ul class="cc-quantifiers">
+        <li>if $x \in L_{\text{yes}}$, then $\Pr[M(x) = 1] \geq 2/3$;</li>
+        <li>if $x \in L_{\text{no}}$, then $\Pr[M(x) = 1] \leq 1/3$.</li>
+      </ul>
+    </div>
+
+    <div class="cc-card" id="NP" style="border-left-color: var(--cc-np)">
+      <h3><span class="complexity-badge badge-NP">NP</span> <span class="cc-long">Nondeterministic Polynomial Time</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in NP if there exists a deterministic polynomial-time Turing machine $M$ and a polynomial $p(n)$ such that for every input $x$:</p>
+      <ul class="cc-quantifiers">
+        <li>if $x \in L_{\text{yes}}$, then there exists a string $y$ of length at most $p(|x|)$ such that $M(x,y) = 1$;</li>
+        <li>if $x \in L_{\text{no}}$, then for all strings $y$ of length at most $p(|x|)$, we have $M(x,y) = 0$.</li>
+      </ul>
+    </div>
+
+    <div class="cc-card" id="MA" style="border-left-color: var(--cc-ma)">
+      <h3><span class="complexity-badge badge-MA">MA</span> <span class="cc-long">Merlin-Arthur</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in MA if there exists a probabilistic polynomial-time Turing machine $M$ and a polynomial $p(n)$ such that for every input $x$:</p>
+      <ul class="cc-quantifiers">
+        <li>if $x \in L_{\text{yes}}$, then there exists a string $y$ of length at most $p(|x|)$ such that $\Pr[M(x,y) = 1] \geq 2/3$;</li>
+        <li>if $x \in L_{\text{no}}$, then for all strings $y$ of length at most $p(|x|)$, we have $\Pr[M(x,y) = 1] \leq 1/3$.</li>
+      </ul>
+    </div>
+
+    <div class="cc-card" id="BQP" style="border-left-color: var(--cc-bqp)">
+      <h3><span class="complexity-badge badge-BQP">BQP</span> <span class="cc-long">Bounded-Error Quantum Polynomial Time</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in BQP if there exists a uniform family of quantum circuits $\{Q_n\}$ such that for every input $x$ of length $n$:</p>
+      <ul class="cc-quantifiers">
+        <li>if $x \in L_{\text{yes}}$, then $\Pr[Q_n(x) = 1] \geq 2/3$;</li>
+        <li>if $x \in L_{\text{no}}$, then $\Pr[Q_n(x) = 1] \leq 1/3$.</li>
+      </ul>
+    </div>
+
+    <div class="cc-card" id="QCMA" style="border-left-color: var(--cc-qcma)">
+      <h3><span class="complexity-badge badge-QCMA">QCMA</span> <span class="cc-long">Quantum-Classical Merlin-Arthur</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in QCMA if there exists a uniform family of quantum verification circuits $\{V_n\}$ and a polynomial $p(n)$ such that for every input $x$ of length $n$:</p>
+      <ul class="cc-quantifiers">
+        <li>if $x \in L_{\text{yes}}$, then there exists a <em>classical</em> string $y$ of length at most $p(n)$ such that $\Pr[V_n(x,y) = 1] \geq 2/3$;</li>
+        <li>if $x \in L_{\text{no}}$, then for all classical strings $y$ of length at most $p(n)$, we have $\Pr[V_n(x,y) = 1] \leq 1/3$.</li>
+      </ul>
+    </div>
+
+    <div class="cc-card" id="QMA" style="border-left-color: var(--cc-qma)">
+      <h3><span class="complexity-badge badge-QMA">QMA</span> <span class="cc-long">Quantum Merlin-Arthur</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in QMA if there exists a uniform family of quantum verification circuits $\{Q_n\}$ and a polynomial $p(n)$ such that for every input $x$ of length $n$:</p>
+      <ul class="cc-quantifiers">
+        <li>if $x \in L_{\text{yes}}$, then there exists a quantum state $|\psi\rangle$ of at most $p(n)$ qubits such that $\Pr[Q_n(x,\psi) = 1] \geq 2/3$;</li>
+        <li>if $x \in L_{\text{no}}$, then for all quantum states $|\psi\rangle$ of at most $p(n)$ qubits, we have $\Pr[Q_n(x,\psi) = 1] \leq 1/3$.</li>
+      </ul>
+    </div>
+
+    <div class="cc-card" id="QMA1" style="border-left-color: var(--cc-qma)">
+      <h3><span class="complexity-badge badge-QMA1">QMA<sub>1</sub></span> <span class="cc-long">QMA with Perfect Completeness</span></h3>
+      <p class="cc-desc">QMA<sub>1</sub> is a variant of QMA where the completeness condition requires perfect completeness: if $x \in L_{\text{yes}}$, there exists a witness accepted with probability 1. The soundness condition remains as in QMA.</p>
+    </div>
+
+    <div class="cc-card" id="StoqMA" style="border-left-color: var(--cc-stoqma)">
+      <h3><span class="complexity-badge badge-StoqMA">StoqMA</span> <span class="cc-long">Stochastic Quantum Merlin-Arthur</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in StoqMA if there exists a uniform family of stoquastic verification circuits $\{S_n\}$ and a polynomial $p(n)$ such that for every input $x$ of length $n$:</p>
+      <ul class="cc-quantifiers">
+        <li>if $x \in L_{\text{yes}}$, then there exists a quantum state $|\psi\rangle$ of at most $p(n)$ qubits such that $\Pr[S_n(x,\psi) = 1] \geq a$;</li>
+        <li>if $x \in L_{\text{no}}$, then for all quantum states $|\psi\rangle$ of at most $p(n)$ qubits, $\Pr[S_n(x,\psi) = 1] \leq b$. Here $\frac{1}{2} < b < a \leq 1$ and $a - b \geq 1/\text{poly}(n)$.</li>
+      </ul>
+    </div>
+
+    <div class="cc-card" id="PP" style="border-left-color: var(--cc-pp)">
+      <h3><span class="complexity-badge badge-PP">PP</span> <span class="cc-long">Probabilistic Polynomial Time</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in PP if there exists a probabilistic polynomial-time Turing machine $M$ such that for every input $x$:</p>
+      <ul class="cc-quantifiers">
+        <li>if $x \in L_{\text{yes}}$, then $\Pr[M(x) = 1] > 1/2$;</li>
+        <li>if $x \in L_{\text{no}}$, then $\Pr[M(x) = 1] \leq 1/2$.</li>
+      </ul>
+    </div>
+
+    <div class="cc-card" id="SharpP" style="border-left-color: var(--cc-sharpp)">
+      <h3><span class="complexity-badge badge-SharpP">#P</span> <span class="cc-long">Sharp P</span></h3>
+      <p class="cc-desc">A function $f$ is in #P if there exists an NP machine $M$ such that for every input $x$, $f(x)$ equals the number of accepting paths of $M$ on input $x$.</p>
+    </div>
+
+    <div class="cc-card" id="PSPACE" style="border-left-color: var(--cc-pspace)">
+      <h3><span class="complexity-badge badge-PSPACE">PSPACE</span> <span class="cc-long">Polynomial Space</span></h3>
+      <p class="cc-desc">A promise problem $L$ is in PSPACE if there exists a deterministic Turing machine $M$ that decides $L$ using at most $O(\text{poly}(|x|))$ space on its work tape.</p>
+    </div>
+
+    <div class="cc-card" id="PQMAlog" style="border-left-color: var(--cc-pqmalog)">
+      <h3><span class="complexity-badge badge-PQMAlog">P<sup>QMA[log]</sup></span> <span class="cc-long">P with Logarithmically Many QMA Queries</span></h3>
+      <p class="cc-desc">The class P<sup>QMA[log]</sup> consists of problems solvable in polynomial time with $O(\log n)$ adaptive queries to a QMA oracle. It lies between P<sup>NP[log]</sup> $= \Theta_2^P$ and QMA.</p>
+    </div>
+
+    <div class="cc-card" id="UQMA" style="border-left-color: var(--cc-uqma)">
+      <h3><span class="complexity-badge badge-UQMA">UQMA</span> <span class="cc-long">Unique Quantum Merlin-Arthur</span></h3>
+      <p class="cc-desc">UQMA is the unique-witness version of QMA: a promise problem is in UQMA if there is a polynomial-time quantum verifier such that YES instances have a <em>unique</em> accepting witness and NO instances have no accepting witness. UQMA $\subseteq$ QMA and is believed to be strictly smaller. The intersection UQMA $\cap$ co-UQMA captures problems whose complement is also in UQMA; Berry phase estimation with an energy threshold is the first known natural complete problem for this class.</p>
+    </div>
+
+  </section>
+
+  <!-- PROBLEMS -->
+  <section class="gloss-section" id="problems">
+    <h2>Problem Definitions</h2>
+
+    <table class="problem-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="local-hamiltonian">
+          <td>local-hamiltonian</td>
+          <td>Local Hamiltonian (LH)</td>
+          <td>decision</td>
+          <td>Given a $k$-local Hamiltonian $H$ and thresholds $a < b$ with $b - a \geq 1/\text{poly}(n)$: is the ground state energy $\lambda_{\min}(H) \leq a$, or is $\lambda_{\min}(H) \geq b$?</td>
+        </tr>
+        <tr id="guided-local-hamiltonian">
+          <td>guided-local-hamiltonian</td>
+          <td>Guided Local Hamiltonian (GLH)</td>
+          <td>decision</td>
+          <td>Given a $k$-local Hamiltonian $H$, thresholds $a < b$, and a guiding state $|s\rangle$ with $\|\Pi_- |s\rangle\| \geq \delta^2$: is the low-energy subspace energy of $H$ below $a$ or above $b$?</td>
+        </tr>
+        <tr id="guided-pinned-local-hamiltonian">
+          <td>guided-pinned-local-hamiltonian</td>
+          <td>Guided Pinned Local Hamiltonian (GPLH)</td>
+          <td>decision</td>
+          <td>Guided LH problem where some qubits are pinned to a fixed state.</td>
+        </tr>
+        <tr id="guidable-local-hamiltonian">
+          <td>guidable-local-hamiltonian</td>
+          <td>Guidable Local Hamiltonian</td>
+          <td>decision</td>
+          <td>Stoquastic LH problem where a classical pointwise-overlap guiding state is provided.</td>
+        </tr>
+        <tr id="guided-local-stoquastic-hamiltonian">
+          <td>guided-local-stoquastic-hamiltonian</td>
+          <td>Guided Local Stoquastic Hamiltonian</td>
+          <td>decision</td>
+          <td>GLH restricted to stoquastic Hamiltonians.</td>
+        </tr>
+        <tr id="pinned-local-hamiltonian">
+          <td>pinned-local-hamiltonian</td>
+          <td>Pinned Local Hamiltonian</td>
+          <td>decision</td>
+          <td>LH problem where some qubits are pinned to a fixed state.</td>
+        </tr>
+        <tr id="pinned-commuting-local-hamiltonian">
+          <td>pinned-commuting-local-hamiltonian</td>
+          <td>Pinned Commuting LH</td>
+          <td>decision</td>
+          <td>Commuting LH problem where some qubits are pinned.</td>
+        </tr>
+        <tr id="pinned-local-permutation-hamiltonian">
+          <td>pinned-local-permutation-hamiltonian</td>
+          <td>Pinned Local Permutation LH</td>
+          <td>decision</td>
+          <td>Pinned LH where each term is a permutation matrix.</td>
+        </tr>
+        <tr id="local-commuting-hamiltonian">
+          <td>local-commuting-hamiltonian</td>
+          <td>Commuting Local Hamiltonian (CLH)</td>
+          <td>decision</td>
+          <td>LH problem where all local terms commute: $[h_j, h_{j'}] = 0$ for all $j, j'$.</td>
+        </tr>
+        <tr id="local-commuting-hamiltonian-approx">
+          <td>local-commuting-hamiltonian-approx</td>
+          <td>Approximate CLH</td>
+          <td>approximation</td>
+          <td>Approximate the ground state energy of a commuting local Hamiltonian to within a multiplicative factor.</td>
+        </tr>
+        <tr id="succinct-state-local-hamiltonian">
+          <td>succinct-state-local-hamiltonian</td>
+          <td>Succinct State Local Hamiltonian (SSLH)</td>
+          <td>decision</td>
+          <td>LH problem where the ground state has amplitudes exactly expressible in a polynomial number of bits. The YES case requires the ground state itself to be succinct.</td>
+        </tr>
+        <tr id="succinct-low-energy-state-local-hamiltonian">
+          <td>succinct-low-energy-state-local-hamiltonian</td>
+          <td>Succinct Low-Energy State Local Hamiltonian (SLESLH)</td>
+          <td>decision</td>
+          <td>LH problem where the YES case promises the existence of some succinct low-energy state (not necessarily the ground state) with energy below the threshold and amplitudes exactly expressible in a polynomial number of bits. Strictly weaker than the succinct ground state variant: every YES instance of SSLH is a YES instance here, but not vice versa.</td>
+        </tr>
+        <tr id="guided-berry-phase-estimation">
+          <td>guided-berry-phase-estimation</td>
+          <td>Guided Berry Phase Estimation (GBPE)</td>
+          <td>decision</td>
+          <td>Decide whether the Berry phase of a parameterised family $\{H(s)\}_{s\in[0,1]}$ of local Hamiltonians lies in a YES interval or a NO interval (separated by $\geq 1/\text{poly}(n)$), given a guiding state with inverse-polynomial overlap with the initial ground state.</td>
+        </tr>
+        <tr id="berry-phase-estimation">
+          <td>berry-phase-estimation</td>
+          <td>Berry Phase Estimation (BPE)</td>
+          <td>decision</td>
+          <td>Decide whether the Berry phase of a parameterised family $\{H(s)\}_{s\in[0,1]}$ of local Hamiltonians lies in a YES interval or a NO interval, given only an energy threshold separating the ground and first excited state energies (no guiding state). The complement is in the same class (swapping the two output intervals), making UQMA $\cap$ co-UQMA the natural complexity class.</td>
+        </tr>
+        <tr id="partition-function">
+          <td>partition-function</td>
+          <td>Partition Function</td>
+          <td>counting</td>
+          <td>Compute (or approximate) $Z(\beta) = \mathrm{Tr}(e^{-\beta H})$ to within a specified additive or multiplicative error.</td>
+        </tr>
+        <tr id="approximate-sampling">
+          <td>approximate-sampling</td>
+          <td>Approximate Sampling</td>
+          <td>sampling</td>
+          <td>Sample from a distribution $\epsilon$-close in total variation distance to the Gibbs state $\rho_\beta = e^{-\beta H}/Z(\beta)$.</td>
+        </tr>
+        <tr id="hamiltonian-learning">
+          <td>hamiltonian-learning</td>
+          <td>Hamiltonian Learning</td>
+          <td>learning</td>
+          <td>Identify the coefficients of an unknown local Hamiltonian from measurements of its Gibbs state.</td>
+        </tr>
+        <tr id="approximate-simulation">
+          <td>approximate-simulation</td>
+          <td>Approximate Simulation</td>
+          <td>simulation</td>
+          <td>Compute $\langle A \rangle_H = \mathrm{Tr}(A \cdot e^{-\beta H})/Z$ to within additive error $\epsilon$ for a local observable $A$.</td>
+        </tr>
+        <tr id="equilibrium-observable-ti">
+          <td>equilibrium-observable-ti</td>
+          <td>Equilibrium Observable (Translation-Invariant)</td>
+          <td>decision</td>
+          <td>Decide if the minimum (or maximum) expectation value of an observable over all translation-invariant states exceeds a threshold.</td>
+        </tr>
+        <tr id="ground-state-connectivity">
+          <td>ground-state-connectivity</td>
+          <td>Ground State Connectivity (GSCON)</td>
+          <td>connectivity</td>
+          <td>Given two low-energy states and a local unitary sequence budget, decide if one state can be mapped to the other while staying in the low-energy subspace.</td>
+        </tr>
+        <tr id="max-cut">
+          <td>max-cut</td>
+          <td>Max-Cut</td>
+          <td>optimization</td>
+          <td>Find a partition of vertices maximizing the number (or weight) of cut edges.</td>
+        </tr>
+        <tr id="quantum-max-cut-epr">
+          <td>quantum-max-cut-epr</td>
+          <td>Quantum Max-Cut (EPR)</td>
+          <td>optimization</td>
+          <td>Maximize $\sum_{ij \in E} w_{ij} \langle \psi | I - Z_iZ_j | \psi \rangle$ over quantum states $|\psi\rangle$.</td>
+        </tr>
+        <tr id="quantum-max-cut-spin-s">
+          <td>quantum-max-cut-spin-s</td>
+          <td>Quantum Max-Cut (Spin-$S$)</td>
+          <td>optimization</td>
+          <td>Quantum Max-Cut for spin-$S$ systems as $S \to \infty$.</td>
+        </tr>
+        <tr id="quantum-max-cut-product-state">
+          <td>quantum-max-cut-product-state</td>
+          <td>Quantum Max-Cut Product State</td>
+          <td>optimization</td>
+          <td>Quantum Max-Cut restricted to product state optimizers.</td>
+        </tr>
+        <tr id="extremal-product-state">
+          <td>extremal-product-state</td>
+          <td>Extremal Product State</td>
+          <td>optimization</td>
+          <td>Find a product state that minimizes (or maximizes) the expectation value of a 2-local Hamiltonian.</td>
+        </tr>
+        <tr id="extremal-gaussian-state">
+          <td>extremal-gaussian-state</td>
+          <td>Extremal Gaussian State</td>
+          <td>optimization</td>
+          <td>Find a Gaussian (fermionic) state that minimizes the expectation value of a 2-local Hamiltonian.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

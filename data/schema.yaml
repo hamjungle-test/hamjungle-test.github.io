@@ -1,0 +1,213 @@
+---
+schema_version: "2.0"
+description: Hamiltonian Jungle data schema v2.0
+files:
+  # Creation rules reuse update_fields, extended/overridden by add_fields.
+  # add_required lists the fields a new record must explicitly supply.
+  problems.yaml:
+    add_required: [id, long_name, abbrev, category, instance_description, problem_statement, has_reductions, extra_fields]
+    add_fields:
+      expected_complexity: { type: string, nullable: true, reference_to: complexity_classes }
+    description: Problem definitions. Each problem has an ID, metadata, and declares
+      which extra fields its instances may carry.
+    key_fields:
+      - id
+      - long_name
+      - abbrev
+      - category
+      - has_reductions
+      - extra_fields
+    update_fields:
+      long_name: { type: string, allow_empty: false }
+      abbrev: { type: string, allow_empty: false }
+      category: { type: string, enum_from: problem_categories }
+      parent_problem: { type: string, nullable: true, reference_to: problems }
+      instance_description: { type: array, items: string }
+      problem_statement: { type: string, allow_empty: false }
+      summary: { type: string, allow_empty: false }
+      expected_complexity: { type: string, nullable: true }
+      has_reductions: { type: boolean }
+      extra_fields:
+        type: array
+        items:
+          type: object
+          required: [key, type]
+          properties:
+            key: { type: string, allow_empty: false }
+            type: { type: string, enum: [string, integer, number, boolean, array, object] }
+            description: { type: string }
+            schema: { type: object, values: { type: string } }
+      display_order: { type: integer, minimum: 0 }
+  complexity_classes.yaml:
+    add_required: [id, name, long_name, description, quantifiers]
+    add_fields:
+      anchor: { type: string, allow_empty: false }
+    description: Complexity class definitions with formal quantifiers.
+    key_fields:
+      - id
+      - name
+      - long_name
+      - description
+      - quantifiers
+    update_fields:
+      name: { type: string, allow_empty: false }
+      long_name: { type: string, allow_empty: false }
+      description: { type: string, allow_empty: false }
+      quantifiers: { type: array, items: string }
+      display_order: { type: integer, minimum: 0 }
+  references.yaml:
+    add_required: [id, authors, title, venue, venue_type, year, doi, url, arxiv]
+    add_fields:
+      anchor: { type: string, allow_empty: false }
+    description: Bibliographic references. Authors stored as arrays. Stubs (incomplete
+      entries) have stub:true.
+    key_fields:
+      - id
+      - authors
+      - title
+      - venue
+      - venue_type
+      - year
+      - doi
+      - url
+      - arxiv
+    update_fields:
+      authors: { type: array, items: string }
+      title: { type: string, allow_empty: false }
+      venue: { type: string, nullable: true }
+      venue_type: { type: string, enum_from: venue_types }
+      year: { type: integer, nullable: true, minimum: 1 }
+      doi: { type: string, nullable: true }
+      url: { type: string, nullable: true, format: http_url }
+      arxiv: { type: string, nullable: true }
+      notes: { type: string }
+      stub: { type: boolean }
+  hamiltonians.yaml:
+    add_required: [id, long_name, locality, particle_type, equation, description, tags]
+    add_fields:
+      instances_file: { type: string, allow_empty: false }
+    description: Hamiltonian model catalog. Each model has an ID matching the hamiltonian_model
+      field in instance files.
+    key_fields:
+      - id
+      - long_name
+      - locality
+      - particle_type
+      - equation
+      - description
+      - tags
+    update_fields:
+      long_name: { type: string, allow_empty: false }
+      locality: { type: [integer, string], minimum: 1, allow_empty: false }
+      particle_type: { type: string, allow_empty: false }
+      equation: { type: string, allow_empty: false }
+      description: { type: string, allow_empty: false }
+      tags: { type: array, items: string }
+      nav_name: { type: string, allow_empty: false }
+      home_name: { type: string, allow_empty: false }
+      home_description: { type: string, allow_empty: false }
+      home_tags: { type: array, items: string }
+      home_order: { type: integer, minimum: 0 }
+      problem_labels: { type: object, values: { type: string }, keys_reference_to: problems }
+  instances/*.yaml:
+    add_required: [schema_version, id, hamiltonian_model, name, equation, problem, result, references, conditions]
+    add_fields:
+      schema_version: { type: string }
+      hamiltonian_model: { type: string, allow_empty: false, reference_to: hamiltonians }
+      problem: { type: string, allow_empty: false, reference_to: problems }
+      problem_label: { type: string, allow_empty: false }
+      result:
+        type: object
+        required: [statement, complexity_class, result_type]
+        properties:
+          statement: { type: string, allow_empty: false }
+          complexity_class: { type: string, nullable: true, reference_to: complexity_classes }
+          result_type: { type: string, enum_from: result_types }
+      references:
+        type: array
+        items: { type: string, allow_empty: false, reference_to: references }
+      extras: { type: object }
+    description: One file per Hamiltonian model, each containing an array of result
+      instances.
+    key_fields:
+      - schema_version
+      - id
+      - hamiltonian_model
+      - name
+      - equation
+      - problem
+      - result
+      - references
+      - conditions
+      - techniques
+      - extras
+      - tags
+      - notes
+    # Initial update support. Only the fields declared here may be changed.
+    # These are project-specific rules, read by updates.py, not JSON Schema.
+    # Fields omitted from a report retain their existing values.
+    # A supplied list replaces the entire list.
+    update_fields:
+      name:
+        type: string
+        allow_empty: false
+      equation:
+        type: string
+        allow_empty: false
+      conditions:
+        type: array
+        items: string
+      techniques:
+        type: array
+        items: string
+      tags:
+        type: array
+        items: string
+      notes:
+        type: string
+        allow_empty: true
+result_types:
+  complete: The problem is complete for the stated complexity class under polynomial-time
+    many-one reductions.
+  hard: The problem is hard for the stated complexity class.
+  membership: The problem is contained in the stated complexity class.
+  algorithm: An efficient algorithm exists (FPTAS, FPRAS, polynomial-time, etc.).
+  inapprox: An approximation hardness result.
+  decidable: The problem is decidable (but not necessarily in a low complexity class).
+  other: Any other result type; see the statement field.
+venue_types:
+  journal: Peer-reviewed journal article.
+  conference: Conference proceedings paper.
+  book: Book or book chapter.
+  thesis: PhD or master's thesis.
+  preprint: arXiv or similar preprint.
+  talk: Conference talk or lecture notes.
+  private: Private communication.
+problem_categories:
+  decision: A decision problem (yes/no answer).
+  optimization: An optimization problem (find minimum/maximum).
+  sampling: A sampling problem (draw from a distribution).
+  counting: A counting problem (count solutions).
+  learning: A learning/identification problem.
+  connectivity: A ground-state connectivity or reachability problem.
+  simulation: A simulation problem (compute expectation values).
+  approximation: An approximation problem (compute to within epsilon).
+id_format: "{problem_abbrev}-{model_abbrev}-{NNN}"
+id_examples:
+  - lh-2lh-004  = Local Hamiltonian, 2-local Pauli model, instance 004
+  - glh-klh-001 = Guided Local Hamiltonian, k-local model, instance 001
+  - pfp-isi-101 = Partition Function, Ising model, instance 101
+extras_contract: The extras object is populated only for problems where has_reductions=true
+  or where other problem-specific fields are needed. For problems with has_reductions=true,
+  extras.reductions is an object with 'from', 'to', 'other', and optional 'note' string arrays. Instances
+  of problems without extra_fields should omit extras entirely or set it to {}.
+migration_notes:
+  from_v1:
+    - conditionals → conditions (renamed)
+    - reference (string) → references (array; split comma-separated keys)
+    - complexity (string) → result (object with statement, complexity_class, result_type)
+    - reductions (array<string>) → extras.reductions (object with from/to/other arrays;
+      only for has_reductions problems)
+    - type field on instances removed (use hamiltonian_model instead)
+    - valid_instances_list removed (derived from instances/ directory)
+    - ID capitalisation standardised to lower-kebab-case (e.g. PFP-WIH-001 → pfp-wi-001)

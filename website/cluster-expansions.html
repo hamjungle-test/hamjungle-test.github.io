@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cluster Expansions — The Hamiltonian Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="media/style/main.css">
+  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ></script>
+  <script defer src="media/scripts/main.js"></script>
+  <style>
+    .thm-box {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+    .thm-box.def-box { border-left-color: var(--border); }
+    .thm-box .thm-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .thm-box.def-box .thm-label { color: var(--text-sec); }
+    .thm-box p { margin: 0.4rem 0 0; }
+    .supp-rule { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          <li><a href="k-local.html">k-Local</a></li>
+          <li><a href="3-local.html">3-Local</a></li>
+          <li><a href="stoquastic.html">Stoquastic</a></li>
+          <li><a href="commuting.html">Commuting</a></li>
+          <li><a href="ising.html">Ising</a></li>
+          <li><a href="heisenberg.html">Heisenberg</a></li>
+          <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          <li><a href="qudit.html">Qudit</a></li>
+          <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          <li><a href="electronic-structure.html">Electronic Structure</a></li>
+        </ul>
+      </li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li class="nav-dropdown">
+        <button aria-haspopup="true">Guides <span class="dropdown-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="perturbation-gadgets.html">Perturbation Gadgets</a></li>
+          <li><a href="open-problems.html">Open Problems</a></li>
+          <li><a href="supplementary.html">Supplementary</a></li>
+          <li><a href="mcmc.html">MCMC</a></li>
+          <li><a href="cstar-algebras.html">C*-Algebras</a></li>
+          <li><a href="cluster-expansions.html" class="active" aria-current="page">Cluster Expansions</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Cluster Expansions</h1>
+    <p class="subtitle">A technique for representing $\log Z$ as a convergent power series over connected polymer clusters. Used to give efficient classical algorithms for partition functions in the weakly-interacting regime.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#polymer-model">Polymer Model</a></li>
+      <li><a href="#partition-function">Partition Function</a></li>
+      <li><a href="#cluster-expansion">The Cluster Expansion</a></li>
+      <li><a href="#worked-example">Worked Example</a></li>
+      <li><a href="#quantum-circuit">Quantum Circuit Application</a></li>
+      <li><a href="#local-hamiltonian">Local Hamiltonian Application</a></li>
+    </ul>
+  </nav>
+
+  <div class="about-body">
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>The cluster expansion represents $\log Z$ as a formal power series in the polymer weights of an underlying combinatorial model. When the series converges absolutely — which holds when the weights are small enough, e.g. in the weakly-interacting regime — the expansion gives an efficient approximation algorithm for the partition function. This technique is central to the FPTAS and EASS results for the <a href="weakly-interacting.html">Weakly Interacting Hamiltonian</a> model.</p>
+
+      <p>Computing the partition function $Z = \mathrm{Tr}(e^{-\beta H})$ exactly is #P-hard in general <a href="references.html#GG17">GG17</a>. The cluster expansion gives a path to efficient approximation for specific instances. This presentation follows <a href="references.html#MH21">MH21</a> and <a href="references.html#MM24">MM24</a>.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="polymer-model">
+      <h2>Polymer Model</h2>
+
+      <div class="thm-box def-box">
+        <div class="thm-label">Definition — Polymer model</div>
+        <p>A <em>polymer model</em> is a triple $(C, w, \sim)$ where $C$ is a finite set of objects called <em>polymers</em>, $w : C \to \mathbb{C}$ assigns a weight to each polymer, and $\sim\;{} : C \times C \to \{0,1\}$ is a symmetric, reflexive <em>compatibility relation</em>.</p>
+      </div>
+
+      <p>Two polymers $\gamma, \gamma' \in C$ are <em>compatible</em> if $\gamma \sim \gamma'$. An <em>admissible polymer family</em> is a subset $\Gamma \subseteq C$ in which all distinct pairs are compatible. Denote the set of all admissible families by $\mathcal{F}$.</p>
+
+      <p>The structure of a polymer model can be visualised via its <em>incompatibility graph} $G_C = (V, E)$: vertices are polymers; edges connect <em>in</em>compatible pairs $\{\gamma, \gamma'\}$ (i.e. $\gamma \not\sim \gamma'$). The admissible families are precisely the independent sets of $G_C$. The <em>order</em> $|G|$ of a graph is its number of vertices; its <em>size</em> $\|G\|$ is its number of edges.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="partition-function">
+      <h2>Partition Function</h2>
+      <p>The <em>standard form partition function</em> of a polymer model is
+      $$\mathcal{Z}(C, w, \sim) := \sum_{\Gamma \in \mathcal{F}} \prod_{\gamma \in \Gamma} w(\gamma).$$
+      The empty family $\Gamma = \emptyset$ contributes $+1$. This is a weighted count over independent sets of $G_C$, which immediately suggests why computing $\mathcal{Z}$ exactly is #P-hard in general.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="cluster-expansion">
+      <h2>The Cluster Expansion</h2>
+      <p>Taking the logarithm of $\mathcal{Z}$ yields a formal power series called the <em>cluster expansion</em>. A <em>cluster</em> is an admissible polymer family $\Gamma$ whose incompatibility graph $G_\Gamma$ is <em>connected</em>. Let $\mathcal{G}_C$ be the set of all clusters. Then
+      $$\log \mathcal{Z} := \sum_{\Gamma \in \mathcal{G}_C} \varphi(G_\Gamma) \prod_{\gamma \in \Gamma} w(\gamma),$$
+      where the <em>Ursell function</em> is
+      $$\varphi(G_\Gamma) := \frac{1}{|G_\Gamma|!} \sum_{\substack{S \subseteq E(G_\Gamma) \\ S \text{ spans a connected subgraph}}} (-1)^{|S|}.$$
+      When this series converges absolutely it equals $\log \mathcal{Z}$ after rearrangement of terms.</p>
+
+      <p><strong>Convergence.</strong> A theorem of Kotecký–Preiss <a href="references.html#KP86">KP86</a>, improved by Fernández–Procacci <a href="references.html#FP07">FP07</a>, gives sufficient conditions for absolute convergence in terms of bounds on the polymer weights. Informally, convergence holds when the weights $w(\gamma)$ are sufficiently small — the weakly-interacting regime is precisely designed to satisfy this.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="worked-example">
+      <h2>Worked Example</h2>
+      <p>Consider the simplest possible polymer model: $C = \{\gamma\}$ (a single polymer) with weight $w(\gamma) = z$ and compatibility $\gamma \sim \gamma$ (so $\gamma$ can appear at most once). The partition function is $\mathcal{Z} = 1 + z$, and the well-known Taylor series gives
+      $$\log(1 + z) = z - \frac{z^2}{2} + \frac{z^3}{3} - \cdots = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}\,z^n.$$</p>
+
+      <p>Let us verify this via the cluster expansion. Each cluster $\Gamma_n$ consists of $n$ copies of $\gamma$ (since there is only one polymer type, repetitions form the complete graph $K_n$). A combinatorial identity gives
+      $$\varphi(K_n) = \frac{(-1)^{n-1}}{n},$$
+      and the product of weights for $\Gamma_n$ is $z^n$. Summing over $n \geq 1$ recovers the Taylor series exactly.</p>
+
+      <p>To verify convergence via the cluster expansion criterion <a href="references.html#FV17">FV17</a>, one needs $|z|\,e^{a(\gamma)} \leq a(\gamma)$ for some constant $a(\gamma) > 0$. The function $ae^{-a}$ is maximised at $a = 1$, giving the sufficient condition $|z| \leq e^{-1}$. This is weaker than the true radius of convergence $|z| \leq 1$, but sufficient to guarantee absolute convergence of the cluster expansion in this region.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="quantum-circuit">
+      <h2>Quantum Circuit Application</h2>
+      <p>The cluster expansion can also be used to approximate probability amplitudes of quantum circuits. Consider a circuit on $n$ qubits with $m$ unitary gates $U_1, \ldots, U_m$. Define the shifted unitaries $\widetilde{U}_j := U_j - \mathbb{I}$. Using inclusion-exclusion <a href="references.html#MM24">MM24</a>,
+      $$\mathcal{A} := \langle 0^n | U_m \cdots U_1 | 0^n \rangle = \langle 0^n | \prod_{j=1}^m (\widetilde{U}_j + \mathbb{I}) | 0^n \rangle = \sum_{S \subseteq [m]} \langle 0^n | \prod_{s \in S} \widetilde{U}_s | 0^n \rangle.$$</p>
+
+      <p>For a fixed subset $S$, the gates in $S$ act on certain qubits; gates acting on disjoint sets of qubits form independent components. Let $\Gamma_S$ be the set of maximally connected components of the gates in $S$ (connected = sharing at least one qubit). Since each component $\gamma$ affects only its support qubits, the amplitude factorises:
+      $$\mathcal{A} = \sum_{S \subseteq [m]} \prod_{\gamma \in \Gamma_S} \langle 0^{|\gamma|} | \prod_{j \in \gamma} \widetilde{U}_j | 0^{|\gamma|} \rangle.$$
+      Identifying the polymer weight $w(\gamma) = \langle 0^{|\gamma|} | \prod_{j \in \gamma} \widetilde{U}_j | 0^{|\gamma|} \rangle$ gives the standard form partition function. When $\|U_j - \mathbb{I}\| \ll 1$ the weights are small and the cluster expansion converges, yielding an efficient approximation algorithm.</p>
+    </section>
+
+    <hr class="supp-rule">
+
+    <section id="local-hamiltonian">
+      <h2>Local Hamiltonian Application</h2>
+      <p>We now sketch how the same ideas apply to the partition function of a local Hamiltonian. For a $k$-local Hamiltonian $H(G) = \sum_{e \in E(G)} h(e)$ on an interaction graph $G$, the partition function is
+      $$\mathcal{Z}(G) = \mathrm{Tr}(e^{-\beta H(G)}).$$
+      Unlike the classical case, $e^{-\beta \sum h(e)} \neq \prod e^{-\beta h(e)}$ when the terms $h(e)$ do not commute, so a direct inclusion-exclusion argument does not apply. Instead, one uses the following lemma <a href="references.html#MM24">MM24</a>:</p>
+
+      <div class="thm-box">
+        <div class="thm-label">Lemma — Principle of inclusion–exclusion</div>
+        <p>Let $f$ be a function defined on subsets of a finite set $A$. Then
+        $$f(A) = \sum_{S \subseteq A} (-1)^{|S|} \sum_{T \subseteq S} (-1)^{|T|} f(T).$$</p>
+      </div>
+
+      <p>Identifying $A = E(G)$ and $f(T) = \mathrm{Tr}(e^{-\beta \sum_{e \in T} h(e)})$, the partition function becomes
+      $$\mathcal{Z}(G) = \sum_{S \subseteq E(G)} \prod_{\gamma \in \Gamma_S} \biggl[(-1)^{\|\gamma\|} \sum_{T \subseteq E(\gamma)} (-1)^{|T|} \mathrm{Tr}\Bigl(e^{-\beta \sum_{e \in T} h(e)}\Bigr)\biggr],$$
+      where $\Gamma_S$ is again the set of maximally connected edge-components of $S$. Defining the polymer weight
+      $$w(\gamma) = (-1)^{\|\gamma\|} \sum_{T \subseteq E(\gamma)} (-1)^{|T|} \mathrm{Tr}\Bigl(e^{-\beta \sum_{e \in T} h(e)}\Bigr),$$
+      one recovers the standard polymer model. For $G$ a bounded-degree graph of maximum degree $\Delta$, the cluster expansion of $\log \mathcal{Z}$ converges absolutely when $|\beta| \leq (e^4 \Delta)^{-1}$ <a href="references.html#MH21">MH21</a>. The weakly-interacting Hamiltonian results in this catalogue use a refinement of this bound that also accounts for the coupling constant $\lambda$.</p>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

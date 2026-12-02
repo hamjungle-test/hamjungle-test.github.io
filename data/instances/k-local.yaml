@@ -1,0 +1,706 @@
+schema_version: '2.0'
+hamiltonian_model: k-local
+instances:
+- schema_version: '2.0'
+  id: lh-klh-002
+  hamiltonian_model: k-local
+  name: The $O(\log n)$-local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - KSV02
+  conditions:
+  - $m = O\big(\text{poly}(n)\big)$
+  - Each $H_j$ acts on at most $O(\log n)$ of the $n$ qubits
+  techniques: []
+  extras:
+    reductions:
+      from: []
+      to:
+      - 5-local Hamiltonian
+      other: []
+  tags:
+  - log-local
+  - qma-complete
+  notes: The first QMA-completeness result for the Local Hamiltonian problem.
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-klh-003
+  hamiltonian_model: k-local
+  name: The 5-local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - KSV02
+  conditions:
+  - $m = O\big(\text{poly}(n)\big)$
+  - Each $H_j$ acts on at most 5 of the $n$ qubits
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - $O(\log n)$-local Hamiltonian
+      to:
+      - 5-local Hamiltonian on a spatially sparse lattice
+      - 3-local Hamiltonian
+      other: []
+  tags:
+  - 5-local
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-klh-001
+  hamiltonian_model: k-local
+  name: The 5-local Hamiltonian (spatially sparse)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - OT08
+  conditions:
+  - 5-local interactions
+  - A spatially sparse interaction graph
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - 5-local Hamiltonian on a generic graph
+      to:
+      - 2-local Hamiltonian on a spatially sparse graph
+      other: []
+  tags:
+  - 5-local
+  - sparse-graph
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-klh-004
+  hamiltonian_model: k-local
+  name: $k$-Local Hamiltonian with Exponential Spectral Gap
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMAEXP-complete
+    complexity_class: QMAEXP
+    result_type: complete
+  references:
+  - Amb14
+  conditions:
+  - Each $H_j$ acts on at most $k$ of the $n$ qubits
+  - The spectral gap is $\Omega(2^{-p(n)})$ for a polynomial $p$
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Clock Hamiltonian with exponentially many steps
+  extras: {}
+  tags:
+  - k-local
+  - exponential-gap
+  - qmaexp-complete
+  notes: The Local Hamiltonian problem with an exponentially small promise gap is QMAEXP-complete, contrasting with
+    the standard inverse-polynomial gap case (QMA-complete).
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-klh-005
+  hamiltonian_model: k-local
+  name: $k$-Local Hamiltonian (Constant Approximation)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: Classical P (constant approximation)
+    complexity_class: P
+    result_type: algorithm
+  references:
+  - LG24
+  conditions:
+  - Each $H_j$ acts on at most $k$ of the $n$ qubits
+  - $\|H_j\| \leq 1$
+  - Approximation to within a constant additive factor $\varepsilon \cdot n$
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Classical product-state optimisation
+  - Rounding and derandomization
+  extras: {}
+  tags:
+  - k-local
+  - constant-approximation
+  - classical
+  - tractable
+  notes: Le Gall 2024 gives a classical polynomial-time algorithm achieving a constant-factor approximation to the
+    ground state energy of local Hamiltonians.
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-klh-006
+  hamiltonian_model: k-local
+  name: Parameterized $k$-Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: W[1]-hard
+    complexity_class: W[1]
+    result_type: hard
+  references:
+  - BJLM22
+  conditions:
+  - Each $H_j$ acts on at most $k$ of the $n$ qubits
+  - 'Parameter: the number of terms $m$'
+  - Promise gap $\geq 1/\text{poly}(n)$
+  techniques:
+  - Parameterized reduction from $k$-Clique
+  extras: {}
+  tags:
+  - k-local
+  - parameterized
+  - w1-hard
+  notes: W[1]-hard when parameterized by the number of terms, ruling out fixed-parameter tractable algorithms (under
+    FPT ≠ W[1]).
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: glh-klh-001
+  hamiltonian_model: k-local
+  name: The 5-local Hamiltonian (BQP-hard)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-local-hamiltonian
+  result:
+    statement: BQP-hard
+    complexity_class: BQP
+    result_type: hard
+  references:
+  - GLG23
+  conditions:
+  - A (semi-classical) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$
+  - $\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$
+  - $a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$
+  - $m = O\big(\text{poly}(n)\big)$
+  techniques: []
+  extras: {}
+  tags:
+  - 5-local
+  - guided
+  - bqp-hard
+  notes: First BQP-hardness result for the guided local Hamiltonian problem.
+  problem_label: Guided Local Hamiltonian
+- schema_version: '2.0'
+  id: glh-klh-002
+  hamiltonian_model: k-local
+  name: The 5-local Hamiltonian (structured guiding states)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-local-hamiltonian
+  result:
+    statement: BQP-complete
+    complexity_class: BQP
+    result_type: complete
+  references:
+  - WLEB25
+  conditions:
+  - A (weight-$k$, matrix product, Gaussian, Fendley) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$
+  - $\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$
+  - $a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$
+  - $m = O\big(\text{poly}(n)\big)$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - Arbitrary BQP circuits
+      to:
+      - 2-local Hamiltonian (guided) problem
+      other: []
+  tags:
+  - 5-local
+  - guided
+  - bqp-complete
+  - mps-guiding-state
+  notes: ''
+  problem_label: Guided Local Hamiltonian
+- schema_version: '2.0'
+  id: glh-klh-003
+  hamiltonian_model: k-local
+  name: $k$-local Hamiltonian (constant-depth guiding state)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-local-hamiltonian
+  result:
+    statement: P
+    complexity_class: P
+    result_type: membership
+  references:
+  - Wai25
+  conditions:
+  - A guiding state prepared in constant depth
+  - A guiding state with constant overlap
+  - A constant precision promise gap
+  - A constant spectral gap in the Hamiltonian
+  techniques:
+  - Cluster expansion
+  extras: {}
+  tags:
+  - k-local
+  - guided
+  - tractable
+  - p
+  - constant-depth
+  notes: ''
+  problem_label: Guided Local Hamiltonian
+- schema_version: '2.0'
+  id: glh-klh-004
+  hamiltonian_model: k-local
+  name: $k$-local Hamiltonian (semi-classical guiding state)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-local-hamiltonian
+  result:
+    statement: BPP
+    complexity_class: BPP
+    result_type: membership
+  references:
+  - GLG23
+  conditions:
+  - A (semi-classical) guiding state with constant overlap
+  - A constant precision promise gap
+  techniques:
+  - Cluster expansion
+  extras: {}
+  tags:
+  - k-local
+  - guided
+  - tractable
+  - bpp
+  - semi-classical
+  notes: ''
+  problem_label: Guided Local Hamiltonian
+- schema_version: '2.0'
+  id: eslh-klh-001
+  hamiltonian_model: k-local
+  name: Excited State $k$-Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: excited-state-local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - JGL10
+  conditions:
+  - Each $H_j$ acts on at most $k$ of the $n$ qubits
+  - The eigenstate index $c$ is a constant
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Clock Hamiltonian construction
+  - Perturbative reduction
+  extras: {}
+  tags:
+  - k-local
+  - excited-state
+  - qma-complete
+  notes: Jordan–Gosset–Love 2010, Section VIII. Deciding whether the $c$-th excited state energy of a $k$-local
+    Hamiltonian is below $a$ or above $b$ is QMA-complete for any constant $c \geq 0$.
+  problem_label: Excited State Local Hamiltonian
+- schema_version: '2.0'
+  id: ulh-klh-001
+  hamiltonian_model: k-local
+  name: Unique $k$-Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: unique-local-hamiltonian
+  result:
+    statement: UQMA-complete
+    complexity_class: UQMA
+    result_type: complete
+  references:
+  - Amb14
+  conditions:
+  - Each $H_j$ acts on at most $k$ of the $n$ qubits
+  - The ground state is unique (non-degenerate)
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Perturbative uniqueness gadget
+  extras:
+    reductions:
+      from:
+      - Arbitrary UQMA circuits
+      to: []
+      other: []
+  tags:
+  - k-local
+  - unique-ground-state
+  - uqma-complete
+  notes: Ambainis 2014. The Unique Local Hamiltonian problem (ground state promised to be unique) is UQMA-complete.
+  problem_label: Unique Local Hamiltonian
+- schema_version: '2.0'
+  id: gblh-klh-001
+  hamiltonian_model: k-local
+  name: Guidable $k$-Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guidable-local-hamiltonian
+  result:
+    statement: BQP
+    complexity_class: BQP
+    result_type: membership
+  references:
+  - WFC24
+  conditions:
+  - Each $H_j$ acts on at most $k$ of the $n$ qubits
+  - A classical description of a guiding state $|\xi\rangle$ with $|\langle \xi | \phi_0 \rangle|^2 \geq 1/\text{poly}(n)$
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Quantum phase estimation with guiding state
+  extras: {}
+  tags:
+  - k-local
+  - guidable
+  - bqp
+  notes: Weggemans–Folkertsma–Cade 2024. The Guidable Local Hamiltonian problem (GLHP) — given a classically-described
+    guiding state with polynomial overlap — is in BQP.
+  problem_label: Guidable Local Hamiltonian
+- schema_version: '2.0'
+  id: gblh-klh-002
+  hamiltonian_model: k-local
+  name: Guidable $k$-Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guidable-local-hamiltonian
+  result:
+    statement: QCMA-hard
+    complexity_class: QCMA
+    result_type: hard
+  references:
+  - WFC24
+  conditions:
+  - Each $H_j$ acts on at most $k$ of the $n$ qubits
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Classical description of quantum state
+  - Hardness of verifying guiding states
+  extras:
+    reductions:
+      from:
+      - Arbitrary QCMA circuits
+      to: []
+      other: []
+  tags:
+  - k-local
+  - guidable
+  - qcma-hard
+  notes: Weggemans–Folkertsma–Cade 2024. The Guidable Local Hamiltonian problem is QCMA-hard, placing it between
+    QCMA-hard and BQP.
+  problem_label: Guidable Local Hamiltonian
+- schema_version: '2.0'
+  id: pfp-klh-001
+  hamiltonian_model: k-local
+  name: General $k$-local Hamiltonian
+  equation: $\displaystyle\sum_{e\in E} H_e$
+  problem: partition-function
+  result:
+    statement: FPTAS
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - MM24
+  conditions:
+  - $k$-local interactions, $\|H_e\| \leq 1$
+  - The interaction (hyper)graph $G = (V,E)$ has maximum degree $\Delta$
+  - $\beta \in \mathbb{C}$, $\beta \leq 1 / (e^4 \Delta \binom{k}{2})$
+  techniques:
+  - Cluster expansion
+  extras: {}
+  tags:
+  - k-local
+  - partition-function
+  - fptas
+  - cluster-expansion
+  notes: ''
+  problem_label: Partition Function
+- schema_version: '2.0'
+  id: pfp-klh-101
+  hamiltonian_model: k-local
+  name: Stable quantum perturbation of a classical spin system
+  equation: $H_{\Phi} + \lambda H_{\Psi}$
+  problem: partition-function
+  result:
+    statement: FPTAS
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - HM23
+  conditions:
+  - $H_{\Phi}$ is diagonal in a basis indexed by a classical spin system
+  - $H_{\Psi}$ is local
+  - $|\lambda|$ is small and $|\lambda| \leq \lambda^{\star}$
+  - Stable quantum perturbation; $G = (V,E)$ is a finite induced subgraph of $\mathbb{Z}^\nu$
+  - $\beta \geq \beta^{\star}$
+  techniques:
+  - Cluster expansion
+  extras: {}
+  tags:
+  - k-local
+  - partition-function
+  - fptas
+  - perturbation-theory
+  - low-temperature
+  notes: ''
+  problem_label: Partition Function
+- schema_version: '2.0'
+  id: sslh-klh-002
+  hamiltonian_model: k-local
+  name: The 6-local Hamiltonian with a Succinct Ground State
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: succinct-state-local-hamiltonian
+  result:
+    statement: MA-complete
+    complexity_class: MA
+    result_type: complete
+  references:
+  - Jia25
+  conditions:
+  - Each $H_j$ acts on at most $6$ of the $n$ qubits
+  - The ground state has amplitudes exactly expressible in a polynomial number of bits
+  - $m = O\big(\text{poly}(n)\big)$
+  techniques:
+  - Circuit-to-Hamiltonian construction
+  - Fixed-node Hamiltonian mapping
+  extras:
+    reductions:
+      from:
+      - Arbitrary MA circuits
+      to: []
+      other: []
+  tags:
+  - 6-local
+  - succinct-state
+  - ma-complete
+  notes: ''
+  problem_label: Succinct State LH
+- schema_version: '2.0'
+  id: hl-klh-001
+  hamiltonian_model: k-local
+  name: Hamiltonian Learning from Gibbs States at Any Temperature
+  equation: $\displaystyle\sum_{a=1}^m \lambda_a E_a$
+  problem: hamiltonian-learning
+  result:
+    statement: Polynomial time
+    complexity_class: P
+    result_type: algorithm
+  references:
+  - BLMT23
+  conditions:
+  - Terms $E_a$ are known distinct non-identity Pauli operators on at most $k$ qubits
+  - Coefficients $\lambda_a \in [-1,1]$
+  - Access to polynomially many copies of $\rho = e^{-\beta H}/\mathrm{Tr}(e^{-\beta H})$ at known $\beta > \beta_c$
+  - Desired precision $\varepsilon > 0$
+  techniques: []
+  extras: {}
+  tags:
+  - k-local
+  - hamiltonian-learning
+  - gibbs-state
+  - polynomial-time
+  notes: ''
+  problem_label: Hamiltonian Learning
+- schema_version: '2.0'
+  id: hl-klh-002
+  hamiltonian_model: k-local
+  name: Low-Intersection Hamiltonian Learning
+  equation: $\displaystyle\sum_{a=1}^M \lambda_a E_a$
+  problem: hamiltonian-learning
+  result:
+    statement: Sample-efficient algorithm
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - HKT23
+  conditions:
+  - $H$ is a low-intersection Hamiltonian on $N$ qubits
+  - Inverse temperature $\beta < \beta_c$ (a constant; high temperature)
+  - Access to copies of $\rho = e^{-\beta H}/\mathrm{Tr}(e^{-\beta H})$
+  - Desired $\ell^\infty$-norm error $\varepsilon$; failure probability at most $\delta$
+  techniques: []
+  extras: {}
+  tags:
+  - k-local
+  - hamiltonian-learning
+  - gibbs-state
+  - high-temperature
+  notes: Sample complexity $\Theta\bigl((1/(\beta^2\varepsilon^2))\cdot\log(N/\delta)\bigr)$; time complexity $\Theta\bigl(N\cdot(1/(\beta^2\varepsilon^2))\cdot\log(N/\delta)\bigr)$.
+  problem_label: Hamiltonian Learning
+- schema_version: '2.0'
+  id: eo-klh-ti-001
+  hamiltonian_model: k-local
+  name: General local Hamiltonian (Translation-Invariant)
+  equation: $\displaystyle\sum_{X\subset \Gamma} h_X$
+  problem: equilibrium-observable-ti
+  result:
+    statement: Decidable
+    complexity_class: null
+    result_type: decidable
+  references:
+  - FFS24
+  conditions:
+  - Local dimension $d$, local Hamiltonian term $h$ with rational coefficients
+  - Local observable $O$ with rational coefficients; rational threshold $a$
+  - Temperature $\beta \in [0, +\infty]$
+  - 'Promise: either $\langle O \rangle_{\min,\text{TI},\beta} > a$ or $\langle O \rangle_{\max,\text{TI},\beta}
+    < a$'
+  techniques: []
+  extras: {}
+  tags:
+  - k-local
+  - translation-invariant
+  - decidable
+  - equilibrium
+  notes: ''
+  problem_label: Equilibrium Observable (TI)
+- schema_version: '2.0'
+  id: plh-klh-001
+  hamiltonian_model: k-local
+  name: General $k$-local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: pinned-local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - NHES20
+  conditions:
+  - Each $H_j$ acts on at most $k$ of the $n$ qubits
+  - $p$ qubits are pinned in state $|\phi\rangle$ with $p = \text{poly}(n)$
+  - $m = O(\text{poly}(n))$
+  techniques: []
+  extras: {}
+  tags:
+  - k-local
+  - pinned
+  - qma-complete
+  notes: ''
+  problem_label: Pinned LH
+- schema_version: '2.0'
+  id: plh-klh-002
+  hamiltonian_model: k-local
+  name: Pinned Local Permutation Hamiltonian
+  equation: $H'' = \sum_{j=1}^M P_j$
+  problem: pinned-local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - NHES20
+  conditions:
+  - Each $P_j$ acts on at most $5$ of the $n$ qubits
+  - The entries are $0/1$ and each $P_j$ is a permutation matrix
+  techniques: []
+  extras: {}
+  tags:
+  - 5-local
+  - permutation-matrix
+  - pinned
+  - qma-complete
+  notes: ''
+  problem_label: Pinned Permutation LH
+- schema_version: '2.0'
+  id: gsc-klh-001
+  hamiltonian_model: k-local
+  name: General $k$-local Hamiltonian (GSCON)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: ground-state-connectivity
+  result:
+    statement: QCMA-complete
+    complexity_class: QCMA
+    result_type: complete
+  references:
+  - NHES20
+  conditions:
+  - Each $H_j$ acts on at most $k$ of the $n$ qubits
+  - Real thresholds $\eta_1 < \eta_2, \eta_3 < \eta_4$ and $\Delta$ with $\eta_2 - \eta_1 \geq \Delta$, $\eta_4
+    - \eta_3 \geq \Delta$
+  - Poly-size circuits $U_\psi, U_\phi$ prepare $|\psi\rangle, |\phi\rangle$ with $\langle\psi|H|\psi\rangle, \langle\phi|H|\phi\rangle
+    \leq \eta_1$
+  - Sequence of $l$-local unitaries of length at most $m$
+  techniques: []
+  extras: {}
+  tags:
+  - k-local
+  - gscon
+  - qcma-complete
+  notes: ''
+  problem_label: Ground State Connectivity
+- schema_version: '2.0'
+  id: gbpe-klh-001
+  hamiltonian_model: k-local
+  name: Guided Berry Phase Estimation for 5-local Hamiltonians
+  equation: $\{H(s)\}_{s \in [0,1]}, \quad H(s) = \displaystyle\sum_j H_j(s)$
+  problem: guided-berry-phase-estimation
+  result:
+    statement: BQP-complete
+    complexity_class: BQP
+    result_type: complete
+  references:
+  - HSK25
+  conditions:
+  - Each $H_j(s)$ acts on at most $5$ of the $n$ qubits
+  - $\|H_j(s)\| \leq \text{poly}(n)$ for all $s$
+  - Family is continuously parameterised with $H(0) = H(1)$, non-degenerate ground state, and inverse-polynomial
+    spectral gap
+  - Guiding state $|\xi\rangle$ provided with inverse-polynomial overlap with the ground state of $H(0)$
+  techniques:
+  - Feynman-Kitaev circuit-to-Hamiltonian construction
+  - Second-order perturbation theory
+  - New quantum algorithm using two adiabatic evolutions
+  extras:
+    reductions:
+      from:
+      - Arbitrary BQP circuits
+      to:
+      - 2-local Guided Berry Phase Estimation on square/triangular lattice
+      other: []
+  tags:
+  - k-local
+  - 5-local
+  - berry-phase
+  - bqp-complete
+  - guided
+  notes: ''
+  problem_label: Guided Berry Phase Estimation
+- schema_version: '2.0'
+  id: bpe-klh-001
+  hamiltonian_model: k-local
+  name: Berry Phase Estimation for 5-local Hamiltonians (with energy threshold)
+  equation: $\{H(s)\}_{s \in [0,1]}, \quad H(s) = \displaystyle\sum_j H_j(s)$
+  problem: berry-phase-estimation
+  result:
+    statement: UQMA ∩ co-UQMA-complete
+    complexity_class: UQMA
+    result_type: complete
+  references:
+  - HSK25
+  conditions:
+  - Each $H_j(s)$ acts on at most $5$ of the $n$ qubits
+  - $\|H_j(s)\| \leq \text{poly}(n)$ for all $s$
+  - Family is continuously parameterised with $H(0) = H(1)$, non-degenerate ground state, and inverse-polynomial
+    spectral gap
+  - Energy threshold $E_{\rm th}$ separating ground and first excited-state energies of $H(0)$ by $\geq 1/\text{poly}(n)$
+    (no guiding state given)
+  techniques:
+  - Feynman-Kitaev circuit-to-Hamiltonian construction
+  - dUQMA (doubly Unique QMA) class equivalence
+  extras:
+    reductions:
+      from:
+      - Arbitrary UQMA circuits
+      to: []
+      other: []
+  tags:
+  - k-local
+  - 5-local
+  - berry-phase
+  - uqma-complete
+  notes: ''
+  problem_label: Berry Phase Estimation

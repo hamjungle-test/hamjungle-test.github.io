@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>{{ model.long_name|inline }}</h1>
+    <p class="subtitle">{{ model.description|inline }}</p>
+    <div class="model-equation">{{ model.equation|inline }}</div>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ul>
+      {% for group in groups %}
+      <li><a href="#{{ group.id }}">{{ group.label|inline }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% for group in groups %}
+  <section class="problem-group" id="{{ group.id }}">
+    <div class="problem-group-header">
+      <h2>{{ group.label|inline }}</h2>
+      <span class="problem-group-count">{{ group.instances|length }} result{{ 's' if group.instances|length != 1 else '' }}</span>
+    </div>
+    {% for instance in group.instances %}
+      {% include 'instance.html' %}
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

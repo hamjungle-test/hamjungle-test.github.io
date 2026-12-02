@@ -1,0 +1,629 @@
+schema_version: '2.0'
+hamiltonian_model: 2-local-pauli
+instances:
+- schema_version: '2.0'
+  id: eps-2lh-001
+  hamiltonian_model: 2-local-pauli
+  name: The 2-local Hamiltonian
+  equation: $\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$
+  problem: extremal-product-state
+  result:
+    statement: NP-complete
+    complexity_class: NP
+    result_type: complete
+  references:
+  - KPT+24
+  conditions:
+  - 2-local interactions
+  - $G = (V,E)$ representing an interaction graph
+  - Constant magnitude interaction strengths
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - $\text{Max-Cut}^L_W(G)$
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - product-state
+  - np-complete
+  notes: ''
+  problem_label: Extremal Product State
+- schema_version: '2.0'
+  id: lh-2lh-004
+  hamiltonian_model: 2-local-pauli
+  name: The 2-local Hamiltonian
+  equation: $\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - OT08
+  conditions:
+  - 2-local interactions
+  - $G = (V,E)$ representing a spatially sparse graph
+  techniques:
+  - 3-to-2 local gadget
+  extras:
+    reductions:
+      from:
+      - 5-local Hamiltonian on a spatially sparse graph
+      to:
+      - 2-local Hamiltonian on planar graph
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - sparse-graph
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-2lh-005
+  hamiltonian_model: 2-local-pauli
+  name: The 2-local Hamiltonian (planar)
+  equation: $\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - OT08
+  conditions:
+  - 2-local interactions
+  - $G = (V,E)$ represents a planar graph
+  - Pauli degree $\leq 3$
+  techniques:
+  - Subdivision gadget
+  - Fork gadget
+  - Cross gadget
+  extras:
+    reductions:
+      from:
+      - 2-local Hamiltonian on a spatially sparse graph
+      to:
+      - 2-local Hamiltonian on 2D square lattice
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - planar-graph
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-2lh-006
+  hamiltonian_model: 2-local-pauli
+  name: The 2-local Hamiltonian (2D square lattice)
+  equation: $\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - OT08
+  conditions:
+  - 2-local interactions
+  - $\Lambda = (V,E)$ represents a 2D square lattice
+  - Pauli degree $\leq 3$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - 2-local Hamiltonian on planar graph via embedding on a square lattice of sufficient granularity
+      to:
+      - Heisenberg Hamiltonian with external field on spatially sparse graph
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - 2d-square-lattice
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-2lh-007
+  hamiltonian_model: 2-local-pauli
+  name: The 2-local Real Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - BL08
+  conditions:
+  - 2-local interactions
+  - Real coefficients and matrix elements
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - 2-local Hamiltonian
+      to:
+      - An instance of the $(xz/xz)$-Hamiltonian on some interaction graph
+      - An instance of the $([xz]^*/xz)$-Hamiltonian on some interaction graph
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - real-coefficients
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-2lh-016
+  hamiltonian_model: 2-local-pauli
+  name: 2D Local Hamiltonian with Area-Law Ground State
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - Hua20
+  conditions:
+  - Each $H_j$ is 2-local on $n$ qubits arranged on a 2D lattice
+  - The ground state satisfies an area law for entanglement entropy
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - Area-law Hamiltonians as witnesses
+  extras: {}
+  tags:
+  - 2-local
+  - 2d-lattice
+  - area-law
+  - qma-complete
+  notes: QMA-complete even when the ground state satisfies an area law, ruling out area-law assumptions as a path
+    to tractability in 2D.
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: lh-2lh-015
+  hamiltonian_model: 2-local-pauli
+  name: The 2-local Hamiltonian
+  equation: $\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$
+  problem: local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - KKR05
+  conditions:
+  - 2-local interactions
+  - $G = (V,E)$ representing an interaction graph
+  techniques:
+  - 3-to-2 local gadget
+  extras:
+    reductions:
+      from:
+      - 3-local Hamiltonian
+      to:
+      - 2-local Hamiltonian on a spatially sparse lattice
+      - 2-local real Hamiltonians
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - qma-complete
+  notes: ''
+  problem_label: Local Hamiltonian
+- schema_version: '2.0'
+  id: glh-2lh-001
+  hamiltonian_model: 2-local-pauli
+  name: The 2-local Hamiltonian (semi-classical guiding state)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-local-hamiltonian
+  result:
+    statement: BQP-complete
+    complexity_class: BQP
+    result_type: complete
+  references:
+  - GHLM22
+  conditions:
+  - A (semi-classical) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$
+  - $\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$
+  - $a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$
+  - $m = O\big(\text{poly}(n)\big)$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - 5-local Hamiltonian (guided) problem
+      to:
+      - 2-local Hamiltonians such as the $(xy/.)$ and Heisenberg Hamiltonians
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - guided
+  - bqp-complete
+  notes: ''
+  problem_label: Guided Local Hamiltonian
+- schema_version: '2.0'
+  id: glh-2lh-002
+  hamiltonian_model: 2-local-pauli
+  name: The 2-local Hamiltonian (structured guiding states)
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: guided-local-hamiltonian
+  result:
+    statement: BQP-complete
+    complexity_class: BQP
+    result_type: complete
+  references:
+  - WLEB25
+  conditions:
+  - A (weight-$k$, matrix product, Gaussian, Fendley) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$
+  - $\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$
+  - $a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$
+  - $m = O\big(\text{poly}(n)\big)$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - 5-local Hamiltonian (guided) problem
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - guided
+  - bqp-complete
+  - mps-guiding-state
+  notes: Extends BQP-completeness of GLH to weight-$k$, MPS, Gaussian, and Fendley guiding states.
+  problem_label: Guided Local Hamiltonian
+- schema_version: '2.0'
+  id: qsat-2lh-001
+  hamiltonian_model: 2-local-pauli
+  name: Quantum 2-SAT
+  equation: $\displaystyle\sum_{j=1}^m \Pi_j$
+  problem: quantum-satisfiability
+  result:
+    statement: P
+    complexity_class: P
+    result_type: membership
+  references:
+  - Bra06
+  conditions:
+  - Each $\Pi_j$ is a 2-local projector on $n$ qubits
+  - 'Frustration-free: determine if the ground state energy is 0'
+  techniques:
+  - Frustration-free structure
+  - Polynomial-time algorithm via matrix product states
+  extras: {}
+  tags:
+  - 2-local
+  - quantum-sat
+  - tractable
+  - p
+  notes: Bravyi 2006 gives a polynomial-time classical algorithm for Quantum 2-SAT (deciding if a 2-local Hamiltonian
+    is frustration-free). The quantum analogue of classical 2-SAT, which is also in P.
+  problem_label: Quantum Satisfiability
+- schema_version: '2.0'
+  id: clh-2lh-001
+  hamiltonian_model: 2-local-pauli
+  name: $(2,d)$ Commuting Hamiltonian
+  equation: $H=\displaystyle\sum_{j=1}^{m} h_{j}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - BV03
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - Each $h_j$ is 2-local acting on qudits of dimension $d$
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - $C^*$-algebra
+  extras:
+    reductions:
+      from:
+      - Common eigenspace problem
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - commuting
+  - qudit
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-2lh-002
+  hamiltonian_model: 2-local-pauli
+  name: $(3,2)$ Commuting Hamiltonian
+  equation: $H=\displaystyle\sum_{j=1}^{m} h_{j}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - AE11
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - Each $h_j$ is 3-local on qubits
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - 3-local
+  - commuting
+  - qubit
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-2lh-003
+  hamiltonian_model: 2-local-pauli
+  name: $(3,3)$ Commuting Hamiltonian (planar)
+  equation: $H=\displaystyle\sum_{j=1}^{m} h_{j}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - AE11
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - Each $h_j$ is 3-local on qutrits ($d=3$)
+  - The interaction graph is a (nearly Euclidean) planar graph
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - 3-local
+  - commuting
+  - qudit
+  - planar-graph
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-2lh-101
+  hamiltonian_model: 2-local-pauli
+  name: $(4,2)$ Commuting Hamiltonian (square lattice)
+  equation: $H=\displaystyle\sum_{p\in\mathcal{P}_B} h_{p} + \displaystyle\sum_{q\in\mathcal{P}_W} h_{q}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - Sch11
+  conditions:
+  - $[h_p, h_q] = 0$ for all $p,q$
+  - Each term is 4-local acting over the plaquettes of a square lattice
+  - Each term acts on qubits; checkerboard pattern
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - 4-local
+  - commuting
+  - qubit
+  - square-lattice
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-2lh-005
+  hamiltonian_model: 2-local-pauli
+  name: $(k,2)^*$ Commuting Hamiltonian (2D polygonal complex)
+  equation: $H=\displaystyle\sum_{s} h_{s} + \displaystyle\sum_{p} h_{p}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - AKV18
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - The interaction graph is a 2D polygonal complex $\mathcal{K}$
+  - The complex is quasi-Euclidean
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - k-local
+  - commuting
+  - qubit
+  - 2d-complex
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-2lh-102
+  hamiltonian_model: 2-local-pauli
+  name: $(4,3)$ Commuting Hamiltonian (square lattice)
+  equation: $H=\displaystyle\sum_{p\in\mathcal{P}_B} h_{p} + \displaystyle\sum_{q\in\mathcal{P}_W} h_{q}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - IJ23
+  conditions:
+  - $[h_p, h_q] = 0$ for all $p,q$
+  - Terms are 4-local over plaquettes of a square lattice on qutrits ($d=3$)
+  - Checkerboard pattern
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - 4-local
+  - commuting
+  - qudit
+  - square-lattice
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-2lh-004
+  hamiltonian_model: 2-local-pauli
+  name: $(k\geq 2, d \geq 2)$ Commuting Hamiltonian (Approximate)
+  equation: $H=\displaystyle\sum_{j=1}^{m} h_{j}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP-hard
+    complexity_class: NP
+    result_type: hard
+  references:
+  - AE13
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - Approximate within a factor $\gamma(\epsilon) = 2dk\epsilon < 1/3$
+  - The interaction graph is a bipartite $\epsilon$ locally-expanding graph
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - k-local
+  - commuting
+  - qudit
+  - np-hard
+  - approximation
+  notes: ''
+  problem_label: Approximate Commuting LH
+- schema_version: '2.0'
+  id: pf-2lh-001
+  hamiltonian_model: 2-local-pauli
+  name: General 2-local Hamiltonian
+  equation: $\displaystyle\sum_{e\in E} H_e$
+  problem: partition-function
+  result:
+    statement: FPTAS
+    complexity_class: null
+    result_type: algorithm
+  references:
+  - MH20
+  conditions:
+  - 2-local interactions, $\|H_e\| \leq 1$
+  - The interaction graph $G = (V,E)$ has maximum degree $\Delta$
+  - $\beta \in \mathbb{C}$, $\beta \leq 1/(e^4\Delta)$
+  techniques:
+  - Cluster expansion
+  extras: {}
+  tags:
+  - 2-local
+  - pauli
+  - partition-function
+  - fptas
+  - cluster-expansion
+  notes: ''
+  problem_label: Partition Function
+- schema_version: '2.0'
+  id: egs-2lh-001
+  hamiltonian_model: 2-local-pauli
+  name: The 2-local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: extremal-gaussian-state
+  result:
+    statement: NP-complete
+    complexity_class: NP
+    result_type: complete
+  references:
+  - WLEB25
+  conditions:
+  - 2-local interactions
+  - $m = O(\text{poly}(n))$
+  techniques: []
+  extras:
+    reductions:
+      from:
+      - NP-complete instance of Ising model Hamiltonian
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - gaussian-state
+  - np-complete
+  notes: ''
+  problem_label: Extremal Gaussian State
+- schema_version: '2.0'
+  id: sleslh-2lh-001
+  hamiltonian_model: 2-local-pauli
+  name: The 2-Local Hamiltonian with a Succinct Low-Energy State
+  equation: $\displaystyle\sum_{j=1}^m H_j$
+  problem: succinct-low-energy-state-local-hamiltonian
+  result:
+    statement: MA-hard
+    complexity_class: MA
+    result_type: hard
+  references:
+  - WL25
+  conditions:
+  - Each $H_j$ acts on at most $2$ of the $n$ qubits
+  - $m = O\big(\text{poly}(n)\big)$
+  - The YES case promises a succinct low-energy state (not necessarily the ground state) with amplitudes exactly
+    expressible in a polynomial number of bits
+  techniques:
+  - Circuit-to-Hamiltonian construction (regular-interval structured)
+  - Direct 2-local circuit-to-Hamiltonian reduction
+  extras:
+    reductions:
+      from:
+      - Arbitrary MA circuits
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - succinct-state
+  - ma-hard
+  notes: ''
+  problem_label: Succinct Low-Energy State LH
+- schema_version: '2.0'
+  id: gbpe-2lh-001
+  hamiltonian_model: 2-local-pauli
+  name: Guided Berry Phase Estimation for 2-local Qubit Hamiltonians
+  equation: $\{H(s)\}_{s \in [0,1]}, \quad H(s) = \displaystyle\sum_j H_j(s)$
+  problem: guided-berry-phase-estimation
+  result:
+    statement: BQP-complete
+    complexity_class: BQP
+    result_type: complete
+  references:
+  - Wai26
+  conditions:
+  - Each $H_j(s)$ acts on at most $2$ of the $n$ qubits
+  - Family is $C^2$ with $H(0) = H(1)$, non-degenerate ground state, and inverse-polynomial spectral gap
+  - Guiding state $|\xi\rangle$ provided with overlap $|\langle\phi_0(0)|\xi\rangle|^2 \geq \delta_0 \in [1/\text{poly}(n),
+    1-1/\text{poly}(n)]$
+  - Extends to 2D square and triangular lattice geometries and to weighted Heisenberg interactions
+  techniques:
+  - Schrieffer-Wolff transformation (extended to parameterised families)
+  - Perturbative gadget reductions
+  - Berry phase simulation theorem
+  extras:
+    reductions:
+      from:
+      - 5-local Guided Berry Phase Estimation
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - pauli
+  - berry-phase
+  - bqp-complete
+  - guided
+  - lattice
+  notes: ''
+  problem_label: Guided Berry Phase Estimation

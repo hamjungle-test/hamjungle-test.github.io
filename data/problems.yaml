@@ -1,0 +1,850 @@
+schema_version: '2.0'
+problems:
+- id: local-hamiltonian
+  long_name: Local Hamiltonian (LH)
+  abbrev: lh
+  category: decision
+  parent_problem: null
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms
+    $\{h_j\}$ which each act non-trivially on at most $k$ qubits and have operator norm $\| h_j \| = O(\text{poly}(n))$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether $H$ has an eigenvalue at most $a$ (the yes case) or all eigenvalues are at least
+    $b$ (the no case), given the promise that one of the two cases holds.
+  expected_complexity: QMA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: 'Given a $k$-local Hamiltonian $H$ and thresholds $a < b$ with $b - a \geq 1/\text{poly}(n)$: is the
+    ground state energy $\lambda_{\min}(H) \leq a$, or is $\lambda_{\min}(H) \geq b$?'
+  display_order: 0
+- id: local-stoquastic-hamiltonian
+  long_name: Local Stoquastic Hamiltonian
+  abbrev: slh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms
+    $\{h_j\}$ which each act non-trivially on at most $k$ qubits, are stoquastic (in the computational basis) and
+    have operator norm $\| h_j \| = O(\text{poly}(n))$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether $H$ has an eigenvalue at most $a$ (the yes case) or all eigenvalues are at least
+    $b$ (the no case), given the promise that one of the two cases holds.
+  expected_complexity: StoqMA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+- id: local-commuting-hamiltonian
+  long_name: Commuting Local Hamiltonian (CLH)
+  abbrev: clh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms
+    $\{h_j\}$ which each act non-trivially on at most $k$ qubits, commute with each other, i.e., $[h_j, h_{j'}]
+    = 0$ for all $j, j'$, and have operator norm $\| h_j \| = O(\text{poly}(n))$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether $H$ has an eigenvalue at most $a$ (the yes case) or all eigenvalues are at least
+    $b$ (the no case), given the promise that one of the two cases holds.
+  expected_complexity: NP
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: 'LH problem where all local terms commute: $[h_j, h_{j''}] = 0$ for all $j, j''$.'
+  display_order: 8
+- id: local-commuting-hamiltonian-approx
+  long_name: Approximate CLH
+  abbrev: clha
+  category: approximation
+  parent_problem: local-commuting-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms
+    $\{h_j\}$ which each act non-trivially on at most $k$ qubits, commute with each other, i.e., $[h_j, h_{j'}]
+    = 0$ for all $j, j'$, and have operator norm $\| h_j \| = O(\text{poly}(n))$.
+  - An approximation factor $\gamma(\epsilon)$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether the ground state energy of $H$ is at most $a$ or at least $b$, within an approximation
+    factor $\gamma(\epsilon)$, given the promise that one of the two cases holds.
+  expected_complexity: NP-hard
+  has_reductions: false
+  extra_fields: []
+  summary: Approximate the ground state energy of a commuting local Hamiltonian to within a multiplicative factor.
+  display_order: 9
+- id: gauss-local-hamiltonian
+  long_name: Gauss Local Hamiltonian
+  abbrev: gauss
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms
+    $\{h_j\}$ which each act non-trivially on at most $k$ qubits and have operator norm $\| h_j \| = O(\text{poly}(n))$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether there exists a Gaussian state $\varphi$ such that $\tr(\varphi H) \leq a$ (the
+    yes case) or $\tr(\varphi H) \geq b$ for all Gaussian states $\varphi$ (the no case), given the promise that
+    one of the two cases holds.
+  expected_complexity: null
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+- id: partition-function
+  long_name: Partition Function
+  abbrev: pf
+  category: counting
+  parent_problem: null
+  instance_description:
+  - A local Hamiltonian $H_G = \sum_{v \in V}\phi_v + \sum_{e \in E}\phi_e$ on $n$ qubits, comprised of local terms
+    $\phi_v$ and $\phi_e$, defined via the multihypergraph $G=(V,E)$, with operator norms $\| \phi_v \|, \| \phi_e
+    \| \leq 1$.
+  - An inverse temperature $\beta>0$.
+  - An error parameter $\epsilon>0$.
+  problem_statement: Output a complex number $z$ such that $|z - Z_G(\beta,\lambda)| \leq \epsilon Z_G(\beta,\lambda)$.
+  expected_complexity: null
+  has_reductions: false
+  extra_fields: []
+  summary: Compute (or approximate) $Z(\beta) = \mathrm{Tr}(e^{-\beta H})$ to within a specified additive or multiplicative
+    error.
+  display_order: 14
+- id: approximate-sampling
+  long_name: Approximate Sampling
+  abbrev: as
+  category: sampling
+  parent_problem: null
+  instance_description:
+  - A local Hamiltonian $H_G = \sum_{v \in V}\phi_v + \sum_{e \in E}\phi_e$ on $n$ qubits, comprised of local terms
+    $\phi_v$ and $\phi_e$, defined via the multihypergraph $G=(V,E)$, with operator norms $\| \phi_v \|, \| \phi_e
+    \| \leq 1$.
+  - An inverse temperature $\beta>0$.
+  - An error parameter $\epsilon>0$.
+  problem_statement: Draw a sample, over the classical spin space $\{0,1\}^n$, from a distribution $\hat{\mu}$ such
+    that $\| \hat{\mu}-\mu_{\rho_G(\beta,\lambda)} \|_{\text{TV}} \leq \epsilon$.
+  expected_complexity: null
+  has_reductions: false
+  extra_fields: []
+  summary: Sample from a distribution $\epsilon$-close in total variation distance to the Gibbs state $\rho_\beta
+    = e^{-\beta H}/Z(\beta)$.
+  display_order: 15
+- id: quantum-max-cut
+  long_name: Quantum Max-Cut
+  abbrev: qmc
+  category: optimization
+  parent_problem: null
+  instance_description:
+  - A graph $G=(V,E,w_{ij})$ with weights $w_{ij} \geq 0$ on the edges.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether the maximum eigenvalue of the Hamiltonian $H_{\text{QMC}}(G) = \frac{1}{4} \sum_{(i,j)
+    \in E} w_{ij}(I - X_iX_j - Y_iY_j - Z_iZ_j)$ is at least $b$ (the yes case) or at most $a$ (the no case), given
+    the promise that one of the two cases holds.
+  expected_complexity: QMA
+  has_reductions: false
+  extra_fields: []
+- id: quantum-max-cut-epr
+  long_name: Quantum Max-Cut (EPR)
+  abbrev: qmcepr
+  category: optimization
+  parent_problem: quantum-max-cut
+  instance_description:
+  - A graph $G=(V,E,w_{ij})$ with weights $w_{ij} \geq 0$ on the edges.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether the maximum eigenvalue of $H_{\text{QMC(EPR)}}(G) = \frac{1}{2}\sum_{\{i,j\}\in
+    E} w_{ij}(I + X_iX_j - Y_iY_j + Z_iZ_j)$ is at least $b$ or at most $a$.
+  expected_complexity: null
+  has_reductions: false
+  extra_fields: []
+  summary: Maximize $\sum_{ij \in E} w_{ij} \langle \psi | I - Z_iZ_j | \psi \rangle$ over quantum states $|\psi\rangle$.
+  display_order: 21
+- id: quantum-max-cut-spin-s
+  long_name: Quantum Max-Cut (Spin-$S$)
+  abbrev: qmcs
+  category: optimization
+  parent_problem: quantum-max-cut
+  instance_description:
+  - A graph $G=(V,E,w_{ij})$ with weights $w_{ij} \geq 0$ on the edges.
+  - A spin quantum number $S$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether the maximum eigenvalue of the spin-$S$ Heisenberg Hamiltonian $H_{\text{QMC}_S}(G)$
+    is at least $b$ or at most $a$.
+  expected_complexity: QMA
+  has_reductions: false
+  extra_fields: []
+  summary: Quantum Max-Cut for spin-$S$ systems as $S \to \infty$.
+  display_order: 22
+- id: quantum-max-cut-product-state
+  long_name: Quantum Max-Cut Product State
+  abbrev: qmcps
+  category: optimization
+  parent_problem: quantum-max-cut
+  instance_description:
+  - A graph $G=(V,E,w_{ij})$ with weights $w_{ij} \geq 0$ on the edges.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether the maximum product state energy for $H_{\text{QMC}}(G)$ is at least $b$ or
+    at most $a$.
+  expected_complexity: QMA
+  has_reductions: false
+  extra_fields: []
+  summary: Quantum Max-Cut restricted to product state optimizers.
+  display_order: 23
+- id: lowest-energy-slater-determinant
+  long_name: Lowest-Energy Slater Determinant
+  abbrev: lesd
+  category: decision
+  parent_problem: null
+  instance_description:
+  - A local fermionic Hamiltonian $H$ in a fixed basis of size $n$ with $\eta$ fermions.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether there exists a Slater determinant $\varphi$ such that $\tr(\varphi H) \leq a$
+    (the yes case) or $\tr(\varphi H) \geq b$ for all Slater determinants $\varphi$ (the no case), given the promise
+    that one of the two cases holds.
+  expected_complexity: null
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+- id: pinned-local-hamiltonian
+  long_name: Pinned Local Hamiltonian
+  abbrev: plh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms
+    $\{h_j\}$ which each act non-trivially on at most $k$ qubits and have operator norm $\| h_j \| = O(\text{poly}(n))$.
+  - A $p$-qubit state $|\phi\rangle$ with $p = O(\text{poly}(n))$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether there exists an $(n-p)$-qubit state $|\psi\rangle$ such that $\langle \phi|
+    \langle \psi| H |\phi\rangle |\psi\rangle \leq a$ (the yes case) or $\langle \phi| \langle \psi| H |\phi\rangle
+    |\psi\rangle \geq b$ for all $(n-p)$-qubit states $|\psi\rangle$ (the no case), given the promise that one of
+    the two cases holds.
+  expected_complexity: QMA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: LH problem where some qubits are pinned to a fixed state.
+  display_order: 5
+- id: pinned-local-permutation-hamiltonian
+  long_name: Pinned Local Permutation LH
+  abbrev: plph
+  category: decision
+  parent_problem: pinned-local-hamiltonian
+  instance_description:
+  - A Hamiltonian $H = \sum_{j} P_j$ where each $P_j$ is a permutation matrix acting on at most $k$ qubits.
+  - A pinned state $|\phi\rangle$ on $p$ qubits.
+  - Two positive real numbers $a, b$.
+  problem_statement: The pinned local Hamiltonian problem restricted to permutation matrix terms.
+  expected_complexity: QMA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: Pinned LH where each term is a permutation matrix.
+  display_order: 7
+- id: pinned-commuting-local-hamiltonian
+  long_name: Pinned Commuting LH
+  abbrev: pclh
+  category: decision
+  parent_problem: local-commuting-hamiltonian
+  instance_description:
+  - A $k$-local commuting Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  - A pinned state $|\phi\rangle$ on $p$ qubits.
+  - Two positive real numbers $a, b$.
+  problem_statement: The pinned local Hamiltonian problem restricted to commuting terms.
+  expected_complexity: QMA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: Commuting LH problem where some qubits are pinned.
+  display_order: 6
+- id: extremal-product-state
+  long_name: Extremal Product State
+  abbrev: eps
+  category: optimization
+  parent_problem: null
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms
+    $\{h_j\}$ which each act non-trivially on at most $k$ qubits and have operator norm $\| h_j \| = O(\text{poly}(n))$.
+  - A positive real number $a$.
+  problem_statement: Decide whether there exists a product state $\rho$ such that $\tr(\rho H) \leq a$ (the yes
+    case) or $\tr(\rho H) \geq a$ for all product states $\rho$ (the no case), given the promise that one of the
+    two cases holds.
+  expected_complexity: NP
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: Find a product state that minimizes (or maximizes) the expectation value of a 2-local Hamiltonian.
+  display_order: 24
+- id: extremal-gaussian-state
+  long_name: Extremal Gaussian State
+  abbrev: egs
+  category: optimization
+  parent_problem: null
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  - A positive real number $a$.
+  problem_statement: Decide whether there exists a Gaussian state $\varphi$ such that $\tr(\varphi H) \leq a$ or
+    $\tr(\varphi H) \geq a$ for all Gaussian states $\varphi$.
+  expected_complexity: NP
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: Find a Gaussian (fermionic) state that minimizes the expectation value of a 2-local Hamiltonian.
+  display_order: 25
+- id: low-complexity-low-energy-state
+  long_name: Low-Complexity Low-Energy State
+  abbrev: lcles
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms
+    $\{h_j\}$ which each act non-trivially on at most $k$ qubits and have operator norm $\| h_j \| = O(\text{poly}(n))$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether there exists a sequence of $k$-elementary gates $U$ such that $\tr(U|0^n\rangle\langle
+    0^n|U^\dagger H) \leq a$ or $\geq b$ for all such sequences, given the promise that one of the two cases holds.
+  expected_complexity: QCMA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+- id: local-minima-local-unitary
+  long_name: Local Minima under Local Unitary Perturbations
+  abbrev: lmlu
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  - A set of $m$ local Hermitian operators $\{O_a\}$.
+  - A local observable $A$ with $\| A \|_\infty \leq 1$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether there exists an $\epsilon$-approximate local minimum $|\psi\rangle$ of $H$ under
+    local unitary perturbations generated by $\{O_a\}$ such that $\langle \psi| A |\psi\rangle \leq a$ or $\geq
+    b$ for all such local minima.
+  expected_complexity: null
+  has_reductions: false
+  extra_fields: []
+- id: ground-state-connectivity
+  long_name: Ground State Connectivity (GSCON)
+  abbrev: gsc
+  category: connectivity
+  parent_problem: null
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits with $\|h_j\|_\infty = 1$.
+  - Five real numbers $a, b, c, d$ and $\epsilon$ with $b - a \geq \epsilon$, $d - c \geq \epsilon$.
+  - An integer $m$.
+  - Two polynomial-size quantum circuits $U_\psi$ and $U_\phi$ preparing $n$-qubit states $|\psi\rangle$ and $|\phi\rangle$
+    with $\langle \psi|H|\psi\rangle, \langle \phi|H|\phi\rangle \leq a$.
+  problem_statement: Decide whether there exists a sequence of $m$-elementary $l$-local unitaries connecting $|\psi\rangle$
+    to $|\phi\rangle$ while staying in the low-energy subspace (yes case), or not (no case).
+  expected_complexity: QCMA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: Given two low-energy states and a local unitary sequence budget, decide if one state can be mapped to
+    the other while staying in the low-energy subspace.
+  display_order: 19
+- id: succinct-ground-state-connectivity
+  long_name: Succinct Ground State Connectivity
+  abbrev: sgsc
+  category: connectivity
+  parent_problem: ground-state-connectivity
+  instance_description:
+  - An oracle $C_H$ of a Hamiltonian $H$ constructed from a 3SAT formula.
+  - Five real numbers and circuit parameters.
+  - Two depth-$1$ quantum circuits preparing product states $|\psi\rangle$ and $|\phi\rangle$.
+  problem_statement: The ground state connectivity problem restricted to Hamiltonians with succinct descriptions.
+  expected_complexity: QCMA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+- id: unique-local-hamiltonian
+  long_name: Unique Local Hamiltonian
+  abbrev: ulh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether $H$ has a unique ground state with energy at most $a$ and all other eigenvalues
+    at least $b$ (yes case), or all eigenvalues of $H$ are at least $b$ (no case).
+  expected_complexity: QMA1
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+- id: exact-local-hamiltonian
+  long_name: Exact Local Hamiltonian
+  abbrev: xlh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  - A real number $a$.
+  - Two parameters $\epsilon, \delta > 1/\text{poly}(n)$.
+  problem_statement: Decide whether the ground state energy of $H$ does not lie in $[a-(\epsilon+\delta), a+(\epsilon+\delta)]$
+    or lies in $[a-\epsilon, a+\epsilon]$.
+  expected_complexity: null
+  has_reductions: false
+  extra_fields: []
+- id: spectral-gap-estimation
+  long_name: Spectral Gap Estimation
+  abbrev: sge
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  - A parameter $\epsilon > 1/\text{poly}(n)$.
+  problem_statement: Decide whether the spectral gap of $H$ is at most $\epsilon$ (yes case) or at least $2\epsilon$
+    (no case).
+  expected_complexity: null
+  has_reductions: false
+  extra_fields: []
+- id: approximate-simulation
+  long_name: Approximate Simulation
+  abbrev: apxsim
+  category: simulation
+  parent_problem: null
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  - An $l$-local observable $A$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  - An error parameter $\epsilon > 1/\text{poly}(n)$.
+  problem_statement: Decide whether there exists a ground-state $|\psi\rangle$ such that $\langle \psi| A |\psi\rangle
+    \leq a$ (yes case) or for all near-ground states $\langle \psi| A |\psi\rangle \geq b$ (no case).
+  expected_complexity: P^{QMA[log]}
+  has_reductions: false
+  extra_fields: []
+  summary: Compute $\langle A \rangle_H = \mathrm{Tr}(A \cdot e^{-\beta H})/Z$ to within additive error $\epsilon$
+    for a local observable $A$.
+  display_order: 17
+- id: approximate-2-point-correlation
+  long_name: Approximate 2-Point Correlation
+  abbrev: a2pc
+  category: simulation
+  parent_problem: approximate-simulation
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  - Two $l$-local observables $A$ and $B$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  - An error parameter $\epsilon > 1/\text{poly}(n)$.
+  problem_statement: Decide whether $\langle \psi| AB |\psi\rangle - \langle \psi| A |\psi\rangle \langle \psi|
+    B |\psi\rangle \leq a$ or $\geq b$ for all near-ground states.
+  expected_complexity: null
+  has_reductions: false
+  extra_fields: []
+- id: guided-local-hamiltonian
+  long_name: Guided Local Hamiltonian (GLH)
+  abbrev: glh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits with $\| H \| \leq 1$, comprised of at most $m = O(\text{poly}(n))$
+    terms.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  - A classical description of an $n$-qubit normalised state $|\xi\rangle$ belonging to a specified family of states.
+  - A parameter $0 < \delta < 1$.
+  problem_statement: Decide whether $H$ has an eigenvalue at most $a$ (yes case) or all eigenvalues are at least
+    $b$ (no case), given the promise that one of the two cases holds and that $\|\Pi_0|\xi\rangle\|^2 \geq \delta$.
+  expected_complexity: BQP
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: 'Given a $k$-local Hamiltonian $H$, thresholds $a < b$, and a guiding state $|s\rangle$ with $\|\Pi_-
+    |s\rangle\| \geq \delta^2$: is the low-energy subspace energy of $H$ below $a$ or above $b$?'
+  display_order: 1
+- id: guided-pinned-local-hamiltonian
+  long_name: Guided Pinned Local Hamiltonian (GPLH)
+  abbrev: gplh
+  category: decision
+  parent_problem: guided-local-hamiltonian
+  instance_description:
+  - A pinned $k$-local Hamiltonian (one or more qubits fixed in a specified state).
+  - A guiding state from a specified family.
+  - A parameter $0 < \delta < 1$.
+  problem_statement: The guided local Hamiltonian problem restricted to pinned Hamiltonians.
+  expected_complexity: BQP
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: Guided LH problem where some qubits are pinned to a fixed state.
+  display_order: 2
+- id: guided-local-stoquastic-hamiltonian
+  long_name: Guided Local Stoquastic Hamiltonian
+  abbrev: glstoq
+  category: decision
+  parent_problem: guided-local-hamiltonian
+  instance_description:
+  - A $k$-local stoquastic Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  - A classical description of a guiding state from a specified family.
+  - A parameter $0 < \delta < 1$.
+  problem_statement: The guided local Hamiltonian problem restricted to stoquastic Hamiltonians.
+  expected_complexity: BPP
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: GLH restricted to stoquastic Hamiltonians.
+  display_order: 4
+- id: guided-fermi-hubbard
+  long_name: Guided Fermi-Hubbard Hamiltonian
+  abbrev: gfh
+  category: decision
+  parent_problem: guided-local-hamiltonian
+  instance_description:
+  - A Fermi-Hubbard Hamiltonian $\tilde{H}$ acting on $\eta$ spin-$\frac{1}{2}$ fermions with $\|\tilde{H}\| \leq
+    1$.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(\eta)$.
+  - A classical description of a semi-classical encoded fermionic subset state $|\zeta_{\rm f}\rangle$.
+  - A parameter $0 < \delta < 1$.
+  problem_statement: Decide whether $\tilde{H}$ has an eigenvalue at most $a$ or all eigenvalues are at least $b$,
+    given the promise and that $\|\tilde{\Pi}_0|\zeta_{\rm f}\rangle\|^2 \geq \delta$.
+  expected_complexity: BQP
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+- id: guidable-local-hamiltonian
+  long_name: Guidable Local Hamiltonian
+  abbrev: gblh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  - 'A guiding state with pointwise overlap with the ground state: $\langle x | \xi \rangle \geq \langle x | \phi_0
+    \rangle / \text{poly}(n)$ for all basis states $|x\rangle$.'
+  - Two positive real numbers $a, b$.
+  problem_statement: The local Hamiltonian problem where the input includes a classically-specified state that pointwise
+    approximates the ground state.
+  expected_complexity: MA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: Stoquastic LH problem where a classical pointwise-overlap guiding state is provided.
+  display_order: 3
+- id: succinct-state-local-hamiltonian
+  long_name: Succinct State Local Hamiltonian (SSLH)
+  abbrev: sslh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether there exists a succinct state $|\xi\rangle$ that is the ground state of $H$
+    (amplitudes exactly expressible in $\text{poly}(n)$ bits) such that $\langle \xi|H|\xi\rangle \leq a$ (yes case)
+    or for all states $|\psi\rangle$, $\langle \psi|H|\psi\rangle \geq b$ (no case).
+  expected_complexity: MA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: LH problem where the ground state has amplitudes exactly expressible in a polynomial number of bits.
+    The YES case requires the ground state itself to be succinct.
+  display_order: 10
+- id: succinct-low-energy-state-local-hamiltonian
+  long_name: Succinct Low-Energy State Local Hamiltonian (SLESLH)
+  abbrev: sleslh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms.
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: 'Decide whether there exists a succinct low-energy state $|\xi\rangle$ (not necessarily the
+    ground state; amplitudes exactly expressible in $\text{poly}(n)$ bits) such that $\langle \xi|H|\xi\rangle \leq
+    a$ (yes case) or for all states $|\psi\rangle$, $\langle \psi|H|\psi\rangle \geq b$ (no case). The YES case
+    is strictly weaker than for the succinct-state-local-hamiltonian problem: any YES instance of that problem is
+    also a YES instance here, but not vice versa.'
+  expected_complexity: MA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: 'LH problem where the YES case promises the existence of some succinct low-energy state (not necessarily
+    the ground state) with energy below the threshold and amplitudes exactly expressible in a polynomial number
+    of bits. Strictly weaker than the succinct ground state variant: every YES instance of SSLH is a YES instance
+    here, but not vice versa.'
+  display_order: 11
+- id: guided-berry-phase-estimation
+  long_name: Guided Berry Phase Estimation (GBPE)
+  abbrev: gbpe
+  category: decision
+  parent_problem: null
+  instance_description:
+  - A family $\{H(s)\}_{s \in [0,1]}$ of continuously parameterised $k$-local $n$-qubit Hamiltonians with $H(0)
+    = H(1)$, non-degenerate ground states, and inverse-polynomial spectral gap.
+  - A classical description of a guiding state $|\xi\rangle$ promised to have overlap $|\langle\phi_0(0)|\xi\rangle|^2
+    \geq \delta_0$ with the ground state $|\phi_0(0)\rangle$ of $H(0)$.
+  - Thresholds $a < b$ with $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether the Berry phase $\vartheta$ of the parameterised family lies in the YES interval
+    or the NO interval (separated by $\geq 1/\text{poly}(n)$), given a guiding state for the adiabatic evolution.
+  expected_complexity: BQP
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: Decide whether the Berry phase of a parameterised family $\{H(s)\}_{s\in[0,1]}$ of local Hamiltonians
+    lies in a YES interval or a NO interval (separated by $\geq 1/\text{poly}(n)$), given a guiding state with inverse-polynomial
+    overlap with the initial ground state.
+  display_order: 12
+- id: berry-phase-estimation
+  long_name: Berry Phase Estimation (BPE)
+  abbrev: bpe
+  category: decision
+  parent_problem: null
+  instance_description:
+  - A family $\{H(s)\}_{s \in [0,1]}$ of continuously parameterised $k$-local $n$-qubit Hamiltonians with $H(0)
+    = H(1)$, non-degenerate ground states, and inverse-polynomial spectral gap.
+  - An energy threshold $E_{\rm th}$ separating the ground-state energy $E_0(0)$ and first excited-state energy
+    $E_1(0)$ of $H(0)$ by at least $1/\text{poly}(n)$.
+  - Thresholds $a < b$ with $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether the Berry phase $\vartheta$ of the parameterised family lies in the YES interval
+    or the NO interval (separated by $\geq 1/\text{poly}(n)$), given only an energy threshold (no guiding state).
+    The complement is in the same class (since complementing swaps the two intervals), making UQMA $\cap$ co-UQMA
+    the natural complexity class.
+  expected_complexity: UQMA
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+  summary: Decide whether the Berry phase of a parameterised family $\{H(s)\}_{s\in[0,1]}$ of local Hamiltonians
+    lies in a YES interval or a NO interval, given only an energy threshold separating the ground and first excited
+    state energies (no guiding state). The complement is in the same class (swapping the two output intervals),
+    making UQMA $\cap$ co-UQMA the natural complexity class.
+  display_order: 13
+- id: hamiltonian-learning
+  long_name: Hamiltonian Learning
+  abbrev: hl
+  category: learning
+  parent_problem: null
+  instance_description:
+  - A Hamiltonian $H = \sum_{a=1}^M \lambda_a E_a$ where the $E_a$ are known Pauli operators and $\lambda_a \in
+    [-1,1]$ are unknown.
+  - Access to copies of the Gibbs state $\rho = e^{-\beta H}/\text{Tr}(e^{-\beta H})$ at known inverse temperature
+    $\beta$.
+  - A desired estimation precision $\varepsilon > 0$.
+  problem_statement: Output estimates $\hat{\lambda}_a$ such that $|\hat{\lambda}_a - \lambda_a| \leq \varepsilon$
+    for all $a$.
+  expected_complexity: null
+  has_reductions: false
+  extra_fields: []
+  summary: Identify the coefficients of an unknown local Hamiltonian from measurements of its Gibbs state.
+  display_order: 16
+- id: equilibrium-observable-ti
+  long_name: Equilibrium Observable (Translation-Invariant)
+  abbrev: eoti
+  category: decision
+  parent_problem: null
+  instance_description:
+  - Local dimension $d$, local Hamiltonian term $h$ with rational coefficients defined on a lattice.
+  - Local observable $O$ with rational coefficients.
+  - Rational threshold $a$.
+  - Temperature $\beta \in [0, +\infty]$.
+  - 'Promise: either $\langle O \rangle_{\min,\text{TI},\beta} > a$ or $\langle O \rangle_{\max,\text{TI},\beta}
+    < a$.'
+  problem_statement: Decide which side of the promise holds for the translation-invariant equilibrium expectation
+    value of $O$.
+  expected_complexity: null
+  has_reductions: false
+  extra_fields: []
+  summary: Decide if the minimum (or maximum) expectation value of an observable over all translation-invariant
+    states exceeds a threshold.
+  display_order: 18
+- id: max-cut
+  long_name: Max-Cut
+  abbrev: mc
+  category: optimization
+  parent_problem: null
+  instance_description:
+  - An edge-weighted graph $G=(V,E,w_{ij})$ with $w_{ij} \geq 0$.
+  - A threshold $k$.
+  problem_statement: Decide whether there exists a cut $(S, V\setminus S)$ of total weight at least $k$.
+  expected_complexity: NP
+  has_reductions: false
+  extra_fields: []
+  summary: Find a partition of vertices maximizing the number (or weight) of cut edges.
+  display_order: 20
+- id: quantum-satisfiability
+  long_name: Quantum Satisfiability
+  abbrev: qsat
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A collection of $k$-local projectors $\{\Pi_j\}$ on $n$ qubits.
+  - A parameter $\epsilon > 1/\text{poly}(n)$.
+  problem_statement: Decide whether there exists a state $|\psi\rangle$ such that $\langle \psi| \Pi_j |\psi\rangle
+    = 0$ for all $j$ (yes case) or for all states $|\psi\rangle$, $\sum_j \langle \psi| \Pi_j |\psi\rangle \geq
+    \epsilon$ (no case).
+  expected_complexity: QMA1
+  has_reductions: true
+  extra_fields:
+  - key: reductions
+    type: object
+    description: Reduction chain showing relative hardness between instances
+    schema:
+      from: array<string>
+      to: array<string>
+      other: array<string>
+- id: excited-state-local-hamiltonian
+  long_name: Excited State Local Hamiltonian
+  abbrev: eslh
+  category: decision
+  parent_problem: local-hamiltonian
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits, comprised of at most $m = O(\text{poly}(n))$ terms
+    $\{h_j\}$ each acting non-trivially on at most $k$ qubits.
+  - A positive integer $c$ (the eigenstate index, constant or polynomially bounded).
+  - Two positive real numbers $a, b$ such that $b - a \geq 1/\text{poly}(n)$.
+  problem_statement: Decide whether the $c$-th eigenvalue of $H$ (counting from the ground state, $c=0$) is at most
+    $a$ (the yes case) or at least $b$ (the no case), given the promise that one of the two cases holds.
+  expected_complexity: QMA
+  has_reductions: false
+  extra_fields: []
+- id: sign-curing
+  long_name: Sign-Curing
+  abbrev: sc
+  category: decision
+  parent_problem: null
+  instance_description:
+  - A $k$-local Hamiltonian $H = \sum_{j}h_j$ on $n$ qubits.
+  problem_statement: Decide whether $H$ is sign-curable, i.e., whether there exists a local unitary $U = \bigotimes_i
+    U_i$ such that $UHU^\dagger$ is stoquastic (all off-diagonal matrix elements are non-positive in the standard
+    basis).
+  expected_complexity: NP
+  has_reductions: false
+  extra_fields: []
+- id: n-representability
+  long_name: N-Representability
+  abbrev: nr
+  category: decision
+  parent_problem: null
+  instance_description:
+  - A Hermitian matrix $\Gamma$ on $\binom{n}{2}$ modes representing a 2-particle reduced density matrix (2-RDM).
+  - A real threshold $a$.
+  problem_statement: Decide whether $\Gamma$ is a valid 2-RDM of some $N$-particle quantum state $|\psi\rangle$
+    (the N-representability problem), and whether the minimum energy of a 2-local Hamiltonian $H = \sum_{ij}h_{ij}$
+    under all N-representable states is below $a$.
+  expected_complexity: QMA
+  has_reductions: false
+  extra_fields: []
