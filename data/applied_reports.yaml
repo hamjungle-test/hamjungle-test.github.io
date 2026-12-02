@@ -8,3 +8,6 @@ reports:
 - id: clear-unwanted-note
   sha256: 13b36b53453260ce07c4325ff9e15f62d46babaa2fe0a555ad6523175d56b9d5
   applied_at: '2026-12-01T23:14:53.802137+00:00'
+- id: commuting-hamiltonian-results-add
+  sha256: 9e0cc684ff333d41bf8bcbe38db0bc547ed1062a99783a006ed01d595700e9ed
+  applied_at: '2026-12-02T21:51:10.331245+00:00'

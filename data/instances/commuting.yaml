@@ -78,3 +78,223 @@ instances:
   - np
   notes: ''
   problem_label: Commuting LH
+- schema_version: '2.0'
+  id: clh-comm-006
+  hamiltonian_model: commuting
+  name: $(2,d)$ Commuting Hamiltonian
+  equation: $H=\displaystyle\sum_{j=1}^{m} h_{j}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - BV03
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - Each $h_j$ is 2-local acting on qudits of dimension $d$
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - $C^*$-algebra
+  extras:
+    reductions:
+      from:
+      - Common eigenspace problem
+      to: []
+      other: []
+  tags:
+  - 2-local
+  - commuting
+  - qudit
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-comm-007
+  hamiltonian_model: commuting
+  name: $(3,2)$ Commuting Hamiltonian
+  equation: $H=\displaystyle\sum_{j=1}^{m} h_{j}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - AE11
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - Each $h_j$ is 3-local on qubits
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - 3-local
+  - commuting
+  - qubit
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-comm-003
+  hamiltonian_model: commuting
+  name: $(3,3)$ Commuting Hamiltonian (planar)
+  equation: $H=\displaystyle\sum_{j=1}^{m} h_{j}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - AE11
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - Each $h_j$ is 3-local on qutrits ($d=3$)
+  - The interaction graph is a (nearly Euclidean) planar graph
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - 3-local
+  - commuting
+  - qudit
+  - planar-graph
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-comm-101
+  hamiltonian_model: commuting
+  name: $(4,2)$ Commuting Hamiltonian (square lattice)
+  equation: $H=\displaystyle\sum_{p\in\mathcal{P}_B} h_{p} + \displaystyle\sum_{q\in\mathcal{P}_W} h_{q}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - Sch11
+  conditions:
+  - $[h_p, h_q] = 0$ for all $p,q$
+  - Each term is 4-local acting over the plaquettes of a square lattice
+  - Each term acts on qubits; checkerboard pattern
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - 4-local
+  - commuting
+  - qubit
+  - square-lattice
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-comm-005
+  hamiltonian_model: commuting
+  name: $(k,2)^*$ Commuting Hamiltonian (2D polygonal complex)
+  equation: $H=\displaystyle\sum_{s} h_{s} + \displaystyle\sum_{p} h_{p}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - AKV18
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - The interaction graph is a 2D polygonal complex $\mathcal{K}$
+  - The complex is quasi-Euclidean
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - k-local
+  - commuting
+  - qubit
+  - 2d-complex
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-comm-102
+  hamiltonian_model: commuting
+  name: $(4,3)$ Commuting Hamiltonian (square lattice)
+  equation: $H=\displaystyle\sum_{p\in\mathcal{P}_B} h_{p} + \displaystyle\sum_{q\in\mathcal{P}_W} h_{q}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP
+    complexity_class: NP
+    result_type: membership
+  references:
+  - IJ23
+  conditions:
+  - $[h_p, h_q] = 0$ for all $p,q$
+  - Terms are 4-local over plaquettes of a square lattice on qutrits ($d=3$)
+  - Checkerboard pattern
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - 4-local
+  - commuting
+  - qudit
+  - square-lattice
+  - np
+  notes: ''
+  problem_label: Commuting Local Hamiltonian
+- schema_version: '2.0'
+  id: clh-comm-004
+  hamiltonian_model: commuting
+  name: $(k\geq 2, d \geq 2)$ Commuting Hamiltonian (Approximate)
+  equation: $H=\displaystyle\sum_{j=1}^{m} h_{j}$
+  problem: local-commuting-hamiltonian
+  result:
+    statement: NP-hard
+    complexity_class: NP
+    result_type: hard
+  references:
+  - AE13
+  conditions:
+  - $[h_j, h_k] = 0$ for all $j,k$
+  - Approximate within a factor $\gamma(\epsilon) = 2dk\epsilon < 1/3$
+  - The interaction graph is a bipartite $\epsilon$ locally-expanding graph
+  - $m = O(\text{poly}(n))$
+  techniques:
+  - $C^*$-algebra
+  extras: {}
+  tags:
+  - k-local
+  - commuting
+  - qudit
+  - np-hard
+  - approximation
+  notes: ''
+  problem_label: Approximate Commuting LH
+- schema_version: '2.0'
+  id: pclh-comm-001
+  hamiltonian_model: commuting
+  name: Pinned Commuting 3-Local Hamiltonian
+  equation: $\displaystyle\sum_{j=1}^m H_j'$
+  problem: pinned-commuting-local-hamiltonian
+  result:
+    statement: QMA-complete
+    complexity_class: QMA
+    result_type: complete
+  references:
+  - NHES20
+  conditions:
+  - The underlying (non-pinned) Hamiltonian is 2-local with $m = \text{poly}(n)$ and gap $b - a = \Omega(1/\text{poly}(n))$
+  - One auxiliary qubit pinned in $|0\rangle$
+  - $H$'s terms commute and act on at most 3 qubits
+  - Local terms drawn from $\{Z, X, ZX, XX, ZZ, ZZX, XXX\}$
+  techniques: []
+  extras: {}
+  tags:
+  - 3-local
+  - commuting
+  - pinned
+  - qma-complete
+  notes: ''
+  problem_label: Pinned Commuting LH

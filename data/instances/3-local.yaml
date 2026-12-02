@@ -1,177 +1,152 @@
-schema_version: '2.0'
+schema_version: "2.0"
 hamiltonian_model: 3-local
 instances:
-- schema_version: '2.0'
-  id: lh-3lh-013
-  hamiltonian_model: 3-local
-  name: The 3-local Hamiltonian
-  equation: $\displaystyle\sum_{j=1}^m H_j$
-  problem: local-hamiltonian
-  result:
-    statement: QMA-complete
-    complexity_class: QMA
-    result_type: complete
-  references:
-  - KR03
-  conditions:
-  - $m = O\big(\text{poly}(n)\big)$
-  - Each $H_j$ acts on at most 3 of the $n$ qubits
-  techniques: []
-  extras:
-    reductions:
-      from:
-      - 5-local Hamiltonian
-      to:
-      - 3-local Hamiltonian on a spatially sparse lattice
-      - 3-local real Hamiltonian
-      other: []
-  tags:
-  - 3-local
-  - qma-complete
-  notes: ''
-  problem_label: Local Hamiltonian
-- schema_version: '2.0'
-  id: qsat-3lh-001
-  hamiltonian_model: 3-local
-  name: Quantum 3-SAT
-  equation: $\displaystyle\sum_{j=1}^m \Pi_j$
-  problem: quantum-satisfiability
-  result:
-    statement: QMA₁-complete
-    complexity_class: QMA1
-    result_type: complete
-  references:
-  - GN13
-  conditions:
-  - Each $\Pi_j$ is a 3-local projector on $n$ qubits
-  - Decide if the ground energy is $0$ (yes) or at least $\Omega(1/\text{poly}(n))$ (no)
-  techniques:
-  - Clock Hamiltonian construction
-  - Perfect completeness amplification
-  extras:
-    reductions:
-      from:
-      - Arbitrary QMA₁ circuits
-      to:
-      - Quantum $k$-SAT for $k \geq 3$
-      other: []
-  tags:
-  - 3-local
-  - quantum-sat
-  - qma1-complete
-  notes: Gosset–Nagaj 2013. Combined with Bravyi's result that Quantum 2-SAT is in P, this establishes a sharp computational
-    transition at $k = 3$.
-  problem_label: Quantum Satisfiability
-- schema_version: '2.0'
-  id: gplh-3lh-001
-  hamiltonian_model: 3-local
-  name: Pinned 3-Local Hamiltonian
-  equation: $\displaystyle\sum_{j=1}^m H_j$
-  problem: guided-pinned-local-hamiltonian
-  result:
-    statement: BQP-complete
-    complexity_class: BQP
-    result_type: complete
-  references:
-  - Wai25
-  - WLEB25
-  conditions:
-  - Each $H_j$ acts on at most $3$ of the $n$ qubits
-  - Each term $H_j$ is stoquastic
-  techniques: []
-  extras:
-    reductions:
-      from:
-      - Underlying (non-pinned) 2-local Hamiltonian BQP-complete instance of the guided local Hamiltonian problem
-      to: []
-      other: []
-  tags:
-  - 3-local
-  - stoquastic
-  - pinned
-  - guided
-  - bqp-complete
-  notes: ''
-  problem_label: Guided Pinned LH
-- schema_version: '2.0'
-  id: pclh-3lh-001
-  hamiltonian_model: 3-local
-  name: Pinned Commuting 3-Local Hamiltonian
-  equation: $\displaystyle\sum_{j=1}^m H_j'$
-  problem: pinned-commuting-local-hamiltonian
-  result:
-    statement: QMA-complete
-    complexity_class: QMA
-    result_type: complete
-  references:
-  - NHES20
-  conditions:
-  - The underlying (non-pinned) Hamiltonian is 2-local with $m = \text{poly}(n)$ and gap $b - a = \Omega(1/\text{poly}(n))$
-  - One auxiliary qubit pinned in $|0\rangle$
-  - $H$'s terms commute and act on at most 3 qubits
-  - Local terms drawn from $\{Z, X, ZX, XX, ZZ, ZZX, XXX\}$
-  techniques: []
-  extras: {}
-  tags:
-  - 3-local
-  - commuting
-  - pinned
-  - qma-complete
-  notes: ''
-  problem_label: Pinned Commuting LH
-- schema_version: '2.0'
-  id: plh-3lh-001
-  hamiltonian_model: 3-local
-  name: Pinned Stoquastic 3-Local Hamiltonian
-  equation: $\displaystyle\sum_{j=1}^m H_j$
-  problem: pinned-local-hamiltonian
-  result:
-    statement: QMA-complete
-    complexity_class: QMA
-    result_type: complete
-  references:
-  - NHES20
-  conditions:
-  - Each $H_j$ acts on at most $3$ qubits; each term is stoquastic
-  - The underlying (non-pinned) Hamiltonian is 2-local with $m = \text{poly}(n)$ and gap $b - a = \Omega(1/\text{poly}(n))$
-  - One auxiliary qubit pinned in $|-\rangle$
-  techniques: []
-  extras: {}
-  tags:
-  - 3-local
-  - stoquastic
-  - pinned
-  - qma-complete
-  notes: ''
-  problem_label: Pinned LH
-- schema_version: '2.0'
-  id: sslh-3lh-001
-  hamiltonian_model: 3-local
-  name: The 3-local Hamiltonian with a Succinct Ground State
-  equation: $\displaystyle\sum_{j=1}^m H_j$
-  problem: succinct-state-local-hamiltonian
-  result:
-    statement: MA-complete
-    complexity_class: MA
-    result_type: complete
-  references:
-  - WL25
-  conditions:
-  - Each $H_j$ acts on at most $3$ of the $n$ qubits
-  - The ground state has amplitudes exactly expressible in a polynomial number of bits
-  - $m = O\big(\text{poly}(n)\big)$
-  techniques:
-  - Circuit-to-Hamiltonian construction
-  - Fixed-node Hamiltonian mapping
-  extras:
-    reductions:
-      from:
-      - Arbitrary MA circuits
-      to: []
-      other: []
-  tags:
-  - 3-local
-  - succinct-state
-  - ma-complete
-  notes: ''
-  problem_label: Succinct State LH
+  - schema_version: "2.0"
+    id: lh-3lh-013
+    hamiltonian_model: 3-local
+    name: The 3-local Hamiltonian
+    equation: $\displaystyle\sum_{j=1}^m H_j$
+    problem: local-hamiltonian
+    result:
+      statement: QMA-complete
+      complexity_class: QMA
+      result_type: complete
+    references:
+      - KR03
+    conditions:
+      - $m = O\big(\text{poly}(n)\big)$
+      - Each $H_j$ acts on at most 3 of the $n$ qubits
+    techniques: []
+    extras:
+      reductions:
+        from:
+          - 5-local Hamiltonian
+        to:
+          - 3-local Hamiltonian on a spatially sparse lattice
+          - 3-local real Hamiltonian
+        other: []
+    tags:
+      - 3-local
+      - qma-complete
+    notes: ""
+    problem_label: Local Hamiltonian
+  - schema_version: "2.0"
+    id: qsat-3lh-001
+    hamiltonian_model: 3-local
+    name: Quantum 3-SAT
+    equation: $\displaystyle\sum_{j=1}^m \Pi_j$
+    problem: quantum-satisfiability
+    result:
+      statement: QMA₁-complete
+      complexity_class: QMA1
+      result_type: complete
+    references:
+      - GN13
+    conditions:
+      - Each $\Pi_j$ is a 3-local projector on $n$ qubits
+      - Decide if the ground energy is $0$ (yes) or at least $\Omega(1/\text{poly}(n))$ (no)
+    techniques:
+      - Clock Hamiltonian construction
+      - Perfect completeness amplification
+    extras:
+      reductions:
+        from:
+          - Arbitrary QMA₁ circuits
+        to:
+          - Quantum $k$-SAT for $k \geq 3$
+        other: []
+    tags:
+      - 3-local
+      - quantum-sat
+      - qma1-complete
+    notes:
+      Gosset–Nagaj 2013. Combined with Bravyi's result that Quantum 2-SAT is in P, this establishes a sharp computational
+      transition at $k = 3$.
+    problem_label: Quantum Satisfiability
+  - schema_version: "2.0"
+    id: gplh-3lh-001
+    hamiltonian_model: 3-local
+    name: Pinned 3-Local Hamiltonian
+    equation: $\displaystyle\sum_{j=1}^m H_j$
+    problem: guided-pinned-local-hamiltonian
+    result:
+      statement: BQP-complete
+      complexity_class: BQP
+      result_type: complete
+    references:
+      - Wai25
+      - WLEB25
+    conditions:
+      - Each $H_j$ acts on at most $3$ of the $n$ qubits
+      - Each term $H_j$ is stoquastic
+    techniques: []
+    extras:
+      reductions:
+        from:
+          - Underlying (non-pinned) 2-local Hamiltonian BQP-complete instance of the guided local Hamiltonian problem
+        to: []
+        other: []
+    tags:
+      - 3-local
+      - stoquastic
+      - pinned
+      - guided
+      - bqp-complete
+    notes: ""
+    problem_label: Guided Pinned LH
+  - schema_version: "2.0"
+    id: plh-3lh-001
+    hamiltonian_model: 3-local
+    name: Pinned Stoquastic 3-Local Hamiltonian
+    equation: $\displaystyle\sum_{j=1}^m H_j$
+    problem: pinned-local-hamiltonian
+    result:
+      statement: QMA-complete
+      complexity_class: QMA
+      result_type: complete
+    references:
+      - NHES20
+    conditions:
+      - Each $H_j$ acts on at most $3$ qubits; each term is stoquastic
+      - The underlying (non-pinned) Hamiltonian is 2-local with $m = \text{poly}(n)$ and gap $b - a = \Omega(1/\text{poly}(n))$
+      - One auxiliary qubit pinned in $|-\rangle$
+    techniques: []
+    extras: {}
+    tags:
+      - 3-local
+      - stoquastic
+      - pinned
+      - qma-complete
+    notes: ""
+    problem_label: Pinned LH
+  - schema_version: "2.0"
+    id: sslh-3lh-001
+    hamiltonian_model: 3-local
+    name: The 3-local Hamiltonian with a Succinct Ground State
+    equation: $\displaystyle\sum_{j=1}^m H_j$
+    problem: succinct-state-local-hamiltonian
+    result:
+      statement: MA-complete
+      complexity_class: MA
+      result_type: complete
+    references:
+      - WL25
+    conditions:
+      - Each $H_j$ acts on at most $3$ of the $n$ qubits
+      - The ground state has amplitudes exactly expressible in a polynomial number of bits
+      - $m = O\big(\text{poly}(n)\big)$
+    techniques:
+      - Circuit-to-Hamiltonian construction
+      - Fixed-node Hamiltonian mapping
+    extras:
+      reductions:
+        from:
+          - Arbitrary MA circuits
+        to: []
+        other: []
+    tags:
+      - 3-local
+      - succinct-state
+      - ma-complete
+    notes: ""
+    problem_label: Succinct State LH
