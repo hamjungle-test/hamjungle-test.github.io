@@ -2,9 +2,9 @@ name: Validate and publish website
 on:
   push:
     branches: [main]
-    paths: ['website/**', '.github/workflows/pages.yml']
+    paths: ["website/**", ".github/workflows/pages.yml"]
   pull_request:
-    paths: ['website/**', '.github/workflows/pages.yml']
+    paths: ["website/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,12 +16,12 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: "3.12"
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: python -m pip install .
@@ -34,7 +34,7 @@ jobs:
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
