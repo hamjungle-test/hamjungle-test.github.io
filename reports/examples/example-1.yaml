@@ -1,9 +1,0 @@
-submission_version: 1
-id: example-1
-description: "Demonstrate changing only an instance title and its notes."
-
-update:
-  results:
-    - id: lh-heis-101
-      name: "The weighted Heisenberg Hamiltonian"
-      notes: "Demonstration only."

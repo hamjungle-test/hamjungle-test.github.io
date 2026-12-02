@@ -7,3 +7,4 @@ website/.backups/
 .build/
 .backups/
 **.egg-info
+/reports/

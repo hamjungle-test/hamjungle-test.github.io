@@ -1,6 +1,0 @@
-submission_version: 1
-id: clear-unwanted-note
-update:
-  results:
-    - id: glstoq-stoq-001
-      notes: ""
