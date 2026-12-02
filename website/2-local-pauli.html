@@ -6,14 +6,12 @@
   <title>2-Local Pauli Hamiltonian — The Hamiltonian Jungle</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="media/style/main.css">
-  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <link rel="icon" href="media/graphics/favicon.ico">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-   ></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="media/scripts/main.js"></script>
 </head>
 <body>
-
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
@@ -22,18 +20,31 @@
       <li class="nav-dropdown">
         <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
         <ul class="nav-dropdown-menu">
+          
           <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          
           <li><a href="k-local.html">k-Local</a></li>
+          
           <li><a href="3-local.html">3-Local</a></li>
+          
           <li><a href="stoquastic.html">Stoquastic</a></li>
+          
           <li><a href="commuting.html">Commuting</a></li>
+          
           <li><a href="ising.html">Ising</a></li>
+          
           <li><a href="heisenberg.html">Heisenberg</a></li>
+          
           <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          
           <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          
           <li><a href="qudit.html">Qudit</a></li>
+          
           <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          
           <li><a href="electronic-structure.html">Electronic Structure</a></li>
+          
         </ul>
       </li>
       <li><a href="glossary.html">Glossary</a></li>
@@ -49,753 +60,993 @@
           <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
         </ul>
       </li>
-            <li><a href="about.html">About</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
   </div>
 </nav>
 
-<div class="page-wrap">
 
+<div class="page-wrap">
   <div class="page-header">
     <h1>2-Local Pauli Hamiltonian</h1>
     <p class="subtitle">A 2-local Pauli Hamiltonian is a sum of tensor products of Pauli operators, where each term acts on at most two qubits. Any 2-local qubit Hamiltonian can be expressed this way, making this the most general 2-qubit setting.</p>
     <div class="model-equation">$H = \displaystyle\sum_{(i,j) \in E} \sum_{\mu,\nu} a_{ij}^{\mu\nu}\, \sigma_i^{\mu} \otimes \sigma_j^{\nu} + \displaystyle\sum_{i \in V} \sum_\mu b_i^\mu\, \sigma_i^\mu$</div>
   </div>
-
   <nav class="toc" aria-label="Contents">
     <h4>Contents</h4>
     <ul>
+      
       <li><a href="#extremal-product-state">Extremal Product State</a></li>
+      
       <li><a href="#local-hamiltonian">Local Hamiltonian</a></li>
+      
       <li><a href="#guided-local-hamiltonian">Guided Local Hamiltonian</a></li>
+      
       <li><a href="#quantum-satisfiability">Quantum Satisfiability</a></li>
+      
       <li><a href="#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></li>
+      
       <li><a href="#partition-function">Partition Function</a></li>
+      
       <li><a href="#extremal-gaussian-state">Extremal Gaussian State</a></li>
-      <li><a href="#succinct-low-energy-state-local-hamiltonian">Succinct Low-Energy State LH</a></li>
+      
+      <li><a href="#succinct-low-energy-state-local-hamiltonian">Succinct Low-Energy State Local Hamiltonian</a></li>
+      
       <li><a href="#guided-berry-phase-estimation">Guided Berry Phase Estimation</a></li>
+      
     </ul>
   </nav>
-
-  <!-- EXTREMAL PRODUCT STATE -->
+  
   <section class="problem-group" id="extremal-product-state">
     <div class="problem-group-header">
       <h2>Extremal Product State</h2>
       <span class="problem-group-count">1 result</span>
     </div>
-
-    <div class="instance-card cc-NP" id="eps-2lh-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">eps-2lh-001</div>
-          <div class="card-problem"><a href="glossary.html#extremal-product-state">Extremal Product State</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP-complete</span>
-      </div>
-      <h3 class="card-title">The 2-local Hamiltonian</h3>
-      <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>2-local interactions</li>
-          <li>$G = (V,E)$ representing an interaction graph</li>
-          <li>Constant magnitude interaction strengths</li>
-        </ul>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>$\text{Max-Cut}^L_W(G)$</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#KPT24" class="ref-chip">KPT+24</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="eps-2lh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">eps-2lh-001</div>
+      <div class="card-problem"><a href="glossary.html#extremal-product-state">Extremal Product State</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP-complete</span>
+  </div>
+  <h3 class="card-title">The 2-local Hamiltonian</h3>
+  <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>2-local interactions</li><li>$G = (V,E)$ representing an interaction graph</li><li>Constant magnitude interaction strengths</li></ul>
+  </div>
+  
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>$\text{Max-Cut}^L_W(G)$</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#KPT24" class="ref-chip">KPT+24</a>
+    
+  </div>
+  
+</div>
 
+    
   </section>
-
-  <!-- LOCAL HAMILTONIAN -->
+  
   <section class="problem-group" id="local-hamiltonian">
     <div class="problem-group-header">
       <h2>Local Hamiltonian</h2>
       <span class="problem-group-count">6 results</span>
     </div>
-
-    <div class="instance-card cc-QMA" id="lh-2lh-004">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-2lh-004</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">The 2-local Hamiltonian</h3>
-      <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>2-local interactions</li>
-          <li>$G = (V,E)$ representing a spatially sparse graph</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">3-to-2 local gadget</span></div>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>5-local Hamiltonian on a spatially sparse graph</span></div>
-        <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonian on planar graph</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#OT08" class="ref-chip">OT08</a>
-      </div>
+    
+      
+<div class="instance-card cc-QMA" id="lh-2lh-004">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-2lh-004</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">The 2-local Hamiltonian</h3>
+  <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>2-local interactions</li><li>$G = (V,E)$ representing a spatially sparse graph</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">3-to-2 local gadget</span></div>
+  </div>
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>5-local Hamiltonian on a spatially sparse graph</span></div>
+      
+    
+      
+      <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonian on planar graph</span></div>
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#OT08" class="ref-chip">OT08</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-QMA" id="lh-2lh-005">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-2lh-005</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">The 2-local Hamiltonian (planar)</h3>
-      <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>2-local interactions</li>
-          <li>$G = (V,E)$ represents a planar graph</li>
-          <li>Pauli degree $\leq 3$</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list">
-          <span class="technique-tag">Subdivision gadget</span>
-          <span class="technique-tag">Fork gadget</span>
-          <span class="technique-tag">Cross gadget</span>
-        </div>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>2-local Hamiltonian on a spatially sparse graph</span></div>
-        <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonian on 2D square lattice</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#OT08" class="ref-chip">OT08</a>
-      </div>
+    
+      
+<div class="instance-card cc-QMA" id="lh-2lh-005">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-2lh-005</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">The 2-local Hamiltonian (planar)</h3>
+  <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>2-local interactions</li><li>$G = (V,E)$ represents a planar graph</li><li>Pauli degree $\leq 3$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Subdivision gadget</span><span class="technique-tag">Fork gadget</span><span class="technique-tag">Cross gadget</span></div>
+  </div>
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>2-local Hamiltonian on a spatially sparse graph</span></div>
+      
+    
+      
+      <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonian on 2D square lattice</span></div>
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#OT08" class="ref-chip">OT08</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-QMA" id="lh-2lh-006">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-2lh-006</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">The 2-local Hamiltonian (2D square lattice)</h3>
-      <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>2-local interactions</li>
-          <li>$\Lambda = (V,E)$ represents a 2D square lattice</li>
-          <li>Pauli degree $\leq 3$</li>
-        </ul>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>2-local Hamiltonian on planar graph via embedding on a square lattice of sufficient granularity</span></div>
-        <div class="reductions-row"><span class="red-dir">To</span><span>Heisenberg Hamiltonian with external field on spatially sparse graph</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#OT08" class="ref-chip">OT08</a>
-      </div>
+    
+      
+<div class="instance-card cc-QMA" id="lh-2lh-006">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-2lh-006</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">The 2-local Hamiltonian (2D square lattice)</h3>
+  <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>2-local interactions</li><li>$\Lambda = (V,E)$ represents a 2D square lattice</li><li>Pauli degree $\leq 3$</li></ul>
+  </div>
+  
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>2-local Hamiltonian on planar graph via embedding on a square lattice of sufficient granularity</span></div>
+      
+    
+      
+      <div class="reductions-row"><span class="red-dir">To</span><span>Heisenberg Hamiltonian with external field on spatially sparse graph</span></div>
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#OT08" class="ref-chip">OT08</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-QMA" id="lh-2lh-007">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-2lh-007</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">The 2-local Real Hamiltonian</h3>
-      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>2-local interactions</li>
-          <li>Real coefficients and matrix elements</li>
-        </ul>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>2-local Hamiltonian</span></div>
-        <div class="reductions-row"><span class="red-dir">To</span><span>An instance of the $(xz/xz)$-Hamiltonian on some interaction graph</span></div>
-        <div class="reductions-row"><span class="red-dir">To</span><span>An instance of the $([xz]^*/xz)$-Hamiltonian on some interaction graph</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#BL08" class="ref-chip">BL08</a>
-      </div>
+    
+      
+<div class="instance-card cc-QMA" id="lh-2lh-007">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-2lh-007</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">The 2-local Real Hamiltonian</h3>
+  <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>2-local interactions</li><li>Real coefficients and matrix elements</li></ul>
+  </div>
+  
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>2-local Hamiltonian</span></div>
+      
+    
+      
+      <div class="reductions-row"><span class="red-dir">To</span><span>An instance of the $(xz/xz)$-Hamiltonian on some interaction graph</span></div>
+      
+      <div class="reductions-row"><span class="red-dir">To</span><span>An instance of the $([xz]^*/xz)$-Hamiltonian on some interaction graph</span></div>
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#BL08" class="ref-chip">BL08</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-QMA" id="lh-2lh-016">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-2lh-016</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">2D Local Hamiltonian with Area-Law Ground State</h3>
-      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>Each $H_j$ is 2-local on $n$ qubits arranged on a 2D lattice</li>
-          <li>The ground state satisfies an area law for entanglement entropy</li>
-          <li>$m = O(\text{poly}(n))$</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">Area-law Hamiltonians as witnesses</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#Hua20" class="ref-chip">Hua20</a>
-      </div>
-      <div class="card-notes">QMA-complete even when the ground state satisfies an area law, ruling out area-law assumptions as a path to tractability in 2D.</div>
+    
+      
+<div class="instance-card cc-QMA" id="lh-2lh-016">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-2lh-016</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">2D Local Hamiltonian with Area-Law Ground State</h3>
+  <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>Each $H_j$ is 2-local on $n$ qubits arranged on a 2D lattice</li><li>The ground state satisfies an area law for entanglement entropy</li><li>$m = O(\text{poly}(n))$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Area-law Hamiltonians as witnesses</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#Hua20" class="ref-chip">Hua20</a>
+    
+  </div>
+  <div class="card-notes">QMA-complete even when the ground state satisfies an area law, ruling out area-law assumptions as a path to tractability in 2D.</div>
+</div>
 
-    <div class="instance-card cc-QMA" id="lh-2lh-015">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-2lh-015</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">The 2-local Hamiltonian</h3>
-      <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>2-local interactions</li>
-          <li>$G = (V,E)$ representing an interaction graph</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">3-to-2 local gadget</span></div>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>3-local Hamiltonian</span></div>
-        <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonian on a spatially sparse lattice</span></div>
-        <div class="reductions-row"><span class="red-dir">To</span><span>2-local real Hamiltonians</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#KKR05" class="ref-chip">KKR05</a>
-      </div>
+    
+      
+<div class="instance-card cc-QMA" id="lh-2lh-015">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-2lh-015</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">The 2-local Hamiltonian</h3>
+  <div class="card-equation">$\displaystyle\sum_{e\in E} H_e + \displaystyle\sum_{v\in V}H_v$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>2-local interactions</li><li>$G = (V,E)$ representing an interaction graph</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">3-to-2 local gadget</span></div>
+  </div>
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>3-local Hamiltonian</span></div>
+      
+    
+      
+      <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonian on a spatially sparse lattice</span></div>
+      
+      <div class="reductions-row"><span class="red-dir">To</span><span>2-local real Hamiltonians</span></div>
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#KKR05" class="ref-chip">KKR05</a>
+    
+  </div>
+  
+</div>
 
+    
   </section>
-
-  <!-- GUIDED LOCAL HAMILTONIAN -->
+  
   <section class="problem-group" id="guided-local-hamiltonian">
     <div class="problem-group-header">
       <h2>Guided Local Hamiltonian</h2>
       <span class="problem-group-count">2 results</span>
     </div>
-
-    <div class="instance-card cc-BQP" id="glh-2lh-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">glh-2lh-001</div>
-          <div class="card-problem"><a href="glossary.html#guided-local-hamiltonian">Guided Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-BQP">BQP-complete</span>
-      </div>
-      <h3 class="card-title">The 2-local Hamiltonian (semi-classical guiding state)</h3>
-      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>A (semi-classical) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$</li>
-          <li>$\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$</li>
-          <li>$a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$</li>
-          <li>$m = O\big(\text{poly}(n)\big)$</li>
-        </ul>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>5-local Hamiltonian (guided) problem</span></div>
-        <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonians such as the $(xy/.)$ and Heisenberg Hamiltonians</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#GHLM22" class="ref-chip">GHLM22</a>
-      </div>
+    
+      
+<div class="instance-card cc-BQP" id="glh-2lh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">glh-2lh-001</div>
+      <div class="card-problem"><a href="glossary.html#guided-local-hamiltonian">Guided Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-BQP">BQP-complete</span>
+  </div>
+  <h3 class="card-title">The 2-local Hamiltonian (semi-classical guiding state)</h3>
+  <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>A (semi-classical) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$</li><li>$\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$</li><li>$a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$</li><li>$m = O\big(\text{poly}(n)\big)$</li></ul>
+  </div>
+  
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>5-local Hamiltonian (guided) problem</span></div>
+      
+    
+      
+      <div class="reductions-row"><span class="red-dir">To</span><span>2-local Hamiltonians such as the $(xy/.)$ and Heisenberg Hamiltonians</span></div>
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#GHLM22" class="ref-chip">GHLM22</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-BQP" id="glh-2lh-002">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">glh-2lh-002</div>
-          <div class="card-problem"><a href="glossary.html#guided-local-hamiltonian">Guided Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-BQP">BQP-complete</span>
-      </div>
-      <h3 class="card-title">The 2-local Hamiltonian (structured guiding states)</h3>
-      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>A (weight-$k$, matrix product, Gaussian, Fendley) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$</li>
-          <li>$\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$</li>
-          <li>$a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$</li>
-          <li>$m = O\big(\text{poly}(n)\big)$</li>
-        </ul>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>5-local Hamiltonian (guided) problem</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#WLEB25" class="ref-chip">WLEB25</a>
-      </div>
-      <div class="card-notes">Extends BQP-completeness of GLH to weight-$k$, MPS, Gaussian, and Fendley guiding states.</div>
+    
+      
+<div class="instance-card cc-BQP" id="glh-2lh-002">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">glh-2lh-002</div>
+      <div class="card-problem"><a href="glossary.html#guided-local-hamiltonian">Guided Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-BQP">BQP-complete</span>
+  </div>
+  <h3 class="card-title">The 2-local Hamiltonian (structured guiding states)</h3>
+  <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>A (weight-$k$, matrix product, Gaussian, Fendley) guiding state such that $\|\Pi_- |s\rangle\| \geq \delta^2$</li><li>$\delta \in (0, 1 - \Omega(1/\text{poly}(n)))$</li><li>$a,b \in [0,1]$ such that $b-a \in \Omega(1/\text{poly}(n))$</li><li>$m = O\big(\text{poly}(n)\big)$</li></ul>
+  </div>
+  
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>5-local Hamiltonian (guided) problem</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#WLEB25" class="ref-chip">WLEB25</a>
+    
+  </div>
+  <div class="card-notes">Extends BQP-completeness of GLH to weight-$k$, MPS, Gaussian, and Fendley guiding states.</div>
+</div>
 
+    
   </section>
-
-  <!-- QUANTUM SATISFIABILITY -->
+  
   <section class="problem-group" id="quantum-satisfiability">
     <div class="problem-group-header">
       <h2>Quantum Satisfiability</h2>
       <span class="problem-group-count">1 result</span>
     </div>
-
-    <div class="instance-card cc-P" id="qsat-2lh-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">qsat-2lh-001</div>
-          <div class="card-problem">Quantum Satisfiability</div>
-        </div>
-        <span class="complexity-badge badge-P">P</span>
-      </div>
-      <h3 class="card-title">Quantum 2-SAT</h3>
-      <div class="card-equation">$\displaystyle\sum_{j=1}^m \Pi_j$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>Each $\Pi_j$ is a 2-local projector on $n$ qubits</li>
-          <li>Frustration-free: determine if the ground state energy is 0</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list">
-          <span class="technique-tag">Frustration-free structure</span>
-          <span class="technique-tag">Polynomial-time algorithm via matrix product states</span>
-        </div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#Bra06" class="ref-chip">Bra06</a>
-      </div>
-      <div class="card-notes">Bravyi 2006 gives a polynomial-time classical algorithm for Quantum 2-SAT (deciding if a 2-local Hamiltonian is frustration-free). The quantum analogue of classical 2-SAT, which is also in P.</div>
+    
+      
+<div class="instance-card cc-P" id="qsat-2lh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">qsat-2lh-001</div>
+      <div class="card-problem"><a href="glossary.html#quantum-satisfiability">Quantum Satisfiability</a></div>
     </div>
+    <span class="complexity-badge badge-P">P</span>
+  </div>
+  <h3 class="card-title">Quantum 2-SAT</h3>
+  <div class="card-equation">$\displaystyle\sum_{j=1}^m \Pi_j$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>Each $\Pi_j$ is a 2-local projector on $n$ qubits</li><li>Frustration-free: determine if the ground state energy is 0</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Frustration-free structure</span><span class="technique-tag">Polynomial-time algorithm via matrix product states</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#Bra06" class="ref-chip">Bra06</a>
+    
+  </div>
+  <div class="card-notes">Bravyi 2006 gives a polynomial-time classical algorithm for Quantum 2-SAT (deciding if a 2-local Hamiltonian is frustration-free). The quantum analogue of classical 2-SAT, which is also in P.</div>
+</div>
 
+    
   </section>
-
-  <!-- COMMUTING LOCAL HAMILTONIAN -->
+  
   <section class="problem-group" id="local-commuting-hamiltonian">
     <div class="problem-group-header">
       <h2>Commuting Local Hamiltonian</h2>
-      <span class="problem-group-count">6 results</span>
+      <span class="problem-group-count">7 results</span>
     </div>
-
-    <div class="instance-card cc-NP" id="clh-2lh-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">clh-2lh-001</div>
-          <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP</span>
-      </div>
-      <h3 class="card-title">$(2,d)$ Commuting Hamiltonian</h3>
-      <div class="card-equation">$H=\displaystyle\sum_{j=1}^{m} h_{j}$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$[h_j, h_k] = 0$ for all $j,k$</li>
-          <li>Each $h_j$ is 2-local acting on qudits of dimension $d$</li>
-          <li>$m = O(\text{poly}(n))$</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>Common eigenspace problem</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#BV03" class="ref-chip">BV03</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="clh-2lh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">clh-2lh-001</div>
+      <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP</span>
+  </div>
+  <h3 class="card-title">$(2,d)$ Commuting Hamiltonian</h3>
+  <div class="card-equation">$H=\displaystyle\sum_{j=1}^{m} h_{j}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$[h_j, h_k] = 0$ for all $j,k$</li><li>Each $h_j$ is 2-local acting on qudits of dimension $d$</li><li>$m = O(\text{poly}(n))$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
+  </div>
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>Common eigenspace problem</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#BV03" class="ref-chip">BV03</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-NP" id="clh-2lh-002">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">clh-2lh-002</div>
-          <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP</span>
-      </div>
-      <h3 class="card-title">$(3,2)$ Commuting Hamiltonian</h3>
-      <div class="card-equation">$H=\displaystyle\sum_{j=1}^{m} h_{j}$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$[h_j, h_k] = 0$ for all $j,k$</li>
-          <li>Each $h_j$ is 3-local on qubits</li>
-          <li>$m = O(\text{poly}(n))$</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#AE11" class="ref-chip">AE11</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="clh-2lh-002">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">clh-2lh-002</div>
+      <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP</span>
+  </div>
+  <h3 class="card-title">$(3,2)$ Commuting Hamiltonian</h3>
+  <div class="card-equation">$H=\displaystyle\sum_{j=1}^{m} h_{j}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$[h_j, h_k] = 0$ for all $j,k$</li><li>Each $h_j$ is 3-local on qubits</li><li>$m = O(\text{poly}(n))$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#AE11" class="ref-chip">AE11</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-NP" id="clh-2lh-003">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">clh-2lh-003</div>
-          <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP</span>
-      </div>
-      <h3 class="card-title">$(3,3)$ Commuting Hamiltonian (planar)</h3>
-      <div class="card-equation">$H=\displaystyle\sum_{j=1}^{m} h_{j}$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$[h_j, h_k] = 0$ for all $j,k$</li>
-          <li>Each $h_j$ is 3-local on qutrits ($d=3$)</li>
-          <li>The interaction graph is a (nearly Euclidean) planar graph</li>
-          <li>$m = O(\text{poly}(n))$</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#AE11" class="ref-chip">AE11</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="clh-2lh-003">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">clh-2lh-003</div>
+      <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP</span>
+  </div>
+  <h3 class="card-title">$(3,3)$ Commuting Hamiltonian (planar)</h3>
+  <div class="card-equation">$H=\displaystyle\sum_{j=1}^{m} h_{j}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$[h_j, h_k] = 0$ for all $j,k$</li><li>Each $h_j$ is 3-local on qutrits ($d=3$)</li><li>The interaction graph is a (nearly Euclidean) planar graph</li><li>$m = O(\text{poly}(n))$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#AE11" class="ref-chip">AE11</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-NP" id="clh-2lh-101">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">clh-2lh-101</div>
-          <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP</span>
-      </div>
-      <h3 class="card-title">$(4,2)$ Commuting Hamiltonian (square lattice)</h3>
-      <div class="card-equation">$H=\displaystyle\sum_{p\in\mathcal{P}_B} h_{p} + \displaystyle\sum_{q\in\mathcal{P}_W} h_{q}$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$[h_p, h_q] = 0$ for all $p,q$</li>
-          <li>Each term is 4-local acting over the plaquettes of a square lattice</li>
-          <li>Each term acts on qubits; checkerboard pattern</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#Sch11" class="ref-chip">Sch11</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="clh-2lh-101">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">clh-2lh-101</div>
+      <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP</span>
+  </div>
+  <h3 class="card-title">$(4,2)$ Commuting Hamiltonian (square lattice)</h3>
+  <div class="card-equation">$H=\displaystyle\sum_{p\in\mathcal{P}_B} h_{p} + \displaystyle\sum_{q\in\mathcal{P}_W} h_{q}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$[h_p, h_q] = 0$ for all $p,q$</li><li>Each term is 4-local acting over the plaquettes of a square lattice</li><li>Each term acts on qubits; checkerboard pattern</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#Sch11" class="ref-chip">Sch11</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-NP" id="clh-2lh-005">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">clh-2lh-005</div>
-          <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP</span>
-      </div>
-      <h3 class="card-title">$(k,2)^*$ Commuting Hamiltonian (2D polygonal complex)</h3>
-      <div class="card-equation">$H=\displaystyle\sum_{s} h_{s} + \displaystyle\sum_{p} h_{p}$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$[h_j, h_k] = 0$ for all $j,k$</li>
-          <li>The interaction graph is a 2D polygonal complex $\mathcal{K}$</li>
-          <li>The complex is quasi-Euclidean</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#AKV18" class="ref-chip">AKV18</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="clh-2lh-005">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">clh-2lh-005</div>
+      <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP</span>
+  </div>
+  <h3 class="card-title">$(k,2)^*$ Commuting Hamiltonian (2D polygonal complex)</h3>
+  <div class="card-equation">$H=\displaystyle\sum_{s} h_{s} + \displaystyle\sum_{p} h_{p}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$[h_j, h_k] = 0$ for all $j,k$</li><li>The interaction graph is a 2D polygonal complex $\mathcal{K}$</li><li>The complex is quasi-Euclidean</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#AKV18" class="ref-chip">AKV18</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-NP" id="clh-2lh-102">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">clh-2lh-102</div>
-          <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP</span>
-      </div>
-      <h3 class="card-title">$(4,3)$ Commuting Hamiltonian (square lattice)</h3>
-      <div class="card-equation">$H=\displaystyle\sum_{p\in\mathcal{P}_B} h_{p} + \displaystyle\sum_{q\in\mathcal{P}_W} h_{q}$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$[h_p, h_q] = 0$ for all $p,q$</li>
-          <li>Terms are 4-local over plaquettes of a square lattice on qutrits ($d=3$)</li>
-          <li>Checkerboard pattern</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#IJ23" class="ref-chip">IJ23</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="clh-2lh-102">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">clh-2lh-102</div>
+      <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Commuting Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP</span>
+  </div>
+  <h3 class="card-title">$(4,3)$ Commuting Hamiltonian (square lattice)</h3>
+  <div class="card-equation">$H=\displaystyle\sum_{p\in\mathcal{P}_B} h_{p} + \displaystyle\sum_{q\in\mathcal{P}_W} h_{q}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$[h_p, h_q] = 0$ for all $p,q$</li><li>Terms are 4-local over plaquettes of a square lattice on qutrits ($d=3$)</li><li>Checkerboard pattern</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#IJ23" class="ref-chip">IJ23</a>
+    
+  </div>
+  
+</div>
 
-    <!-- APPROXIMATE COMMUTING LH -->
-    <div class="instance-card cc-NP" id="clh-2lh-004">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">clh-2lh-004</div>
-          <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian-approx">Approximate Commuting LH</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP-hard</span>
-      </div>
-      <h3 class="card-title">$(k\geq 2, d \geq 2)$ Commuting Hamiltonian (Approximate)</h3>
-      <div class="card-equation">$H=\displaystyle\sum_{j=1}^{m} h_{j}$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$[h_j, h_k] = 0$ for all $j,k$</li>
-          <li>Approximate within a factor $\gamma(\epsilon) = 2dk\epsilon < 1/3$</li>
-          <li>The interaction graph is a bipartite $\epsilon$ locally-expanding graph</li>
-          <li>$m = O(\text{poly}(n))$</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#AE13" class="ref-chip">AE13</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="clh-2lh-004">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">clh-2lh-004</div>
+      <div class="card-problem"><a href="glossary.html#local-commuting-hamiltonian">Approximate Commuting LH</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP-hard</span>
+  </div>
+  <h3 class="card-title">$(k\geq 2, d \geq 2)$ Commuting Hamiltonian (Approximate)</h3>
+  <div class="card-equation">$H=\displaystyle\sum_{j=1}^{m} h_{j}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$[h_j, h_k] = 0$ for all $j,k$</li><li>Approximate within a factor $\gamma(\epsilon) = 2dk\epsilon &lt; 1/3$</li><li>The interaction graph is a bipartite $\epsilon$ locally-expanding graph</li><li>$m = O(\text{poly}(n))$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">$C^*$-algebra</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#AE13" class="ref-chip">AE13</a>
+    
+  </div>
+  
+</div>
 
+    
   </section>
-
-  <!-- PARTITION FUNCTION -->
+  
   <section class="problem-group" id="partition-function">
     <div class="problem-group-header">
       <h2>Partition Function</h2>
       <span class="problem-group-count">1 result</span>
     </div>
-
-    <div class="instance-card cc-algo" id="pf-2lh-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">pf-2lh-001</div>
-          <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
-        </div>
-        <span class="complexity-badge badge-algo">FPTAS</span>
-      </div>
-      <h3 class="card-title">General 2-local Hamiltonian</h3>
-      <div class="card-equation">$\displaystyle\sum_{e\in E} H_e$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>2-local interactions, $\|H_e\| \leq 1$</li>
-          <li>The interaction graph $G = (V,E)$ has maximum degree $\Delta$</li>
-          <li>$\beta \in \mathbb{C}$, $\beta \leq 1/(e^4\Delta)$</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">Cluster expansion</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#MH20" class="ref-chip">MH20</a>
-      </div>
+    
+      
+<div class="instance-card cc-algo" id="pf-2lh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">pf-2lh-001</div>
+      <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
     </div>
+    <span class="complexity-badge badge-algo">FPTAS</span>
+  </div>
+  <h3 class="card-title">General 2-local Hamiltonian</h3>
+  <div class="card-equation">$\displaystyle\sum_{e\in E} H_e$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>2-local interactions, $\|H_e\| \leq 1$</li><li>The interaction graph $G = (V,E)$ has maximum degree $\Delta$</li><li>$\beta \in \mathbb{C}$, $\beta \leq 1/(e^4\Delta)$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Cluster expansion</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#MH20" class="ref-chip">MH20</a>
+    
+  </div>
+  
+</div>
 
+    
   </section>
-
-  <!-- EXTREMAL GAUSSIAN STATE -->
+  
   <section class="problem-group" id="extremal-gaussian-state">
     <div class="problem-group-header">
       <h2>Extremal Gaussian State</h2>
       <span class="problem-group-count">1 result</span>
     </div>
-
-    <div class="instance-card cc-NP" id="egs-2lh-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">egs-2lh-001</div>
-          <div class="card-problem"><a href="glossary.html#extremal-gaussian-state">Extremal Gaussian State</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP-complete</span>
-      </div>
-      <h3 class="card-title">The 2-local Hamiltonian</h3>
-      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>2-local interactions</li>
-          <li>$m = O(\text{poly}(n))$</li>
-        </ul>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>NP-complete instance of Ising model Hamiltonian</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#WLEB25" class="ref-chip">WLEB25</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="egs-2lh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">egs-2lh-001</div>
+      <div class="card-problem"><a href="glossary.html#extremal-gaussian-state">Extremal Gaussian State</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP-complete</span>
+  </div>
+  <h3 class="card-title">The 2-local Hamiltonian</h3>
+  <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>2-local interactions</li><li>$m = O(\text{poly}(n))$</li></ul>
+  </div>
+  
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>NP-complete instance of Ising model Hamiltonian</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#WLEB25" class="ref-chip">WLEB25</a>
+    
+  </div>
+  
+</div>
 
+    
   </section>
-
-  <!-- SUCCINCT STATE LH -->
+  
   <section class="problem-group" id="succinct-low-energy-state-local-hamiltonian">
     <div class="problem-group-header">
       <h2>Succinct Low-Energy State Local Hamiltonian</h2>
       <span class="problem-group-count">1 result</span>
     </div>
-
-    <div class="instance-card cc-MA" id="sleslh-2lh-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">sleslh-2lh-001</div>
-          <div class="card-problem"><a href="glossary.html#succinct-low-energy-state-local-hamiltonian">Succinct Low-Energy State LH</a></div>
-        </div>
-        <span class="complexity-badge badge-MA">MA-hard</span>
-      </div>
-      <h3 class="card-title">The 2-Local Hamiltonian with a Succinct Low-Energy State</h3>
-      <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>Each $H_j$ acts on at most $2$ of the $n$ qubits</li>
-          <li>$m = O\big(\text{poly}(n)\big)$</li>
-          <li>The YES case promises a succinct low-energy state (not necessarily the ground state) with amplitudes exactly expressible in a polynomial number of bits</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list">
-          <span class="technique-tag">Circuit-to-Hamiltonian construction (regular-interval structured)</span>
-          <span class="technique-tag">Direct 2-local circuit-to-Hamiltonian reduction</span>
-        </div>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary MA circuits</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#WL25" class="ref-chip">WL25</a>
-      </div>
+    
+      
+<div class="instance-card cc-MA" id="sleslh-2lh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">sleslh-2lh-001</div>
+      <div class="card-problem"><a href="glossary.html#succinct-low-energy-state-local-hamiltonian">Succinct Low-Energy State LH</a></div>
     </div>
+    <span class="complexity-badge badge-MA">MA-hard</span>
+  </div>
+  <h3 class="card-title">The 2-Local Hamiltonian with a Succinct Low-Energy State</h3>
+  <div class="card-equation">$\displaystyle\sum_{j=1}^m H_j$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>Each $H_j$ acts on at most $2$ of the $n$ qubits</li><li>$m = O\big(\text{poly}(n)\big)$</li><li>The YES case promises a succinct low-energy state (not necessarily the ground state) with amplitudes exactly expressible in a polynomial number of bits</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Circuit-to-Hamiltonian construction (regular-interval structured)</span><span class="technique-tag">Direct 2-local circuit-to-Hamiltonian reduction</span></div>
+  </div>
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary MA circuits</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#WL25" class="ref-chip">WL25</a>
+    
+  </div>
+  
+</div>
 
+    
   </section>
-
-  <!-- GUIDED BERRY PHASE ESTIMATION -->
+  
   <section class="problem-group" id="guided-berry-phase-estimation">
     <div class="problem-group-header">
       <h2>Guided Berry Phase Estimation</h2>
       <span class="problem-group-count">1 result</span>
     </div>
-
-    <div class="instance-card cc-BQP" id="gbpe-2lh-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">gbpe-2lh-001</div>
-          <div class="card-problem"><a href="glossary.html#guided-berry-phase-estimation">Guided Berry Phase Estimation</a></div>
-        </div>
-        <span class="complexity-badge badge-BQP">BQP-complete</span>
-      </div>
-      <h3 class="card-title">Guided Berry Phase Estimation for 2-local Qubit Hamiltonians</h3>
-      <div class="card-equation">$\{H(s)\}_{s \in [0,1]}, \quad H(s) = \displaystyle\sum_j H_j(s)$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>Each $H_j(s)$ acts on at most $2$ of the $n$ qubits</li>
-          <li>Family is $C^2$ with $H(0) = H(1)$, non-degenerate ground state, and inverse-polynomial spectral gap</li>
-          <li>Guiding state $|\xi\rangle$ provided with overlap $|\langle\phi_0(0)|\xi\rangle|^2 \geq \delta_0 \in [1/\text{poly}(n), 1-1/\text{poly}(n)]$</li>
-          <li>Extends to 2D square and triangular lattice geometries and to weighted Heisenberg interactions</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list">
-          <span class="technique-tag">Schrieffer-Wolff transformation (extended to parameterised families)</span>
-          <span class="technique-tag">Perturbative gadget reductions</span>
-          <span class="technique-tag">Berry phase simulation theorem</span>
-        </div>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>5-local Guided Berry Phase Estimation</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#Wai26" class="ref-chip">Wai26</a>
-      </div>
+    
+      
+<div class="instance-card cc-BQP" id="gbpe-2lh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">gbpe-2lh-001</div>
+      <div class="card-problem"><a href="glossary.html#guided-berry-phase-estimation">Guided Berry Phase Estimation</a></div>
     </div>
+    <span class="complexity-badge badge-BQP">BQP-complete</span>
+  </div>
+  <h3 class="card-title">Guided Berry Phase Estimation for 2-local Qubit Hamiltonians</h3>
+  <div class="card-equation">$\{H(s)\}_{s \in [0,1]}, \quad H(s) = \displaystyle\sum_j H_j(s)$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>Each $H_j(s)$ acts on at most $2$ of the $n$ qubits</li><li>Family is $C^2$ with $H(0) = H(1)$, non-degenerate ground state, and inverse-polynomial spectral gap</li><li>Guiding state $|\xi\rangle$ provided with overlap $|\langle\phi_0(0)|\xi\rangle|^2 \geq \delta_0 \in [1/\text{poly}(n), 1-1/\text{poly}(n)]$</li><li>Extends to 2D square and triangular lattice geometries and to weighted Heisenberg interactions</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Schrieffer-Wolff transformation (extended to parameterised families)</span><span class="technique-tag">Perturbative gadget reductions</span><span class="technique-tag">Berry phase simulation theorem</span></div>
+  </div>
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>5-local Guided Berry Phase Estimation</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#Wai26" class="ref-chip">Wai26</a>
+    
+  </div>
+  
+</div>
 
+    
   </section>
+  
+</div>
 
-</div><!-- .page-wrap -->
 </body>
 </html>

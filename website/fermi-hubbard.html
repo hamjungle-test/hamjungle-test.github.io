@@ -6,10 +6,9 @@
   <title>Fermi-Hubbard Hamiltonian — The Hamiltonian Jungle</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="media/style/main.css">
-  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <link rel="icon" href="media/graphics/favicon.ico">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-   ></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="media/scripts/main.js"></script>
 </head>
 <body>
@@ -21,18 +20,31 @@
       <li class="nav-dropdown">
         <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
         <ul class="nav-dropdown-menu">
+          
           <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          
           <li><a href="k-local.html">k-Local</a></li>
+          
           <li><a href="3-local.html">3-Local</a></li>
+          
           <li><a href="stoquastic.html">Stoquastic</a></li>
+          
           <li><a href="commuting.html">Commuting</a></li>
+          
           <li><a href="ising.html">Ising</a></li>
+          
           <li><a href="heisenberg.html">Heisenberg</a></li>
+          
           <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          
           <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          
           <li><a href="qudit.html">Qudit</a></li>
+          
           <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          
           <li><a href="electronic-structure.html">Electronic Structure</a></li>
+          
         </ul>
       </li>
       <li><a href="glossary.html">Glossary</a></li>
@@ -48,118 +60,222 @@
           <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
         </ul>
       </li>
-            <li><a href="about.html">About</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
   </div>
 </nav>
+
+
 <div class="page-wrap">
   <div class="page-header">
     <h1>Fermi-Hubbard Hamiltonian</h1>
     <p class="subtitle">The Fermi-Hubbard Hamiltonian describes fermionic particles on a lattice with nearest-neighbour hopping (strength $t$) and on-site repulsion (strength $U$). It is a central model in strongly correlated electron systems, high-temperature superconductivity, and Mott insulators.</p>
     <div class="model-equation">$H = \displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + U \displaystyle\sum_{i \in V} n_{i\uparrow}n_{i\downarrow}$</div>
   </div>
-
   <nav class="toc" aria-label="Contents">
     <h4>Contents</h4>
     <ul>
+      
       <li><a href="#local-hamiltonian">Local Hamiltonian</a></li>
-      <li><a href="#guided-fermi-hubbard">Guided Fermi-Hubbard</a></li>
+      
+      <li><a href="#guided-fermi-hubbard">Guided Fermi-Hubbard Hamiltonian</a></li>
+      
     </ul>
   </nav>
-
+  
   <section class="problem-group" id="local-hamiltonian">
-    <div class="problem-group-header"><h2>Local Hamiltonian</h2><span class="problem-group-count">3 results</span></div>
-
-
-    <div class="instance-card cc-QMA" id="lh-fh-001">
-      <div class="card-top">
-        <div class="card-top-left"><div class="card-id">lh-fh-001</div><div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div></div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">The Fermi-Hubbard Hamiltonian (Mott insulator, with fields)</h3>
-      <div class="card-equation">$\displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + U \displaystyle\sum_{i \in V} n_{i\uparrow}n_{i\downarrow} + \displaystyle\sum_{i \in V} \boldsymbol{B}_i \cdot \boldsymbol{S}_i$</div>
-      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
-        <li>$U \gg t$, $U/t = O(\text{poly}(n))$</li>
-        <li>Half filling, in the Mott insulator phase</li>
-        <li>$\Lambda = (V,E)$ representing a 2D square lattice</li>
-        <li>External magnetic fields $\displaystyle\sum_{i} \boldsymbol{B}_i \cdot \boldsymbol{S}_i$</li>
-      </ul></div>
-      <div class="card-section"><div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">Duality between Heisenberg and Fermi-Hubbard models</span></div>
-      </div>
-      <div class="reductions-block"><div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>Heisenberg Hamiltonian with external fields on a 2D square lattice</span></div>
-      </div>
-      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#SV09" class="ref-chip">SV09</a></div>
+    <div class="problem-group-header">
+      <h2>Local Hamiltonian</h2>
+      <span class="problem-group-count">3 results</span>
     </div>
-
-    <div class="instance-card cc-QMA" id="lh-fh-002">
-      <div class="card-top">
-        <div class="card-top-left"><div class="card-id">lh-fh-002</div><div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div></div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">The Fermi-Hubbard Hamiltonian (Mott insulator)</h3>
-      <div class="card-equation">$\displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + U \displaystyle\sum_{i \in V} n_{i\uparrow}n_{i\downarrow}$</div>
-      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
-        <li>$|t| = O(\sqrt{\text{poly}(n) \cdot U})$, $U/t = O(\text{poly}(n))$</li>
-        <li>Half filling, in the Mott insulator phase</li>
-        <li>$\Lambda = (V,E)$ representing a 2D square lattice</li>
-      </ul></div>
-      <div class="reductions-block"><div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>Antiferromagnetic Heisenberg Hamiltonian on a weighted 2D square lattice</span></div>
-        <div class="reductions-row"><span class="red-dir">To</span><span>Electronic Structure Hamiltonian in a fixed basis set</span></div>
-      </div>
-      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#OIWF21" class="ref-chip">OIWF21</a></div>
+    
+      
+<div class="instance-card cc-QMA" id="lh-fh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-fh-001</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
-
-    <div class="instance-card cc-QMA" id="lh-fh-003">
-      <div class="card-top">
-        <div class="card-top-left"><div class="card-id">lh-fh-003</div><div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div></div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">Quantum Impurity Model</h3>
-      <div class="card-equation">$H = H_{\text{imp}} + H_{\text{bath}} + H_{\text{hyb}}$</div>
-      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
-        <li>$H_{\text{imp}}$ is an interacting impurity Hamiltonian on $k$ sites</li>
-        <li>$H_{\text{bath}}$ is a free-fermion bath Hamiltonian</li>
-        <li>$H_{\text{hyb}}$ is a hybridisation term coupling impurity to bath</li>
-        <li>Total system size $n$</li>
-      </ul></div>
-      <div class="card-section"><div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">Reduction from general local Hamiltonians</span><span class="technique-tag">Free-fermion encoding</span></div>
-      </div>
-      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#BrGo17" class="ref-chip">BrGo17</a></div>
-      <div class="card-notes">Bravyi–Gosset 2017. Quantum impurity problems — an interacting impurity coupled to a free-fermion bath — are QMA-complete. Physically relevant to Anderson impurity models and dynamical mean-field theory.</div>
-    </div>
-  </section>
-
-  <section class="problem-group" id="guided-fermi-hubbard">
-    <div class="problem-group-header"><h2>Guided Fermi-Hubbard Hamiltonian</h2><span class="problem-group-count">1 result</span></div>
-
-    <div class="instance-card cc-BQP" id="gfh-fh-001">
-      <div class="card-top">
-        <div class="card-top-left"><div class="card-id">gfh-fh-001</div><div class="card-problem"><a href="glossary.html#guided-fermi-hubbard">Guided Fermi-Hubbard</a></div></div>
-        <span class="complexity-badge badge-BQP">BQP-complete</span>
-      </div>
-      <h3 class="card-title">Guided Fermi-Hubbard Hamiltonian on a 2D Lattice</h3>
-      <div class="card-equation">$\tilde{H} = \displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + U \displaystyle\sum_{i \in V} n_{i\uparrow}n_{i\downarrow}$</div>
-      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
-        <li>$\tilde{H}$ acts on $\eta$ spin-$\frac{1}{2}$ fermions with $\|\tilde{H}\| \leq 1$</li>
-        <li>$\Lambda = (V,E)$ representing a 2D lattice (square or triangular)</li>
-        <li>Guiding state is a semi-classical encoded fermionic subset state $|\zeta_{\rm f}\rangle$</li>
-        <li>$\|\tilde{\Pi}_0|\zeta_{\rm f}\rangle\|^2 \geq \delta$ for $\delta \in (0, 1 - \Omega(1/\text{poly}(\eta)))$</li>
-        <li>$b - a \geq 1/\text{poly}(\eta)$</li>
-      </ul></div>
-      <div class="card-section"><div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">Feynman-Kitaev circuit-to-Hamiltonian construction</span><span class="technique-tag">Fermionic encoding</span></div>
-      </div>
-      <div class="reductions-block"><div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary BQP circuits</span></div>
-      </div>
-      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#WLEB25" class="ref-chip">WLEB25</a></div>
-    </div>
-  </section>
-
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">The Fermi-Hubbard Hamiltonian (Mott insulator, with fields)</h3>
+  <div class="card-equation">$\displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + U \displaystyle\sum_{i \in V} n_{i\uparrow}n_{i\downarrow} + \displaystyle\sum_{i \in V} \boldsymbol{B}_i \cdot \boldsymbol{S}_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$U \gg t$, $U/t = O(\text{poly}(n))$</li><li>Half filling, in the Mott insulator phase</li><li>$\Lambda = (V,E)$ representing a 2D square lattice</li><li>External magnetic fields $\displaystyle\sum_{i} \boldsymbol{B}_i \cdot \boldsymbol{S}_i$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Duality between Heisenberg and Fermi-Hubbard models</span></div>
+  </div>
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>Heisenberg Hamiltonian with external fields on a 2D square lattice</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#SV09" class="ref-chip">SV09</a>
+    
+  </div>
+  
 </div>
+
+    
+      
+<div class="instance-card cc-QMA" id="lh-fh-002">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-fh-002</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+    </div>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">The Fermi-Hubbard Hamiltonian (Mott insulator)</h3>
+  <div class="card-equation">$\displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + U \displaystyle\sum_{i \in V} n_{i\uparrow}n_{i\downarrow}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$|t| = O(\sqrt{\text{poly}(n) \cdot U})$, $U/t = O(\text{poly}(n))$</li><li>Half filling, in the Mott insulator phase</li><li>$\Lambda = (V,E)$ representing a 2D square lattice</li></ul>
+  </div>
+  
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>Antiferromagnetic Heisenberg Hamiltonian on a weighted 2D square lattice</span></div>
+      
+    
+      
+      <div class="reductions-row"><span class="red-dir">To</span><span>Electronic Structure Hamiltonian in a fixed basis set</span></div>
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#OIWF21" class="ref-chip">OIWF21</a>
+    
+  </div>
+  
+</div>
+
+    
+      
+<div class="instance-card cc-QMA" id="lh-fh-003">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-fh-003</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
+    </div>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">Quantum Impurity Model</h3>
+  <div class="card-equation">$H = H_{\text{imp}} + H_{\text{bath}} + H_{\text{hyb}}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$H_{\text{imp}}$ is an interacting impurity Hamiltonian on $k$ sites</li><li>$H_{\text{bath}}$ is a free-fermion bath Hamiltonian</li><li>$H_{\text{hyb}}$ is a hybridisation term coupling impurity to bath</li><li>Total system size $n$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Reduction from general local Hamiltonians</span><span class="technique-tag">Free-fermion encoding</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#BrGo17" class="ref-chip">BrGo17</a>
+    
+  </div>
+  <div class="card-notes">Bravyi–Gosset 2017. Quantum impurity problems — an interacting impurity coupled to a free-fermion bath — are QMA-complete. Physically relevant to Anderson impurity models and dynamical mean-field theory.</div>
+</div>
+
+    
+  </section>
+  
+  <section class="problem-group" id="guided-fermi-hubbard">
+    <div class="problem-group-header">
+      <h2>Guided Fermi-Hubbard Hamiltonian</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+    
+      
+<div class="instance-card cc-BQP" id="gfh-fh-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">gfh-fh-001</div>
+      <div class="card-problem"><a href="glossary.html#guided-fermi-hubbard">Guided Fermi-Hubbard</a></div>
+    </div>
+    <span class="complexity-badge badge-BQP">BQP-complete</span>
+  </div>
+  <h3 class="card-title">Guided Fermi-Hubbard Hamiltonian on a 2D Lattice</h3>
+  <div class="card-equation">$\tilde{H} = \displaystyle\sum_{\langle i,j\rangle} \sum_{\sigma} t_{ij}\, c_{i\sigma}^\dagger c_{j\sigma} + U \displaystyle\sum_{i \in V} n_{i\uparrow}n_{i\downarrow}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$\tilde{H}$ acts on $\eta$ spin-$\frac{1}{2}$ fermions with $\|\tilde{H}\| \leq 1$</li><li>$\Lambda = (V,E)$ representing a 2D lattice (square or triangular)</li><li>Guiding state is a semi-classical encoded fermionic subset state $|\zeta_{\rm f}\rangle$</li><li>$\|\tilde{\Pi}_0|\zeta_{\rm f}\rangle\|^2 \geq \delta$ for $\delta \in (0, 1 - \Omega(1/\text{poly}(\eta)))$</li><li>$b - a \geq 1/\text{poly}(\eta)$</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Feynman-Kitaev circuit-to-Hamiltonian construction</span><span class="technique-tag">Fermionic encoding</span></div>
+  </div>
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>Arbitrary BQP circuits</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#WLEB25" class="ref-chip">WLEB25</a>
+    
+  </div>
+  
+</div>
+
+    
+  </section>
+  
+</div>
+
 </body>
 </html>

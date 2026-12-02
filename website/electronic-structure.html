@@ -6,10 +6,9 @@
   <title>Electronic Structure Hamiltonian — The Hamiltonian Jungle</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="media/style/main.css">
-  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <link rel="icon" href="media/graphics/favicon.ico">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-   ></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="media/scripts/main.js"></script>
 </head>
 <body>
@@ -21,18 +20,31 @@
       <li class="nav-dropdown">
         <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
         <ul class="nav-dropdown-menu">
+          
           <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          
           <li><a href="k-local.html">k-Local</a></li>
+          
           <li><a href="3-local.html">3-Local</a></li>
+          
           <li><a href="stoquastic.html">Stoquastic</a></li>
+          
           <li><a href="commuting.html">Commuting</a></li>
+          
           <li><a href="ising.html">Ising</a></li>
+          
           <li><a href="heisenberg.html">Heisenberg</a></li>
+          
           <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          
           <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          
           <li><a href="qudit.html">Qudit</a></li>
+          
           <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          
           <li><a href="electronic-structure.html">Electronic Structure</a></li>
+          
         </ul>
       </li>
       <li><a href="glossary.html">Glossary</a></li>
@@ -48,66 +60,126 @@
           <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
         </ul>
       </li>
-            <li><a href="about.html">About</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
   </div>
 </nav>
+
+
 <div class="page-wrap">
   <div class="page-header">
     <h1>Electronic Structure Hamiltonian</h1>
     <p class="subtitle">The electronic structure Hamiltonian (second-quantised form) describes interacting electrons in a fixed basis. It includes one-body terms (kinetic energy and external potential) and two-body Coulomb interaction terms. This is the fundamental Hamiltonian studied in quantum chemistry.</p>
     <div class="model-equation">$H = \displaystyle\sum_{i,j,\sigma} t_{ij} c_{i\sigma}^\dagger c_{j\sigma} + \frac{1}{2} \displaystyle\sum_{i,j,k,l,\sigma,\tau} u_{ijkl} c_{i\sigma}^\dagger c_{j\tau}^\dagger c_{k\tau} c_{l\sigma}$</div>
   </div>
-
   <nav class="toc" aria-label="Contents">
     <h4>Contents</h4>
     <ul>
+      
       <li><a href="#local-hamiltonian">Local Hamiltonian</a></li>
+      
       <li><a href="#n-representability">N-Representability</a></li>
+      
     </ul>
   </nav>
-
+  
   <section class="problem-group" id="local-hamiltonian">
-    <div class="problem-group-header"><h2>Local Hamiltonian</h2><span class="problem-group-count">1 result</span></div>
-    <div class="instance-card cc-QMA" id="lh-elst-001">
-      <div class="card-top">
-        <div class="card-top-left"><div class="card-id">lh-elst-001</div><div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div></div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">The Electronic Structure Hamiltonian</h3>
-      <div class="card-equation">$\displaystyle\sum_{i,j \in [n]}\displaystyle\sum_{\sigma} t_{ij} c_{i\sigma}^\dagger c_{j\sigma} + \frac{1}{2} \displaystyle\sum_{i,j,k,l \in [n]}\displaystyle\sum_{\sigma,\tau} u_{ijkl}c_{i\sigma}^\dagger c_{j\tau}^\dagger c_{k\tau} c_{l\sigma}$</div>
-      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
-        <li>Fixed-basis set</li>
-        <li>Fixed particle number $n$</li>
-      </ul></div>
-      <div class="reductions-block"><div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>Fermi-Hubbard Hamiltonian</span></div>
-      </div>
-      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#OIWF21" class="ref-chip">OIWF21</a><a href="references.html#SV09" class="ref-chip">SV09</a></div>
+    <div class="problem-group-header">
+      <h2>Local Hamiltonian</h2>
+      <span class="problem-group-count">1 result</span>
     </div>
-  </section>
-
-  <!-- N-REPRESENTABILITY -->
-  <section class="problem-group" id="n-representability">
-    <div class="problem-group-header"><h2>N-Representability</h2><span class="problem-group-count">1 result</span></div>
-    <div class="instance-card cc-QMA" id="nr-elst-001">
-      <div class="card-top">
-        <div class="card-top-left"><div class="card-id">nr-elst-001</div><div class="card-problem">N-Representability</div></div>
-        <span class="complexity-badge badge-QMA">QMA-complete</span>
-      </div>
-      <h3 class="card-title">N-Representability Problem</h3>
-      <div class="card-equation">$\displaystyle\min_{\Gamma \in N\text{-rep}} \mathrm{Tr}(H \Gamma)$</div>
-      <div class="card-section"><div class="card-section-label">Conditions</div><ul>
-        <li>A 2-particle reduced density matrix $\Gamma$</li>
-        <li>An $N$-electron Hamiltonian $H$ expressed as a 2-body operator</li>
-      </ul></div>
-      <div class="card-section"><div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">Reduction from $k$-local Hamiltonian</span><span class="technique-tag">Consistency of local density matrices</span></div>
-      </div>
-      <div class="card-refs"><span class="card-refs-label">Refs</span><a href="references.html#LCV07" class="ref-chip">LCV07</a></div>
-      <div class="card-notes">Liu–Christandl–Verstraete 2007. The N-representability problem — deciding whether a 2-particle reduced density matrix is consistent with an N-particle quantum state — is QMA-complete. This establishes that density functional theory lacks efficient exact methods unless QMA = P.</div>
+    
+      
+<div class="instance-card cc-QMA" id="lh-elst-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-elst-001</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
-  </section>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">The Electronic Structure Hamiltonian</h3>
+  <div class="card-equation">$\displaystyle\sum_{i,j \in [n]}\displaystyle\sum_{\sigma} t_{ij} c_{i\sigma}^\dagger c_{j\sigma} + \frac{1}{2} \displaystyle\sum_{i,j,k,l \in [n]}\displaystyle\sum_{\sigma,\tau} u_{ijkl}c_{i\sigma}^\dagger c_{j\tau}^\dagger c_{k\tau} c_{l\sigma}$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>Fixed-basis set</li><li>Fixed particle number $n$</li></ul>
+  </div>
+  
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>Fermi-Hubbard Hamiltonian</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#OIWF21" class="ref-chip">OIWF21</a>
+    
+    <a href="references.html#SV09" class="ref-chip">SV09</a>
+    
+  </div>
+  
 </div>
+
+    
+  </section>
+  
+  <section class="problem-group" id="n-representability">
+    <div class="problem-group-header">
+      <h2>N-Representability</h2>
+      <span class="problem-group-count">1 result</span>
+    </div>
+    
+      
+<div class="instance-card cc-QMA" id="nr-elst-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">nr-elst-001</div>
+      <div class="card-problem"><a href="glossary.html#n-representability">N-Representability</a></div>
+    </div>
+    <span class="complexity-badge badge-QMA">QMA-complete</span>
+  </div>
+  <h3 class="card-title">N-Representability Problem</h3>
+  <div class="card-equation">$\displaystyle\min_{\Gamma \in N\text{-rep}} \mathrm{Tr}(H \Gamma)$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>A 2-particle reduced density matrix $\Gamma$</li><li>An $N$-electron Hamiltonian $H$ expressed as a 2-body operator</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">Reduction from $k$-local Hamiltonian</span><span class="technique-tag">Consistency of local density matrices</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#LCV07" class="ref-chip">LCV07</a>
+    
+  </div>
+  
+</div>
+
+    
+  </section>
+  
+</div>
+
 </body>
 </html>

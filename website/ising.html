@@ -6,14 +6,12 @@
   <title>Ising Hamiltonian — The Hamiltonian Jungle</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="media/style/main.css">
-  <link rel="icon" href="media/graphics/favicon.ico"/>
+  <link rel="icon" href="media/graphics/favicon.ico">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-   ></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="media/scripts/main.js"></script>
 </head>
 <body>
-
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">The Hamiltonian <span>Jungle</span></a>
@@ -22,18 +20,31 @@
       <li class="nav-dropdown">
         <button aria-haspopup="true">Models <span class="dropdown-caret">▾</span></button>
         <ul class="nav-dropdown-menu">
+          
           <li><a href="2-local-pauli.html">2-Local Pauli</a></li>
+          
           <li><a href="k-local.html">k-Local</a></li>
+          
           <li><a href="3-local.html">3-Local</a></li>
+          
           <li><a href="stoquastic.html">Stoquastic</a></li>
+          
           <li><a href="commuting.html">Commuting</a></li>
+          
           <li><a href="ising.html">Ising</a></li>
+          
           <li><a href="heisenberg.html">Heisenberg</a></li>
+          
           <li><a href="fermi-hubbard.html">Fermi-Hubbard</a></li>
+          
           <li><a href="bose-hubbard.html">Bose-Hubbard</a></li>
+          
           <li><a href="qudit.html">Qudit</a></li>
+          
           <li><a href="weakly-interacting.html">Weakly Interacting</a></li>
+          
           <li><a href="electronic-structure.html">Electronic Structure</a></li>
+          
         </ul>
       </li>
       <li><a href="glossary.html">Glossary</a></li>
@@ -49,336 +60,411 @@
           <li><a href="cluster-expansions.html">Cluster Expansions</a></li>
         </ul>
       </li>
-            <li><a href="about.html">About</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
   </div>
 </nav>
 
-<div class="page-wrap">
 
+<div class="page-wrap">
   <div class="page-header">
     <h1>Ising Hamiltonian</h1>
     <p class="subtitle">The Ising Hamiltonian describes interactions between classical spins ($Z$ operators) with pairwise couplings and optional external fields. The transverse-field Ising model extends this with an $X$ term, connecting classical NP-hardness to quantum StoqMA-completeness.</p>
     <div class="model-equation">$H = \displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \displaystyle\sum_{i \in V} h_i Z_i + \displaystyle\sum_{i \in V} g_i X_i$</div>
   </div>
-
   <nav class="toc" aria-label="Contents">
     <h4>Contents</h4>
     <ul>
+      
       <li><a href="#local-hamiltonian">Local Hamiltonian</a></li>
+      
       <li><a href="#max-cut">Max-Cut</a></li>
+      
       <li><a href="#partition-function">Partition Function</a></li>
+      
     </ul>
   </nav>
-
-  <!-- LOCAL HAMILTONIAN -->
+  
   <section class="problem-group" id="local-hamiltonian">
     <div class="problem-group-header">
       <h2>Local Hamiltonian</h2>
       <span class="problem-group-count">7 results</span>
     </div>
-
-    <div class="instance-card cc-NP" id="lh-isi-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-isi-001</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP-complete</span>
-      </div>
-      <h3 class="card-title">The Ising Hamiltonian (2D grid)</h3>
-      <div class="card-equation">$\displaystyle\sum_{\langle i,j \rangle} J_{ij} S_iS_j$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$J_{ij} \in \{-1,0,1\}$, $S_i \in \{-1,1\}$</li>
-          <li>$G = (V,E)$ represents a 2-level grid (classical Ising model)</li>
-        </ul>
-      </div>
-      <div class="reductions-block">
-        <div class="card-section-label">Reductions</div>
-        <div class="reductions-row"><span class="red-dir">From</span><span>NP-hard spin glass problems</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#Bar82" class="ref-chip">Bar82</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="lh-isi-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-isi-001</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP-complete</span>
+  </div>
+  <h3 class="card-title">The Ising Hamiltonian (2D grid)</h3>
+  <div class="card-equation">$\displaystyle\sum_{\langle i,j \rangle} J_{ij} S_iS_j$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$J_{ij} \in \{-1,0,1\}$, $S_i \in \{-1,1\}$</li><li>$G = (V,E)$ represents a 2-level grid (classical Ising model)</li></ul>
+  </div>
+  
+  
+  
+  <div class="reductions-block">
+    <div class="card-section-label">Reductions</div>
+    
+      
+      <div class="reductions-row"><span class="red-dir">From</span><span>NP-hard spin glass problems</span></div>
+      
+    
+      
+    
+      
+    
+  </div>
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#Bar82" class="ref-chip">Bar82</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-NP" id="lh-isi-002">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-isi-002</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP-complete</span>
-      </div>
-      <h3 class="card-title">The Ising Hamiltonian (planar)</h3>
-      <div class="card-equation">$\displaystyle\sum_{\langle i,j \rangle} S_iS_j + \sum_{i \in V} S_i$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>Antiferromagnetic interactions $J_{ij} = 1$</li>
-          <li>$S_i \in \{-1,1\}$</li>
-          <li>$G = (V,E)$ represents a planar graph</li>
-        </ul>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#Bar82" class="ref-chip">Bar82</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="lh-isi-002">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-isi-002</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP-complete</span>
+  </div>
+  <h3 class="card-title">The Ising Hamiltonian (planar)</h3>
+  <div class="card-equation">$\displaystyle\sum_{\langle i,j \rangle} S_iS_j + \sum_{i \in V} S_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>Antiferromagnetic interactions $J_{ij} = 1$</li><li>$S_i \in \{-1,1\}$</li><li>$G = (V,E)$ represents a planar graph</li></ul>
+  </div>
+  
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#Bar82" class="ref-chip">Bar82</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-BPP" id="lh-isi-003">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-isi-003</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-BPP">BPP</span>
-      </div>
-      <h3 class="card-title">The Ferromagnetic Transverse-Field Ising Model</h3>
-      <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij}^{\leq 0} Z_iZ_j + \sum_{i \in V} h_i X_i$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$J_{ij} \in \mathbb{R}^{-}$ (ferromagnetic)</li>
-          <li>$h_i \in \mathbb{R}$</li>
-          <li>$G = (V,E)$ is an interaction graph</li>
-        </ul>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#BH16" class="ref-chip">BH16</a>
-      </div>
+    
+      
+<div class="instance-card cc-BPP" id="lh-isi-003">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-isi-003</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-BPP">BPP</span>
+  </div>
+  <h3 class="card-title">The Ferromagnetic Transverse-Field Ising Model</h3>
+  <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij}^{\leq 0} Z_iZ_j + \sum_{i \in V} h_i X_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$J_{ij} \in \mathbb{R}^{-}$ (ferromagnetic)</li><li>$h_i \in \mathbb{R}$</li><li>$G = (V,E)$ is an interaction graph</li></ul>
+  </div>
+  
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#BH16" class="ref-chip">BH16</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-StoqMA" id="lh-isi-004">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-isi-004</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-StoqMA">StoqMA-complete</span>
-      </div>
-      <h3 class="card-title">The Antiferromagnetic Transverse-Field Ising Model</h3>
-      <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij}^{\geq 0} Z_iZ_j + \sum_{i \in V} h_i X_i$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$J_{ij} \in \mathbb{R}^{+}$ (antiferromagnetic)</li>
-          <li>$h_i \in \mathbb{R}$</li>
-          <li>$G = (V,E)$ is an interaction graph</li>
-        </ul>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#PM15" class="ref-chip">PM15</a>
-      </div>
+    
+      
+<div class="instance-card cc-StoqMA" id="lh-isi-004">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-isi-004</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-StoqMA">StoqMA-complete</span>
+  </div>
+  <h3 class="card-title">The Antiferromagnetic Transverse-Field Ising Model</h3>
+  <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij}^{\geq 0} Z_iZ_j + \sum_{i \in V} h_i X_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$J_{ij} \in \mathbb{R}^{+}$ (antiferromagnetic)</li><li>$h_i \in \mathbb{R}$</li><li>$G = (V,E)$ is an interaction graph</li></ul>
+  </div>
+  
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#PM15" class="ref-chip">PM15</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-StoqMA" id="lh-isi-005">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-isi-005</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-StoqMA">StoqMA-complete</span>
-      </div>
-      <h3 class="card-title">The Transverse-Field Ising Model (mixed)</h3>
-      <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i X_i$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$J_{ij} \in \mathbb{R}$ (mixed ferromagnetic/antiferromagnetic)</li>
-          <li>$h_i \in \mathbb{R}$</li>
-          <li>$G = (V,E)$ is an interaction graph</li>
-        </ul>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#BH16" class="ref-chip">BH16</a>
-      </div>
+    
+      
+<div class="instance-card cc-StoqMA" id="lh-isi-005">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-isi-005</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-StoqMA">StoqMA-complete</span>
+  </div>
+  <h3 class="card-title">The Transverse-Field Ising Model (mixed)</h3>
+  <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i X_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$J_{ij} \in \mathbb{R}$ (mixed ferromagnetic/antiferromagnetic)</li><li>$h_i \in \mathbb{R}$</li><li>$G = (V,E)$ is an interaction graph</li></ul>
+  </div>
+  
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#BH16" class="ref-chip">BH16</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-algo" id="lh-isi-006">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-isi-006</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-algo">FPTAS</span>
-      </div>
-      <h3 class="card-title">Classical Ising Hamiltonian on Planar Graphs</h3>
-      <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} S_iS_j + \sum_{i \in V} h_i S_i$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$J_{ij} \in \mathbb{R}$, $h_i \in \mathbb{R}$</li>
-          <li>$S_i \in \{-1, +1\}$</li>
-          <li>$G = (V, E)$ is a planar graph</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">FPTAS via planar graph structure</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#BBT07" class="ref-chip">BBT07</a>
-      </div>
-      <div class="card-notes">Bansal–Bravyi–Terhal 2007. FPTAS for the ground state energy of the classical Ising model on planar graphs.</div>
+    
+      
+<div class="instance-card cc-algo" id="lh-isi-006">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-isi-006</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-algo">FPTAS</span>
+  </div>
+  <h3 class="card-title">Classical Ising Hamiltonian on Planar Graphs</h3>
+  <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} S_iS_j + \sum_{i \in V} h_i S_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$J_{ij} \in \mathbb{R}$, $h_i \in \mathbb{R}$</li><li>$S_i \in \{-1, +1\}$</li><li>$G = (V, E)$ is a planar graph</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">FPTAS via planar graph structure</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#BBT07" class="ref-chip">BBT07</a>
+    
+  </div>
+  <div class="card-notes">Bansal–Bravyi–Terhal 2007. FPTAS for the ground state energy of the classical Ising model on planar graphs.</div>
+</div>
 
-    <div class="instance-card cc-algo" id="lh-isi-007">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">lh-isi-007</div>
-          <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
-        </div>
-        <span class="complexity-badge badge-algo">PTAS</span>
-      </div>
-      <h3 class="card-title">Quantum (Transverse-Field) Ising Hamiltonian on Planar Graphs</h3>
-      <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i X_i$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$J_{ij} \in \mathbb{R}$, $h_i \in \mathbb{R}$</li>
-          <li>$G = (V, E)$ is a planar graph</li>
-          <li>Transverse-field (quantum) Ising model</li>
-        </ul>
-      </div>
-      <div class="card-section">
-        <div class="card-section-label">Techniques</div>
-        <div class="techniques-list"><span class="technique-tag">PTAS via planar graph decomposition and local approximation</span></div>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#BBT07" class="ref-chip">BBT07</a>
-      </div>
-      <div class="card-notes">Bansal–Bravyi–Terhal 2007. PTAS for the ground state energy of the quantum (transverse-field) Ising model on planar graphs.</div>
+    
+      
+<div class="instance-card cc-algo" id="lh-isi-007">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">lh-isi-007</div>
+      <div class="card-problem"><a href="glossary.html#local-hamiltonian">Local Hamiltonian</a></div>
     </div>
+    <span class="complexity-badge badge-algo">PTAS</span>
+  </div>
+  <h3 class="card-title">Quantum (Transverse-Field) Ising Hamiltonian on Planar Graphs</h3>
+  <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i X_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$J_{ij} \in \mathbb{R}$, $h_i \in \mathbb{R}$</li><li>$G = (V, E)$ is a planar graph</li><li>Transverse-field (quantum) Ising model</li></ul>
+  </div>
+  
+  
+  <div class="card-section">
+    <div class="card-section-label">Techniques</div>
+    <div class="techniques-list"><span class="technique-tag">PTAS via planar graph decomposition and local approximation</span></div>
+  </div>
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#BBT07" class="ref-chip">BBT07</a>
+    
+  </div>
+  <div class="card-notes">Bansal–Bravyi–Terhal 2007. PTAS for the ground state energy of the quantum (transverse-field) Ising model on planar graphs.</div>
+</div>
 
+    
   </section>
-
-  <!-- MAX-CUT -->
+  
   <section class="problem-group" id="max-cut">
     <div class="problem-group-header">
       <h2>Max-Cut</h2>
       <span class="problem-group-count">1 result</span>
     </div>
-
-    <div class="instance-card cc-NP" id="mc-isi-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">mc-isi-001</div>
-          <div class="card-problem"><a href="glossary.html#max-cut">Max-Cut</a></div>
-        </div>
-        <span class="complexity-badge badge-NP">NP-complete</span>
-      </div>
-      <h3 class="card-title">The Ising Hamiltonian (Max-Cut)</h3>
-      <div class="card-equation">$\frac{1}{2}\displaystyle\sum_{\{i,j\}\in E} w_{ij}(I - S_i \cdot S_j)$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$w_{ij} \geq 0$, $w_{ij} = O(\text{poly}(n))$</li>
-          <li>$S_i \in \{-1,1\}$</li>
-          <li>$G = (V,E)$ represents an edge-weighted graph</li>
-        </ul>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#GW95" class="ref-chip">GW95</a>
-      </div>
+    
+      
+<div class="instance-card cc-NP" id="mc-isi-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">mc-isi-001</div>
+      <div class="card-problem"><a href="glossary.html#max-cut">Max-Cut</a></div>
     </div>
+    <span class="complexity-badge badge-NP">NP-complete</span>
+  </div>
+  <h3 class="card-title">The Ising Hamiltonian (Max-Cut)</h3>
+  <div class="card-equation">$\frac{1}{2}\displaystyle\sum_{\{i,j\}\in E} w_{ij}(I - S_i \cdot S_j)$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$w_{ij} \geq 0$, $w_{ij} = O(\text{poly}(n))$</li><li>$S_i \in \{-1,1\}$</li><li>$G = (V,E)$ represents an edge-weighted graph</li></ul>
+  </div>
+  
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#GW95" class="ref-chip">GW95</a>
+    
+  </div>
+  
+</div>
 
+    
   </section>
-
-  <!-- PARTITION FUNCTION -->
+  
   <section class="problem-group" id="partition-function">
     <div class="problem-group-header">
       <h2>Partition Function</h2>
       <span class="problem-group-count">3 results</span>
     </div>
-
-    <div class="instance-card cc-algo" id="pfp-isi-001">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">pfp-isi-001</div>
-          <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
-        </div>
-        <span class="complexity-badge badge-algo">FPRAS</span>
-      </div>
-      <h3 class="card-title">Ferromagnetic Ising Model</h3>
-      <div class="card-equation">$-\sum_{\{i,j\}\in E} L_{ij}Z_iZ_j - B\sum_{i \in V}Z_i$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$J_{ij} \in \mathbb{R} \setminus \{0\}$, $B \in \mathbb{R}$</li>
-          <li>$\beta \in \mathbb{R}^+$</li>
-          <li>$G = (V,E)$ represents a graph</li>
-        </ul>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#JS93" class="ref-chip">JS93</a>
-      </div>
+    
+      
+<div class="instance-card cc-algo" id="pfp-isi-001">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">pfp-isi-001</div>
+      <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
     </div>
+    <span class="complexity-badge badge-algo">FPRAS</span>
+  </div>
+  <h3 class="card-title">Ferromagnetic Ising Model</h3>
+  <div class="card-equation">$-\sum_{\{i,j\}\in E} L_{ij}Z_iZ_j - B\sum_{i \in V}Z_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$J_{ij} \in \mathbb{R} \setminus \{0\}$, $B \in \mathbb{R}$</li><li>$\beta \in \mathbb{R}^+$</li><li>$G = (V,E)$ represents a graph</li></ul>
+  </div>
+  
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#JS93" class="ref-chip">JS93</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-algo" id="pfp-isi-101">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">pfp-isi-101</div>
-          <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
-        </div>
-        <span class="complexity-badge badge-algo">FPTAS</span>
-      </div>
-      <h3 class="card-title">Antiferromagnetic Ising Hamiltonian (uniqueness region)</h3>
-      <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i Z_i$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$J_{ij} \in \mathbb{R}^+$ (antiferromagnetic)</li>
-          <li>$G = (V,E)$ has maximum degree $\Delta$</li>
-          <li>Parameters in the interior of the uniqueness region of the infinite $(\Delta-1)$-regular tree</li>
-          <li>$\beta \in \mathbb{R}^+$</li>
-        </ul>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#SST14" class="ref-chip">SST14</a>
-      </div>
+    
+      
+<div class="instance-card cc-algo" id="pfp-isi-101">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">pfp-isi-101</div>
+      <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
     </div>
+    <span class="complexity-badge badge-algo">FPTAS</span>
+  </div>
+  <h3 class="card-title">Antiferromagnetic Ising Hamiltonian (uniqueness region)</h3>
+  <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i Z_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$J_{ij} \in \mathbb{R}^+$ (antiferromagnetic)</li><li>$G = (V,E)$ has maximum degree $\Delta$</li><li>Parameters in the interior of the uniqueness region of the infinite $(\Delta-1)$-regular tree</li><li>$\beta \in \mathbb{R}^+$</li></ul>
+  </div>
+  
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#SST14" class="ref-chip">SST14</a>
+    
+  </div>
+  
+</div>
 
-    <div class="instance-card cc-inapprox" id="pfp-isi-102">
-      <div class="card-top">
-        <div class="card-top-left">
-          <div class="card-id">pfp-isi-102</div>
-          <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
-        </div>
-        <span class="complexity-badge badge-inapprox">No FPRAS</span>
-      </div>
-      <h3 class="card-title">Antiferromagnetic Ising Hamiltonian (non-uniqueness region)</h3>
-      <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i Z_i$</div>
-      <div class="card-section">
-        <div class="card-section-label">Conditions</div>
-        <ul>
-          <li>$J_{ij} \in \mathbb{R}^+$ (antiferromagnetic)</li>
-          <li>$G = (V,E)$ has maximum degree $\Delta$</li>
-          <li>Parameters in the interior of the <em>non-uniqueness</em> region of the infinite $(\Delta-1)$-regular tree</li>
-          <li>$\beta \in \mathbb{R}^+$</li>
-        </ul>
-      </div>
-      <div class="card-refs">
-        <span class="card-refs-label">Refs</span>
-        <a href="references.html#SS14" class="ref-chip">SS14</a>
-        <a href="references.html#GSV16" class="ref-chip">GSV16</a>
-      </div>
-      <div class="card-notes">No FPRAS unless RP = NP.</div>
+    
+      
+<div class="instance-card cc-inapprox" id="pfp-isi-102">
+  <div class="card-top">
+    <div class="card-top-left">
+      <div class="card-id">pfp-isi-102</div>
+      <div class="card-problem"><a href="glossary.html#partition-function">Partition Function</a></div>
     </div>
+    <span class="complexity-badge badge-inapprox">No FPRAS</span>
+  </div>
+  <h3 class="card-title">Antiferromagnetic Ising Hamiltonian (non-uniqueness region)</h3>
+  <div class="card-equation">$\displaystyle\sum_{\{i,j\}\in E} J_{ij} Z_iZ_j + \sum_{i \in V} h_i Z_i$</div>
+  
+  <div class="card-section">
+    <div class="card-section-label">Conditions</div>
+    <ul><li>$J_{ij} \in \mathbb{R}^+$ (antiferromagnetic)</li><li>$G = (V,E)$ has maximum degree $\Delta$</li><li>Parameters in the interior of the <em>non-uniqueness</em> region of the infinite $(\Delta-1)$-regular tree</li><li>$\beta \in \mathbb{R}^+$</li></ul>
+  </div>
+  
+  
+  
+  
+  <div class="card-refs">
+    <span class="card-refs-label">Refs</span>
+    
+    <a href="references.html#SS14" class="ref-chip">SS14</a>
+    
+    <a href="references.html#GSV16" class="ref-chip">GSV16</a>
+    
+  </div>
+  <div class="card-notes">No FPRAS unless RP = NP.</div>
+</div>
 
+    
   </section>
+  
+</div>
 
-</div><!-- .page-wrap -->
 </body>
 </html>
